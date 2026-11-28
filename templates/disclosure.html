@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <div class="wrap prose">
+    <p class="kicker">Transparency</p>
+    <h1>Affiliate disclosure</h1>
+    <p>Some pages on OpenCopack include affiliate links. If you click one of those links and later sign up or buy from the company, OpenCopack may earn a commission. That commission comes from the company, not as a fee we add to your bill. Using this directory remains free.</p>
+    <p>This page is meant to make that relationship clear, in line with the FTC’s endorsement guides. A link to this page does not replace the short disclosure next to the links themselves.</p>
+    <h2>Current affiliate programs</h2>
+    <p>As of {{ legal_updated }}, OpenCopack participates in these programs:</p>
+    <ul>
+      <li><strong>ReciPal</strong> — mentioned on some labeling and costing guides. The affiliate link goes through <a href="{{ root }}go/recipal/">opencopack.com/go/recipal/</a>.</li>
+      <li><strong>ShipBob</strong> — mentioned on some fulfillment-related guides. The affiliate link goes through <a href="{{ root }}go/shipbob/">opencopack.com/go/shipbob/</a>.</li>
+    </ul>
+    <p>Those companies are not the only tools in their categories. Guides that mention them also note that you can use another service, or none. A mention is not a claim that a tool is required, certified, or right for your product.</p>
+    <h2>How to recognize an affiliate link</h2>
+    <ul>
+      <li>Guides that contain affiliate links include a short notice near the top of the page, and a sentence next to the link that OpenCopack may earn a commission if you sign up through it.</li>
+      <li>The link itself points to an OpenCopack “continue to” page under <span class="mono">/go/</span>, then to the company. That hop page also states that it is an affiliate link.</li>
+      <li>The links use <span class="mono">rel="sponsored"</span>.</li>
+    </ul>
+    <h2>Co-packer listings are not paid placements</h2>
+    <p>Plant pages in this directory are compiled from public sources. A listing is not a paid advertisement, and it is not an endorsement of the plant or of OpenCopack by the plant. If we ever sell a paid placement, we will say so on that listing and will update this page.</p>
+    <h2>Trademarks</h2>
+    <p>Names such as ReciPal and ShipBob are used to identify those companies and their services. OpenCopack is not those companies, and those companies have not, by appearing here, endorsed this directory. See also our <a href="{{ root }}terms/">terms of use</a>.</p>
+    <p class="note">Last updated {{ legal_updated }}. If we add or drop an affiliate program, we will update this page. Questions: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+  </div>
+</article>
+{% endblock %}

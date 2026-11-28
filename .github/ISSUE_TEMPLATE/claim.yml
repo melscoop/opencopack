@@ -1,12 +1,23 @@
-name: Add or claim a plant
-description: Ask to add a co-packer listing or correct an existing page
-title: "Add or claim a plant: "
+name: Add, correct, or remove a plant
+description: Ask to add a co-packer listing, correct an existing page, or request removal
+title: "Listing request: "
 labels: ["listing"]
 body:
   - type: markdown
     attributes:
       value: |
-        We only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you confirm in writing. Nothing is billed, and there is no paid placement.
+        We only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you confirm in writing. Nothing is billed, and there is no paid placement. You can also email partners@opencopack.com. Do not include passwords, payment details, or tax identifiers in this issue.
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: What are you asking for?
+      options:
+        - Add a new listing
+        - Correct an existing listing
+        - Claim an existing listing
+        - Remove a listing
+    validations:
+      required: true
   - type: input
     id: plant_name
     attributes:
@@ -22,10 +33,9 @@ body:
   - type: input
     id: source_url
     attributes:
-      label: Website URL that states you offer co-packing
+      label: Website or source URL (if you have one)
+      description: For a new or corrected listing, a page that states the fact we should publish. Optional for a removal request.
       placeholder: https://
-    validations:
-      required: true
   - type: input
     id: contact_name
     attributes:
@@ -35,7 +45,7 @@ body:
   - type: textarea
     id: details
     attributes:
-      label: What should we add or correct?
-      description: Published minimum, processes, certifications, address corrections, or a new listing.
+      label: What should we add, correct, or remove?
+      description: Published minimum, processes, certifications, address corrections, a new listing, or a request to take a page down. For a removal, tell us why and confirm you are authorized to ask.
     validations:
       required: true
