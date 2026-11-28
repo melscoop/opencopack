@@ -92,12 +92,42 @@
       "published_on": "2026-11-27"
     },
     {
-      "id": 8,
-      "slug": "reading-sqf-and-gfsi-mentions",
-      "title": "Reading SQF and GFSI mentions on a plant page",
-      "kicker": "Certifications",
-      "description": "What it means when a public source mentions SQF or GFSI, and what you should still ask the plant.",
-      "body": "<p>SQF (Safe Quality Food) is a GFSI-recognized food-safety certification scheme used by many U.S. manufacturers. When a plant’s public page or an official directory mentions SQF or GFSI, we surface that as a certification mention. We do not record a level (for example SQF Level 3) unless the source stated it, as Grand Prairie Foods does on its private-label page.</p>\n<p>A mention is a starting point for a retailer or distributor conversation, not a substitute for asking to see the current certificate, the last audit date, and how allergens are controlled on the line you would use.</p>",
+      "id": 30,
+      "slug": "supplements-versus-food-on-this-site",
+      "title": "Supplements versus food on this site",
+      "kicker": "Process",
+      "description": "Why some listings mention capsules, gummies, or skincare, and how we decided they still belong.",
+      "body": "<p>OpenCopack is a food and beverage directory, but official lists — especially Utah’s — include plants that also pack dietary supplements, stick packs, or even skincare. We included a plant if the official food-and-agriculture directory listed it as a co-packer and it also handles food, beverages, or supplements. We did not create a skincare-only category.</p>\n<p>If you need a supplement contract manufacturer, read the source carefully: a gummy line and a hot-fill sauce line are not the same. The <a href=\"../../processes/supplements/\">supplements</a> hub collects listings whose sources mentioned that work.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 16,
+      "slug": "small-run-language-decoded",
+      "title": "Small-run language, decoded",
+      "kicker": "Money and scale",
+      "description": "What it means when a source says “short runs are welcome,” “negotiable,” or “no minimum,” and how OpenCopack flags it.",
+      "body": "<p>OpenCopack marks a plant as having “small-run language” only when the cited source used words such as startup, small business, small-batch, short runs, no minimum, trial runs, or negotiable. The filter on the home page uses that flag.</p>\n<p>Those phrases are not a published number. “Negotiable” still requires a conversation. “No minimum on stock items” may not apply to a custom recipe. “Short runs are welcome” may still mean a full kettle.</p>\n<p>Use the flag to decide who to call first, then confirm the actual first-run size in writing. More context is in <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 27,
+      "slug": "published-minimums-for-smaller-runs",
+      "title": "Published minimums that may fit a smaller first run",
+      "kicker": "Money and scale",
+      "description": "A way to use the directory’s published-minimum filter, with examples copied from official sources — not a ranking and not a promise.",
+      "body": "<p>Use the home-page checkbox “Only plants that published a minimum,” then read the actual text. Whether a number is “small” depends on your recipe. Fifty gallons of sauce is a different commitment than 50,000 bars.</p>\n<p>Examples of lower published figures in this seed, each copied from an official directory or company page and cited on the listing, include Colorado rows such as 40 or 50 gallons for some sauce plants, 200 pounds at Boulder Sausage, and “None” where the sheet said so; Minnesota rows such as a 20-pound sausage minimum, 50 pounds of coffee per SKU, 100 pounds at Particle Control, and “no minimums” at Kaye Family Foods; and Focused Fluids’ company-page figure of 5,000 units. Look each one up rather than taking this paragraph as a complete or current price list.</p>\n<p>More context: <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 11,
+      "slug": "snack-copacking-basics",
+      "title": "Snack co-packing basics",
+      "kicker": "Process",
+      "description": "How snack packing differs from sauce packing, and which OpenCopack categories to start with.",
+      "body": "<p>Snack packing may involve roasting, frying, enrobing, bar forming, bagging, or simple hand-pack, depending on the product. A sauce kettle plant will not necessarily run a trail mix. Start with the <a href=\"../../processes/snacks/\">snacks and confections</a> hub and read the source line on each card.</p>\n<p>Examples in this seed include Snack Connector in Salt Lake City (its site describes snack contract manufacturing) and several Minnesota listings for candy, trail mixes, or corn snacks. If your snack is a baked bar or cookie, also check <a href=\"../../processes/baked-goods/\">baked goods</a>.</p>",
       "status": "queued",
       "published_on": null
     },
@@ -122,12 +152,62 @@
       "published_on": null
     },
     {
-      "id": 11,
-      "slug": "snack-copacking-basics",
-      "title": "Snack co-packing basics",
-      "kicker": "Process",
-      "description": "How snack packing differs from sauce packing, and which OpenCopack categories to start with.",
-      "body": "<p>Snack packing may involve roasting, frying, enrobing, bar forming, bagging, or simple hand-pack, depending on the product. A sauce kettle plant will not necessarily run a trail mix. Start with the <a href=\"../../processes/snacks/\">snacks and confections</a> hub and read the source line on each card.</p>\n<p>Examples in this seed include Snack Connector in Salt Lake City (its site describes snack contract manufacturing) and several Minnesota listings for candy, trail mixes, or corn snacks. If your snack is a baked bar or cookie, also check <a href=\"../../processes/baked-goods/\">baked goods</a>.</p>",
+      "id": 29,
+      "slug": "colorado-sauce-and-kettle-plants",
+      "title": "Colorado sauce and kettle plants in this directory",
+      "kicker": "State notes",
+      "description": "How to use the Colorado official directory listings for sauces, dressings, and related liquids.",
+      "body": "<p>Colorado’s official co-pack spreadsheet is the single largest source in this seed. If you make a sauce, start with the <a href=\"../../states/co/\">Colorado hub</a> and the <a href=\"../../processes/sauces/\">sauces</a> filter, then read the published minimum on each card.</p>\n<p>Examples of official “minimum run” language on Colorado sauce-related rows include figures such as 40 gallons, 50 gallons, and 100 gallons, and phrases such as “None” or “Short runs are welcome.” Those are the Department of Agriculture sheet’s words, copied onto the plant pages with a retrieval date. They are not OpenCopack’s quotes, and they can change.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 25,
+      "slug": "utah-powder-and-sauce-packers",
+      "title": "Utah powder and sauce packers in this directory",
+      "kicker": "State notes",
+      "description": "A guide to the Utah listings compiled from the official UDAF directory and company sites.",
+      "body": "<p>Utah has an official co-packer directory, which is why this seed includes a cluster of plants there. See the <a href=\"../../states/ut/\">Utah hub</a>.</p>\n<p>Broadly, the official table plus company sites describe two clusters: sauce and dressing packing (for example Basic Foods and Cornaby’s) and powder, supplement, or snack packing (for example KeyStone Co-Pack, Propeller Co-Pack, Cpack Manufacturing, CorePack, Snack Connector, and Millcreek Cacao). Those are descriptions of what the sources said, not a ranking.</p>\n<p>The official Utah table did not include business names; we only published a name after it appeared on the company’s website. Rows whose sites did not load, or that listed fulfillment only, were omitted.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 26,
+      "slug": "minnesota-acidified-food-plants",
+      "title": "Minnesota and western Wisconsin acidified-food plants in this directory",
+      "kicker": "State notes",
+      "description": "MDA listings in this seed that mention acidic or acidified canned foods, sauces, or similar, including published minimums where they exist.",
+      "body": "<p>The Minnesota Department of Agriculture directory includes plants in Minnesota and a few just over the border in Wisconsin. In our curated subset, several are explicitly about acidic or acidified canned foods or sauces — for example TWT Sauce, Croix Valley Foods, Kaye Family Foods, Fischer’s United Supply, Gourmet CoPack, and At Last! Gourmet Foods.</p>\n<p>Where MDA published a minimum, we copied it: Croix Valley Foods, 100 gallons on liquid products and 150 pounds on dry blends; Kaye Family Foods, “no minimums - order what you need”; Gourmet CoPack, 1,000 units; At Last! Gourmet Foods, 1 pallet (1,200 pounds); Fischer’s, 500 pounds. Reconfirm those numbers; they are as MDA published them on the retrieval date shown on each plant page.</p>\n<p>Browse the <a href=\"../../states/mn/\">Minnesota</a> and <a href=\"../../states/wi/\">Wisconsin</a> hubs for the current subset.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 15,
+      "slug": "kitchen-rental-versus-copacker",
+      "title": "Shared kitchen versus co-packer",
+      "kicker": "Getting started",
+      "description": "Why a commissary or shared kitchen is not the same as a co-packer, and when founders usually need each.",
+      "body": "<p>A shared or commissary kitchen is licensed space you (or your staff) cook in, often by the hour or membership. A co-packer is a plant that manufactures and packs your recipe with its own people and equipment. Founders sometimes use a kitchen first, then move to a co-packer when they cannot physically make enough product, or when a buyer requires a certified plant.</p>\n<p>OpenCopack is a co-packer directory. We left shared-kitchen rows out of the Colorado sheet (for example, kitchen-share businesses) even when a row was mis-tagged. If you still need a kitchen, official and commercial kitchen directories exist separately; they are a different search.</p>\n<p>See <a href=\"../how-to-find-a-copacker-for-small-batch-sauce/\">how to find a co-packer for a small-batch sauce</a> for the point at which a plant, not a rented stove, is usually the next step.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 17,
+      "slug": "private-label-vs-copacking-vs-comanufacturing",
+      "title": "Private label, co-packing, and co-manufacturing",
+      "kicker": "Getting started",
+      "description": "The three phrases plants use, and how this directory treats them.",
+      "body": "<p>People use these terms loosely, including plants themselves.</p>\n<ul><li><strong>Co-packing</strong> usually means a plant packs your recipe, often to your specifications, in its facility.</li><li><strong>Co-manufacturing</strong> often implies more process work — cooking, blending, or formulating — not just filling.</li><li><strong>Private label</strong> often means you put your brand on a product the plant already knows how to make, sometimes from a “platform” recipe, though some plants also use the phrase for custom recipes.</li></ul>\n<p>If a public page used any of those phrases for contract work, we treated it as in-scope for this directory. When you call, ask which of the three they mean, who owns the formula, and whether you can run a recipe that is not already in their library.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 8,
+      "slug": "reading-sqf-and-gfsi-mentions",
+      "title": "Reading SQF and GFSI mentions on a plant page",
+      "kicker": "Certifications",
+      "description": "What it means when a public source mentions SQF or GFSI, and what you should still ask the plant.",
+      "body": "<p>SQF (Safe Quality Food) is a GFSI-recognized food-safety certification scheme used by many U.S. manufacturers. When a plant’s public page or an official directory mentions SQF or GFSI, we surface that as a certification mention. We do not record a level (for example SQF Level 3) unless the source stated it, as Grand Prairie Foods does on its private-label page.</p>\n<p>A mention is a starting point for a retailer or distributor conversation, not a substitute for asking to see the current certificate, the last audit date, and how allergens are controlled on the line you would use.</p>",
       "status": "queued",
       "published_on": null
     },
@@ -148,36 +228,6 @@
       "kicker": "Food safety",
       "description": "A practical list of allergen questions to ask a co-packer, especially when a listing mentions nut-free or gluten-free language.",
       "body": "<p>A public mention of “gluten-free” or “nut-free” is useful and, on this site, only appears when a source said it. It is not a full allergen control plan.</p>\n<p>Ask at least:</p><ul><li>Which major allergens are in the facility?</li><li>Would your product run on a dedicated line, a cleaned shared line, or a line that also runs your allergen of concern?</li><li>How is changeover documented, and can you see it?</li><li>Do they offer allergen testing of the first or last units of a run?</li></ul>\n<p>Sturdiwheat’s MDA listing, for example, states it is organic certified and does not run nuts through its system. Grand Prairie Foods’ site mentions nut-free facilities. Those sentences are starting points, not certificates for your SKU.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 15,
-      "slug": "kitchen-rental-versus-copacker",
-      "title": "Shared kitchen versus co-packer",
-      "kicker": "Getting started",
-      "description": "Why a commissary or shared kitchen is not the same as a co-packer, and when founders usually need each.",
-      "body": "<p>A shared or commissary kitchen is licensed space you (or your staff) cook in, often by the hour or membership. A co-packer is a plant that manufactures and packs your recipe with its own people and equipment. Founders sometimes use a kitchen first, then move to a co-packer when they cannot physically make enough product, or when a buyer requires a certified plant.</p>\n<p>OpenCopack is a co-packer directory. We left shared-kitchen rows out of the Colorado sheet (for example, kitchen-share businesses) even when a row was mis-tagged. If you still need a kitchen, official and commercial kitchen directories exist separately; they are a different search.</p>\n<p>See <a href=\"../how-to-find-a-copacker-for-small-batch-sauce/\">how to find a co-packer for a small-batch sauce</a> for the point at which a plant, not a rented stove, is usually the next step.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 16,
-      "slug": "small-run-language-decoded",
-      "title": "Small-run language, decoded",
-      "kicker": "Money and scale",
-      "description": "What it means when a source says “short runs are welcome,” “negotiable,” or “no minimum,” and how OpenCopack flags it.",
-      "body": "<p>OpenCopack marks a plant as having “small-run language” only when the cited source used words such as startup, small business, small-batch, short runs, no minimum, trial runs, or negotiable. The filter on the home page uses that flag.</p>\n<p>Those phrases are not a published number. “Negotiable” still requires a conversation. “No minimum on stock items” may not apply to a custom recipe. “Short runs are welcome” may still mean a full kettle.</p>\n<p>Use the flag to decide who to call first, then confirm the actual first-run size in writing. More context is in <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 17,
-      "slug": "private-label-vs-copacking-vs-comanufacturing",
-      "title": "Private label, co-packing, and co-manufacturing",
-      "kicker": "Getting started",
-      "description": "The three phrases plants use, and how this directory treats them.",
-      "body": "<p>People use these terms loosely, including plants themselves.</p>\n<ul><li><strong>Co-packing</strong> usually means a plant packs your recipe, often to your specifications, in its facility.</li><li><strong>Co-manufacturing</strong> often implies more process work — cooking, blending, or formulating — not just filling.</li><li><strong>Private label</strong> often means you put your brand on a product the plant already knows how to make, sometimes from a “platform” recipe, though some plants also use the phrase for custom recipes.</li></ul>\n<p>If a public page used any of those phrases for contract work, we treated it as in-scope for this directory. When you call, ask which of the three they mean, who owns the formula, and whether you can run a recipe that is not already in their library.</p>",
       "status": "queued",
       "published_on": null
     },
@@ -252,62 +302,12 @@
       "published_on": null
     },
     {
-      "id": 25,
-      "slug": "utah-powder-and-sauce-packers",
-      "title": "Utah powder and sauce packers in this directory",
-      "kicker": "State notes",
-      "description": "A guide to the Utah listings compiled from the official UDAF directory and company sites.",
-      "body": "<p>Utah has an official co-packer directory, which is why this seed includes a cluster of plants there. See the <a href=\"../../states/ut/\">Utah hub</a>.</p>\n<p>Broadly, the official table plus company sites describe two clusters: sauce and dressing packing (for example Basic Foods and Cornaby’s) and powder, supplement, or snack packing (for example KeyStone Co-Pack, Propeller Co-Pack, Cpack Manufacturing, CorePack, Snack Connector, and Millcreek Cacao). Those are descriptions of what the sources said, not a ranking.</p>\n<p>The official Utah table did not include business names; we only published a name after it appeared on the company’s website. Rows whose sites did not load, or that listed fulfillment only, were omitted.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 26,
-      "slug": "minnesota-acidified-food-plants",
-      "title": "Minnesota and western Wisconsin acidified-food plants in this directory",
-      "kicker": "State notes",
-      "description": "MDA listings in this seed that mention acidic or acidified canned foods, sauces, or similar, including published minimums where they exist.",
-      "body": "<p>The Minnesota Department of Agriculture directory includes plants in Minnesota and a few just over the border in Wisconsin. In our curated subset, several are explicitly about acidic or acidified canned foods or sauces — for example TWT Sauce, Croix Valley Foods, Kaye Family Foods, Fischer’s United Supply, Gourmet CoPack, and At Last! Gourmet Foods.</p>\n<p>Where MDA published a minimum, we copied it: Croix Valley Foods, 100 gallons on liquid products and 150 pounds on dry blends; Kaye Family Foods, “no minimums - order what you need”; Gourmet CoPack, 1,000 units; At Last! Gourmet Foods, 1 pallet (1,200 pounds); Fischer’s, 500 pounds. Reconfirm those numbers; they are as MDA published them on the retrieval date shown on each plant page.</p>\n<p>Browse the <a href=\"../../states/mn/\">Minnesota</a> and <a href=\"../../states/wi/\">Wisconsin</a> hubs for the current subset.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 27,
-      "slug": "published-minimums-for-smaller-runs",
-      "title": "Published minimums that may fit a smaller first run",
-      "kicker": "Money and scale",
-      "description": "A way to use the directory’s published-minimum filter, with examples copied from official sources — not a ranking and not a promise.",
-      "body": "<p>Use the home-page checkbox “Only plants that published a minimum,” then read the actual text. Whether a number is “small” depends on your recipe. Fifty gallons of sauce is a different commitment than 50,000 bars.</p>\n<p>Examples of lower published figures in this seed, each copied from an official directory or company page and cited on the listing, include Colorado rows such as 40 or 50 gallons for some sauce plants, 200 pounds at Boulder Sausage, and “None” where the sheet said so; Minnesota rows such as a 20-pound sausage minimum, 50 pounds of coffee per SKU, 100 pounds at Particle Control, and “no minimums” at Kaye Family Foods; and Focused Fluids’ company-page figure of 5,000 units. Look each one up rather than taking this paragraph as a complete or current price list.</p>\n<p>More context: <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
       "id": 28,
       "slug": "how-to-update-a-stale-listing",
       "title": "How to update a stale listing",
       "kicker": "Methodology",
       "description": "Official directories go out of date. Here is how a plant or a founder can get a fact corrected.",
       "body": "<p>State directories tell you, in so many words, to contact the plant for the latest information. We agree. If you find a closed plant, a bad phone number, or a minimum that has changed, use the <a href=\"../../claim/\">claim page</a> and, if you can, point to a public URL that supports the correction.</p>\n<p>Until a public inbox is connected, the claim form only prepares a draft. We would rather leave a field blank than overwrite it with an unsourced rumor.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 29,
-      "slug": "colorado-sauce-and-kettle-plants",
-      "title": "Colorado sauce and kettle plants in this directory",
-      "kicker": "State notes",
-      "description": "How to use the Colorado official directory listings for sauces, dressings, and related liquids.",
-      "body": "<p>Colorado’s official co-pack spreadsheet is the single largest source in this seed. If you make a sauce, start with the <a href=\"../../states/co/\">Colorado hub</a> and the <a href=\"../../processes/sauces/\">sauces</a> filter, then read the published minimum on each card.</p>\n<p>Examples of official “minimum run” language on Colorado sauce-related rows include figures such as 40 gallons, 50 gallons, and 100 gallons, and phrases such as “None” or “Short runs are welcome.” Those are the Department of Agriculture sheet’s words, copied onto the plant pages with a retrieval date. They are not OpenCopack’s quotes, and they can change.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 30,
-      "slug": "supplements-versus-food-on-this-site",
-      "title": "Supplements versus food on this site",
-      "kicker": "Process",
-      "description": "Why some listings mention capsules, gummies, or skincare, and how we decided they still belong.",
-      "body": "<p>OpenCopack is a food and beverage directory, but official lists — especially Utah’s — include plants that also pack dietary supplements, stick packs, or even skincare. We included a plant if the official food-and-agriculture directory listed it as a co-packer and it also handles food, beverages, or supplements. We did not create a skincare-only category.</p>\n<p>If you need a supplement contract manufacturer, read the source carefully: a gummy line and a hot-fill sauce line are not the same. The <a href=\"../../processes/supplements/\">supplements</a> hub collects listings whose sources mentioned that work.</p>",
       "status": "queued",
       "published_on": null
     },
