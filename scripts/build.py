@@ -476,7 +476,7 @@ def build() -> None:
     <h2>How it works</h2>
     <ol>
       <li>Fill in the form. Use your work email if you can.</li>
-      <li>If your email address is on the same domain as the website on the listing, we email you a confirmation link. It works for 24 hours.</li>
+      <li>If your email address is on the same domain as the website on the listing, we try to email you a confirmation link from noreply@opencopack.com. It works for 24 hours. If we can't send it right away, the page tells you, and a person confirms your request by email instead.</li>
       <li>Once you confirm, we make the change, usually within two business days. Removal requests are handled first, usually within one business day.</li>
       <li>If you use a personal address (Gmail, Yahoo, Outlook and similar) or a different domain, a person checks the request against the listing first and may ask you to confirm by phone or from a company address.</li>
     </ol>

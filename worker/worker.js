@@ -1,5 +1,5 @@
 // OpenCopack claims + team admin Worker (api.opencopack.com).
-// Storage: D1 (binding DB). Mail: Cloudflare send_email (binding EMAIL) or Resend if RESEND_API_KEY is set.
+// Storage: D1 (binding DB). Team notifications: Cloudflare send_email (binding EMAIL). Claimant confirmation links: Resend API (RESEND_API_KEY).
 // Never log personal data. Secrets: SIGNING_KEY, ADMIN_TOKEN_HASH, AGENT_TOKENS, TURNSTILE_SECRET (opt), RESEND_API_KEY (opt).
 import { EmailMessage } from "cloudflare:email";
 
@@ -102,16 +102,9 @@ function domainMatch(emailDomain, siteDomain) {
 }
 
 // ---------- mail ----------
+// Team notifications only: Cloudflare send_email, which is free to verified destinations (opencopack@gmail.com).
 async function sendMail(env, { to, subject, text, replyTo }) {
   const from = env.MAIL_FROM || "noreply@opencopack.com";
-  if (env.RESEND_API_KEY) {
-    const r = await fetch("https://api.resend.com/emails", {
-      method: "POST", headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "OpenCopack <" + from + ">", to: [to], subject, text, reply_to: replyTo || "partners@opencopack.com" }),
-    });
-    if (!r.ok) throw new Error("resend " + r.status);
-    return "resend";
-  }
   try {
     await env.EMAIL.send({ from: { email: from, name: "OpenCopack" }, to, subject, text, replyTo: replyTo || "partners@opencopack.com" });
   } catch (e) {
@@ -123,6 +116,45 @@ async function sendMail(env, { to, subject, text, replyTo }) {
     await env.EMAIL.send(new EmailMessage(from, to, raw));
   }
   return "cloudflare";
+}
+// Claimant confirmation links go through Resend's free plan (100/day); capped at RESEND_DAILY_CAP (default 20) per UTC day.
+// Returns { ok: true } or { ok: false, reason } and never throws. Never logs the address or the key.
+async function sendVerification(env, { to, name, plantName, changeType, link }) {
+  if (!env.RESEND_API_KEY) return { ok: false, reason: "RESEND_API_KEY not set" };
+  const cap = parseInt(env.RESEND_DAILY_CAP || "20", 10) || 20;
+  if (await limited(env, "resend-day", "all", cap, DAY)) return { ok: false, reason: "daily send cap (" + cap + ") reached" };
+  const action = changeType === "remove" ? "remove the listing for" : changeType === "add-details" ? "add details to the listing for" : "correct the listing for";
+  const text = [
+    "Hello " + name + ",", "",
+    "Someone using this email address asked OpenCopack to " + action + " " + plantName + ".",
+    "To confirm the request came from you, open this link within 24 hours and press Confirm:", "",
+    link, "",
+    "If you didn't request this, ignore it. Nothing will change.", "",
+    "OpenCopack is a free directory of U.S. food and beverage co-packers. We don't charge for listings, corrections or removals.",
+    "Questions: reply to this email or write to partners@opencopack.com.", "",
+    "OpenCopack · https://opencopack.com",
+  ].join("\n");
+  const html = `<div style="font-family:Georgia,serif;font-size:16px;line-height:1.5;color:#1B1A17;max-width:560px">
+<p>Hello ${esc(name)},</p>
+<p>Someone using this email address asked OpenCopack to ${esc(action)} <strong>${esc(plantName)}</strong>.</p>
+<p>To confirm the request came from you, open this link within 24 hours and press Confirm:</p>
+<p><a href="${esc(link)}" style="display:inline-block;background:#1B1A17;color:#EDE4D3;padding:10px 16px;text-decoration:none">Confirm my request</a></p>
+<p style="font-size:13px;word-break:break-all">${esc(link)}</p>
+<p><strong>If you didn't request this, ignore it.</strong> Nothing will change.</p>
+<p style="font-size:14px;color:#4D473D">OpenCopack is a free directory of U.S. food and beverage co-packers. We don't charge for listings, corrections or removals. Questions: reply to this email or write to <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+<p style="font-size:14px;color:#4D473D">OpenCopack · <a href="https://opencopack.com">opencopack.com</a></p></div>`;
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST", signal: AbortSignal.timeout(10000),
+      headers: { Authorization: "Bearer " + env.RESEND_API_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: "OpenCopack <noreply@opencopack.com>", to: [to], reply_to: "partners@opencopack.com",
+        subject: "Confirm your OpenCopack listing request for " + plantName, text, html }),
+    });
+    if (!r.ok) return { ok: false, reason: "Resend HTTP " + r.status };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, reason: "Resend request failed (" + String(e && e.name || "error").slice(0, 40) + ")" };
+  }
 }
 async function notifyTeam(env, subject, lines) {
   try { await sendMail(env, { to: env.NOTIFY_TO, subject, text: lines.join("\n") }); return true; }
@@ -222,23 +254,18 @@ async function handleClaim(req, env, ctx) {
 
   let message;
   if (link) {
-    try {
-      await sendMail(env, { to: email, subject: "Confirm your OpenCopack listing request",
-        text: ["Hello " + name + ",", "",
-          "Someone using this address asked OpenCopack to " + (change_type === "remove" ? "remove" : "update") + " the listing for " + plant.name + ".",
-          "If that was you, confirm within 24 hours:", "", link, "",
-          "If it wasn't you, ignore this email and nothing will change.", "",
-          "OpenCopack · https://opencopack.com · partners@opencopack.com"].join("\n") });
-      await audit(env, "system", "verify.email_sent", id, null);
+    const sent = await sendVerification(env, { to: email, name, plantName: plant.name, changeType: change_type, link });
+    if (sent.ok) {
+      await audit(env, "system", "verify.email_sent", id, "via Resend");
       message = "Check your inbox at " + email + ". We sent a confirmation link that works for 24 hours. Once you click it, we will " +
-        (change_type === "remove" ? "remove the listing, usually within one business day." : "review and apply your changes, usually within two business days.");
-    } catch (e) {
-      console.log("verify mail failed", String(e && e.message || e).slice(0, 120));
+        (change_type === "remove" ? "remove the listing, usually within one business day." : "review and apply your changes, usually within two business days.") +
+        " If it doesn't arrive in a few minutes, check spam or email partners@opencopack.com.";
+    } else {
       await env.DB.prepare("UPDATE claims SET status='manual-review', verification='email-failed', verify_reason=?2, verify_nonce=NULL, updated_at=?3 WHERE id=?1")
-        .bind(id, "domain match; confirmation email could not be sent", nowIso()).run();
-      await audit(env, "system", "verify.email_failed", id, null);
-      c.status = "manual-review"; c.verification = "email-failed"; c.verify_reason = "domain match; confirmation email could not be sent";
-      message = "Thanks, we received your request. Your email domain matches the listing, but we couldn't send the confirmation email automatically, so a person will confirm it and reply from partners@opencopack.com, usually within two business days.";
+        .bind(id, "domain match; confirmation email not sent", nowIso()).run();
+      await audit(env, "system", "verify.email_failed", id, sent.reason);
+      c.status = "manual-review"; c.verification = "email-failed"; c.verify_reason = "domain match; confirmation email not sent (" + sent.reason + ")";
+      message = "Thanks, we received your request. Your email domain matches the listing, but we couldn't send the confirmation email automatically right now, so a person will confirm it and reply from partners@opencopack.com, usually within two business days.";
     }
   } else {
     message = "Thanks, we received your request. " + (reason === "free email provider"
@@ -561,7 +588,7 @@ export default {
       if (p === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { ...BASE_HEADERS, "Content-Type": "text/plain" } });
       if (p === "/health" || p === "/") {
         let n = 0; try { n = Object.keys(await plants(env, ctx)).length; } catch {}
-        return json({ ok: true, service: "opencopack-claims", turnstile: !!env.TURNSTILE_SECRET, mail: env.RESEND_API_KEY ? "resend" : "cloudflare", listings: n, listings_status: globalThis.__plants?.status });
+        return json({ ok: true, service: "opencopack-claims", turnstile: !!env.TURNSTILE_SECRET, confirm_email: env.RESEND_API_KEY ? "resend" : "off (manual review)", listings: n, listings_status: globalThis.__plants?.status });
       }
       if (p === "/claim") {
         if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
