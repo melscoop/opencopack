@@ -5,7 +5,7 @@ A static directory of U.S. food and beverage co-packers. Listings are compiled f
 - Live site: https://opencopack.com/
 - Repository: https://github.com/melscoop/opencopack
 
-To add or correct a listing, [open a GitHub issue](https://github.com/melscoop/opencopack/issues/new?template=claim.yml).
+To correct, claim, or remove a listing, use https://opencopack.com/claim/ (handled by the `opencopack-claims` Cloudflare Worker in `worker/`, API at https://api.opencopack.com). Email partners@opencopack.com or [open a GitHub issue](https://github.com/melscoop/opencopack/issues/new?template=claim.yml) as a fallback.
 
 ## Preview locally
 

@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 import os
 
+from markupsafe import escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +19,10 @@ TODAY = date.today().isoformat()
 SITE_URL = os.environ.get("SITE_URL", "https://opencopack.com")
 REPO_URL = os.environ.get("REPO_URL", "https://github.com/melscoop/opencopack")
 CLAIM_ISSUE_URL = f"{REPO_URL.rstrip('/')}/issues/new?template=claim.yml"
+# Claim API (Cloudflare Worker opencopack-claims, source in worker/). Turnstile sitekey is public;
+# leave empty until a widget exists and the build omits the widget.
+CLAIM_API = os.environ.get("CLAIM_API", "https://api.opencopack.com")
+TURNSTILE_SITEKEY = os.environ.get("TURNSTILE_SITEKEY", "")
 
 # Public Cloudflare Web Analytics beacon token (not a password). The build
 # omits the script if this is empty. Override with the env var of the same name.
@@ -458,32 +463,97 @@ def build() -> None:
         body=about_body,
     ))
 
+    plant_options = "\n".join(
+        f'<option value="{p["slug"]}">{escape(p["name"])} ({p["state_abbr"]})</option>'
+        for p in sorted(listings, key=lambda x: x["name"].lower())
+    )
+    turnstile_div = (f'<div class="cf-turnstile" data-sitekey="{TURNSTILE_SITEKEY}" data-action="claim"></div>'
+                     if TURNSTILE_SITEKEY else "")
     claim_body = f"""
     <p class="kicker">Listings</p>
-    <h1>Add or claim a plant</h1>
-    <p>If you operate a licensed food plant that does contract manufacturing or private-label packing, you can ask to be listed, to correct an existing page, or to have a listing removed. We will only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you send us in writing to post.</p>
-    <p>For now, open a GitHub issue on the <a href="{REPO_URL}">OpenCopack repository</a> with the details below. Nothing is billed, and there is no paid placement in this version of the site.</p>
-    <p><a class="btn" href="{CLAIM_ISSUE_URL}">Open a GitHub issue to add or claim a plant</a></p>
-    <h2>Please include</h2>
-    <ul>
-      <li>Plant name</li>
-      <li>City and state</li>
-      <li>A website URL that states you offer co-packing or private-label packing</li>
-      <li>Your name and role</li>
-      <li>What we should add or correct (published minimum, processes, certifications, address, or a new listing)</li>
-    </ul>
-    <h2>Corrections and removals</h2>
-    <p>If a listing is wrong, outdated, or you want it removed, use the same GitHub issue or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>. Please include the plant name, city and state, what should be added, corrected, or removed, and a public source URL if you have one. We do not charge for corrections or removals. We may ask you to confirm that you are authorized to make the request.</p>
-    <p class="note">We may ask you to point us to a public page before a change goes live. Do not send passwords, payment details, tax identifiers, or other sensitive credentials in a public issue or in ordinary email.</p>
+    <h1>Claim, correct, or remove a listing</h1>
+    <p>If you run a plant listed here, use this form to correct a fact, add published details, or ask us to take the listing down. There is no account to create and nothing is billed.</p>
+    <h2>How it works</h2>
+    <ol>
+      <li>Fill in the form. Use your work email if you can.</li>
+      <li>If your email address is on the same domain as the website on the listing, we email you a confirmation link. It works for 24 hours.</li>
+      <li>Once you confirm, we make the change, usually within two business days. Removal requests are handled first, usually within one business day.</li>
+      <li>If you use a personal address (Gmail, Yahoo, Outlook and similar) or a different domain, a person checks the request against the listing first and may ask you to confirm by phone or from a company address.</li>
+    </ol>
+    <form id="claim-form" class="claim-form" method="post" action="{CLAIM_API}/claim" novalidate>
+      <label class="fld" for="cf-plant">Listing
+        <select id="cf-plant" name="plant" required>
+          <option value="">Choose a plant</option>
+          {plant_options}
+        </select>
+      </label>
+      <label class="fld" for="cf-name">Your name
+        <input id="cf-name" name="name" type="text" maxlength="120" autocomplete="name" required>
+      </label>
+      <label class="fld" for="cf-role">Your role at the company
+        <input id="cf-role" name="role" type="text" maxlength="120" autocomplete="organization-title" placeholder="Owner, plant manager, sales">
+      </label>
+      <label class="fld" for="cf-email">Business email
+        <input id="cf-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+      </label>
+      <label class="fld" for="cf-phone">Phone (optional)
+        <input id="cf-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+      </label>
+      <fieldset class="fld-set">
+        <legend>What do you want to do?</legend>
+        <label><input type="radio" name="change_type" value="corrections" checked> Correct details</label>
+        <label><input type="radio" name="change_type" value="add-details"> Add details (minimums, processes, certifications)</label>
+        <label><input type="radio" name="change_type" value="remove"> Remove the listing</label>
+      </fieldset>
+      <label class="fld" for="cf-details">What should change? Link to a page on your site if it says so.
+        <textarea id="cf-details" name="details" rows="6" maxlength="4000"></textarea>
+      </label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website_url" type="text" tabindex="-1" autocomplete="off"></label></div>
+      {turnstile_div}
+      <p><button class="btn" type="submit">Send request</button></p>
+      <p id="claim-status" class="claim-status" role="status" aria-live="polite" hidden></p>
+      <p class="note">We collect only what this form asks for, to handle your request and keep a record of changes. We keep it for about 12 months. Don't send passwords, payment details, or tax IDs. See the <a href="../privacy/">privacy policy</a>.</p>
+    </form>
+    <h2>Adding a new plant</h2>
+    <p>To be listed, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a> with the plant name, city and state, a website page that says you offer co-packing or private-label packing, and your name and role. We only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you send us in writing to post.</p>
+    <h2>Other ways to reach us</h2>
+    <p>If the form doesn't work for you, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a> with the plant name, what should change, and a public source if you have one. If you use GitHub, you can also <a href="{CLAIM_ISSUE_URL}">open an issue</a>; issues are public. We do not charge for corrections or removals.</p>
     """
+    claim_head = '<script src="../static/claim.js?v=1" defer></script>'
+    if TURNSTILE_SITEKEY:
+        claim_head += '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>'
     write(DIST / "claim" / "index.html", jinja.get_template("simple.html").render(
-        title="Add or claim a plant — OpenCopack",
-        description="Ask to add, correct, or remove a co-packer listing. We only publish facts that a public source or the plant confirms.",
+        title="Claim, correct, or remove a listing — OpenCopack",
+        description="Plant owners can correct, add to, or remove an OpenCopack listing. Confirm with your work email; no account and no fees.",
         canonical=canon("claim/"),
         nav="claim",
         root=root_prefix(1),
         body=claim_body,
+        extra_head=claim_head,
     ))
+
+    # Public slug -> website domain map used by the claim Worker to match email domains.
+    from urllib.parse import urlparse
+    def _domain(url):
+        if not url:
+            return ""
+        host = urlparse(url if "://" in url else "https://" + url).hostname or ""
+        return host.lower().removeprefix("www.")
+    _free = {"gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "aol.com", "icloud.com", "live.com", "msn.com",
+             "comcast.net", "att.net", "sbcglobal.net", "verizon.net", "bellsouth.net", "ymail.com", "me.com", "protonmail.com"}
+    def _plant_entry(p):
+        site = _domain(p.get("website"))
+        doms = [site] if site else []
+        em = (p.get("email") or "").strip().lower()
+        if "@" in em:
+            ed = em.rsplit("@", 1)[1].removeprefix("www.")
+            if ed and ed not in _free and ed not in doms:
+                doms.append(ed)
+        return {"name": p["name"], "state": p["state_abbr"], "domain": site, "domains": doms}
+    write(DIST / "plants.json", json.dumps({
+        "generated": TODAY,
+        "plants": {p["slug"]: _plant_entry(p) for p in listings},
+    }, separators=(",", ":")))
 
     sources_body = f"""
     <p class="kicker">Methodology</p>
@@ -508,7 +578,7 @@ def build() -> None:
     <h2>No endorsement; trademarks</h2>
     <p>A listing is not an endorsement of the plant, and it does not mean the listed company endorses OpenCopack. Company names and marks appear only to identify those businesses and their publicly described services.</p>
     <h2>Corrections and removals</h2>
-    <p>If you want a listing corrected or removed, see <a href="../claim/">Add or claim a plant</a> or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+    <p>If you want a listing corrected or removed, use the <a href="../claim/">claim form</a> or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
     <p>See also our <a href="../terms/">terms of use</a> and <a href="../privacy/">privacy policy</a>.</p>
     """
     write(DIST / "sources" / "index.html", jinja.get_template("simple.html").render(

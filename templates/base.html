@@ -22,7 +22,7 @@
   <link rel="icon" href="{{ root }}static/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ root }}static/brand/apple-touch-icon.png">
   <link rel="stylesheet" href="{{ root }}static/fonts.css?v=1">
-  <link rel="stylesheet" href="{{ root }}static/style.css?v=3">
+  <link rel="stylesheet" href="{{ root }}static/style.css?v=4">
   {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
   {% block head %}{% endblock %}
 </head>
@@ -38,7 +38,7 @@
         <a href="{{ root }}states/" {% if nav=='states' %}aria-current="page"{% endif %}>States</a>
         <a href="{{ root }}processes/" {% if nav=='processes' %}aria-current="page"{% endif %}>Processes</a>
         <a href="{{ root }}guides/" {% if nav=='guides' %}aria-current="page"{% endif %}>Guides</a>
-        <a href="{{ root }}claim/" {% if nav=='claim' %}aria-current="page"{% endif %}>Add a plant</a>
+        <a href="{{ root }}claim/" {% if nav=='claim' %}aria-current="page"{% endif %}>Claim a listing</a>
         <a href="{{ root }}about/" {% if nav=='about' %}aria-current="page"{% endif %}>About</a>
       </nav>
     </div>
