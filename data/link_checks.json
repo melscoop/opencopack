@@ -32,6 +32,14 @@
     "culinaire-denver-co": {
       "status": "error",
       "note": "The home page loaded with no content."
+    },
+    "carefree-cuisine-littleton-co": {
+      "status": "dead",
+      "note": "The domain now shows a domain-for-sale page, not a company website."
+    },
+    "western-innovations-inc-denver-co": {
+      "status": "error",
+      "note": "The home page loads, but the site's security certificate does not match its domain, so browsers show a warning."
     }
   }
 }
