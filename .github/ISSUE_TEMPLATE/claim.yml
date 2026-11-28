@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        We only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you confirm in writing. Nothing is billed, and there is no paid placement. You can also email partners@opencopack.com. Do not include passwords, payment details, or tax identifiers in this issue.
+        We only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you confirm in writing. Nothing is billed, and there is no paid placement. You can also email partners@opencopack.com. Do not include passwords, payment details, or tax identifiers in a public issue or in ordinary email.
   - type: dropdown
     id: request_type
     attributes:

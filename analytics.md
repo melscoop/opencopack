@@ -10,7 +10,7 @@ The site is on GitHub Pages and the Cloudflare DNS records are DNS-only (gray cl
 - **Affiliate clicks** as pageviews of the hop pages:
   - ReciPal: https://opencopack.com/go/recipal/ → `https://www.recipal.com?via=melanie`
   - ShipBob: https://opencopack.com/go/shipbob/ → `https://partnerwith.shipbob.com/z8mh90veiuzz`
-- Guides link to those `/go/` paths with `rel="sponsored nofollow noopener"`. The hop page is `noindex`, is omitted from the sitemap, and is disallowed in `robots.txt`. It meta-refreshes after 1 second (so the beacon can fire) and has a disclosed fallback link with `rel="sponsored nofollow noopener"`.
+- Guides link to those `/go/` paths with `rel="sponsored nofollow noopener"`. The hop page is `noindex`, is omitted from the sitemap, and is disallowed in `robots.txt`. It meta-refreshes after 4 seconds (so the beacon can fire and the visitor can read the disclosure) and has a disclosed fallback link with `rel="sponsored nofollow noopener"`.
 
 Search Console remains the fallback for impressions and clicks if Web Analytics is unavailable, and should stay in the Monday report either way.
 

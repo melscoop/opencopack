@@ -21,9 +21,7 @@
   <link rel="icon" href="{{ root }}static/brand/favicon.ico" sizes="any">
   <link rel="icon" href="{{ root }}static/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ root }}static/brand/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ root }}static/fonts.css?v=1">
   <link rel="stylesheet" href="{{ root }}static/style.css?v=3">
   {% if jsonld %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endif %}
   {% block head %}{% endblock %}

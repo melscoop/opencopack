@@ -286,7 +286,7 @@ def build() -> None:
         lede = (
             f"Co-packers compiled from public sources in {name}."
             if plants else
-            f"We have not yet verified a plant in {name} that publicly offers co-packing or private-label contract manufacturing. If you run one, please claim a listing and point us to the page on your site that says so."
+            f"We have not yet found a publicly sourced plant in {name} that offers co-packing or private-label contract manufacturing. A listing here means we retrieved that fact from a public source; it is not an inspection or an endorsement. If you run one, please claim a listing and point us to the page on your site that says so."
         )
         if abbr in GAP_STATES and plants:
             lede += " This is one of the states we prioritized because a competing public directory had little or no coverage here."
@@ -306,7 +306,7 @@ def build() -> None:
         ]}
         page = jinja.get_template("hub.html").render(
             title=f"Food co-packers in {name} — OpenCopack",
-            description=f"Publicly sourced food and beverage co-packer listings in {name}. {len(plants)} verified in this release.",
+            description=f"Publicly sourced food and beverage co-packer listings in {name}. {len(plants)} listed from public sources in this release.",
             canonical=canon(f"states/{abbr.lower()}/"),
             nav="states",
             root=root_prefix(2),
@@ -322,13 +322,13 @@ def build() -> None:
 
     state_index = jinja.get_template("collection.html").render(
         title="Co-packers by state — OpenCopack",
-        description="Browse verified food and beverage co-packer listings by U.S. state.",
+        description="Browse publicly sourced food and beverage co-packer listings by U.S. state.",
         canonical=canon("states/"),
         nav="states",
         root=root_prefix(1),
         kicker="Browse",
         heading="Co-packers by state",
-        lede="This seed is strongest in Colorado, Minnesota, and Utah, where official agriculture departments publish directories. We also prioritized Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. hubs are up even though we have not yet verified a plant there.",
+        lede="This seed is strongest in Colorado, Minnesota, and Utah, where official agriculture departments publish directories. We also prioritized Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. hubs are up even though we have not yet found a publicly sourced plant there. A listing means we retrieved a fact from a public source; it is not an inspection or an endorsement.",
         items=[
             {"name": s["name"], "count": s["count"], "href": f"{root_prefix(1)}states/{s['abbr'].lower()}/",
              "note": "Priority gap state" if s["abbr"] in GAP_STATES else ""}
@@ -441,10 +441,10 @@ def build() -> None:
     <h1>About OpenCopack</h1>
     <p>OpenCopack is a small, public directory of U.S. food and beverage co-packers — plants that manufacture and package a recipe for another brand. It is built as a static site so it can be hosted on a free tier, and it is designed so one useful page can be added at a time.</p>
     <p>The working principle is narrow: only publish what a public source already said, and show the source. We do not invent companies, minimum order quantities, certifications, or contact details. If a plant has not published a minimum, the listing says so.</p>
-    <h2>What “verified” means here</h2>
-    <p>It means we retrieved a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It does not mean we toured the plant, confirmed open capacity, or tasted the product.</p>
+    <h2>What a listing means here</h2>
+    <p>A listing means we retrieved a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It is not an inspection, a certification audit, or an endorsement, and it does not mean we toured the plant, confirmed open capacity, or tasted the product.</p>
     <h2>This first release</h2>
-    <p>The seed directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, a curated subset of the Minnesota Department of Agriculture Co-Packer Directory, and company websites for plants in Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. remain empty because we could not verify a public co-packing offer there in this pass.</p>
+    <p>The seed directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, a curated subset of the Minnesota Department of Agriculture Co-Packer Directory, and company websites for plants in Oklahoma, Rhode Island, and South Dakota. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. remain empty because we could not find a public co-packing offer there in this pass.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
     <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
     <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
@@ -474,7 +474,7 @@ def build() -> None:
     </ul>
     <h2>Corrections and removals</h2>
     <p>If a listing is wrong, outdated, or you want it removed, use the same GitHub issue or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>. Please include the plant name, city and state, what should be added, corrected, or removed, and a public source URL if you have one. We do not charge for corrections or removals. We may ask you to confirm that you are authorized to make the request.</p>
-    <p class="note">We may ask you to point us to a public page before a change goes live. Do not send passwords, payment details, tax identifiers, or other sensitive credentials in a public issue.</p>
+    <p class="note">We may ask you to point us to a public page before a change goes live. Do not send passwords, payment details, tax identifiers, or other sensitive credentials in a public issue or in ordinary email.</p>
     """
     write(DIST / "claim" / "index.html", jinja.get_template("simple.html").render(
         title="Add or claim a plant — OpenCopack",
@@ -490,9 +490,9 @@ def build() -> None:
     <h1>Sources and disclaimer</h1>
     <p>Every plant page names the public source we used and the date we retrieved it. The {len(listings)} listings in this build come from:</p>
     <ul>
-      <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), retrieved {generated}. We included rows marked “Co Packer” that had a city plus published product types or a minimum. Shared kitchens were left out.</li>
+      <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), retrieved {generated}. We included rows marked “Co Packer” that had a city plus published product types or a minimum. Shared kitchens were left out. One New Mexico plant in this directory is sourced from that list.</li>
       <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/">Utah Department of Agriculture and Food Co-Packer Directory</a>, retrieved {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
-      <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, retrieved {generated}. This is a curated subset (sauces, beverages, snacks, dry mixes, and plants that published a minimum), not the entire MDA list.</li>
+      <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, retrieved {generated}. This is a curated subset (sauces, beverages, snacks, dry mixes, and plants that published a minimum), not the entire MDA list. Three Wisconsin plants in this directory are sourced from that list.</li>
       <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved {generated}.</li>
     </ul>
     <h2>Link checks</h2>
@@ -554,8 +554,9 @@ def build() -> None:
             ),
         )
 
-    # Affiliate hop pages (not in the sitemap; noindex). A 1s meta-refresh
-    # gives the Web Analytics beacon time to record the pageview as a click.
+    # Affiliate hop pages (not in the sitemap; noindex). A 4s meta-refresh
+    # gives the Web Analytics beacon time to record the pageview as a click,
+    # and gives the visitor time to read the affiliate disclosure.
     for hop in AFFILIATE_HOPS:
         write(
             DIST / "go" / hop["slug"] / "index.html",
@@ -613,7 +614,7 @@ def build() -> None:
     import re as _re
     bad = []
     for f in DIST.rglob("*.html"):
-        for tag in _re.findall(r'<a\b[^>]*href="/go/[^"]*"[^>]*>', f.read_text()):
+        for tag in _re.findall(r'<a\b[^>]*href="[^"]*go/[^"]*"[^>]*>', f.read_text()):
             m = _re.search(r'rel="([^"]*)"', tag)
             rels = set((m.group(1) if m else "").split())
             if not {"sponsored", "nofollow"} <= rels:
