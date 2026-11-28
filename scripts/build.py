@@ -124,6 +124,39 @@ def root_prefix(depth: int) -> str:
     return "" if depth == 0 else "../" * depth
 
 
+def page_title(base: str, limit: int = 65) -> str:
+    """Append the site name only when the whole title stays under ~65 characters."""
+    full = f"{base} — OpenCopack"
+    return full if len(full) <= limit else base
+
+
+def breadcrumb_ld(trail: list[tuple[str, str]]) -> dict:
+    """schema.org BreadcrumbList; trail is [(name, path), ...] from Directory down."""
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": n, "item": canon(path)}
+            for i, (n, path) in enumerate(trail)
+        ],
+    }
+
+
+def plant_description(p: dict) -> str:
+    """Meta description: product types if published, else a plain factual sentence."""
+    where = ", ".join(x for x in (p["city"], p["state"]) if x)
+    base = (p["product_types"] or "").strip()
+    if len(base) >= 60:
+        text = base
+    else:
+        text = f"{p['name']} is a food business in {where}, listed from public sources."
+        if base:
+            text += f" Products listed: {base}."
+        text += " Source and contact details listed."
+    if len(text) > 160:
+        text = text[:157].rsplit(" ", 1)[0].rstrip(",;: ") + "…"
+    return text
+
+
 def dumps(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2)
 
@@ -133,6 +166,9 @@ def build() -> None:
     listings = data["listings"]
     generated = data.get("generated", TODAY)
     jinja = env()
+    checks_path = ROOT / "data" / "link_checks.json"
+    link_checks = json.loads(checks_path.read_text()) if checks_path.exists() else {"checked": "", "plants": {}}
+    jinja.globals["link_checks_date"] = link_checks.get("checked", "")
 
     if DIST.exists():
         shutil.rmtree(DIST)
@@ -194,13 +230,17 @@ def build() -> None:
         moq_count=sum(1 for p in listings if p["moq_published"]),
         generated=generated,
         jsonld=dumps({"@context": "https://schema.org", "@graph": [
-            {"@type": "WebSite", "name": "OpenCopack", "url": canon(""), "description": "Open directory of U.S. food and beverage co-packers."},
+            {"@type": "Organization", "@id": canon("#organization"), "name": "OpenCopack", "url": canon(""),
+             "logo": canon("static/brand/logo-mark.svg"), "email": "partners@opencopack.com"},
+            {"@type": "WebSite", "@id": canon("#website"), "name": "OpenCopack", "url": canon(""),
+             "description": "Open directory of U.S. food and beverage co-packers.", "publisher": {"@id": canon("#organization")}},
             item_list,
         ]}),
     )
     write(DIST / "index.html", html)
 
     # PLANTS
+    link_status = link_checks.get("plants", {})
     for p in listings:
         address = None
         if p["city"] or p["address"]:
@@ -217,16 +257,19 @@ def build() -> None:
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             "name": p["name"],
-            "url": p["website"] or canon(f"plants/{p['slug']}/"),
+            "url": (p["website"] if link_status.get(p["slug"], {}).get("status") != "dead" else None) or canon(f"plants/{p['slug']}/"),
             "address": address,
             "telephone": p["phone"] or None,
             "email": p["email"] or None,
             "description": p["product_types"] or p["notes"] or None,
         }
         ld = {k: v for k, v in ld.items() if v}
+        crumbs = [("Directory", ""), (p["state"], f"states/{p['state_abbr'].lower()}/"), (p["name"], f"plants/{p['slug']}/")]
+        ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, breadcrumb_ld(crumbs)]}
         page = jinja.get_template("plant.html").render(
-            title=f"{p['name']} in {p['city']}, {p['state_abbr']} — OpenCopack",
-            description=(p["product_types"] or f"Public listing for {p['name']}, a food business in {p['city']}, {p['state']}.")[:160],
+            title=page_title(f"{p['name']} in {p['city']}, {p['state_abbr']}"),
+            description=plant_description(p),
+            site_check=link_status.get(p["slug"]),
             canonical=canon(f"plants/{p['slug']}/"),
             nav="home",
             root=root_prefix(2),
@@ -257,6 +300,10 @@ def build() -> None:
                 for i, p in enumerate(plants)
             ],
         }
+        ld = {"@context": "https://schema.org", "@graph": [
+            {k: v for k, v in ld.items() if k != "@context"},
+            breadcrumb_ld([("Directory", ""), ("States", "states/"), (name, f"states/{abbr.lower()}/")]),
+        ]}
         page = jinja.get_template("hub.html").render(
             title=f"Food co-packers in {name} — OpenCopack",
             description=f"Publicly sourced food and beverage co-packer listings in {name}. {len(plants)} verified in this release.",
@@ -305,6 +352,10 @@ def build() -> None:
                 for i, p in enumerate(plants)
             ],
         }
+        ld = {"@context": "https://schema.org", "@graph": [
+            {k: v for k, v in ld.items() if k != "@context"},
+            breadcrumb_ld([("Directory", ""), ("Processes", "processes/"), (f"{cat['name']} co-packers", f"processes/{cat['slug']}/")]),
+        ]}
         page = jinja.get_template("hub.html").render(
             title=f"{cat['name']} co-packers — OpenCopack",
             description=CATEGORY_LEDES.get(cat["slug"], "")[:160],
@@ -337,18 +388,28 @@ def build() -> None:
     write(DIST / "processes" / "index.html", proc_index)
 
     # GUIDES
-    for g in guides:
-        ld = {
-            "@context": "https://schema.org",
+    for gi, g in enumerate(guides):
+        art = {
             "@type": "Article",
             "headline": g["title"],
             "dateModified": g.get("updated") or g.get("date"),
             "datePublished": g.get("date"),
-            "author": {"@type": "Organization", "name": "OpenCopack"},
+            "author": {"@type": "Organization", "name": "OpenCopack", "url": canon("")},
+            "publisher": {"@type": "Organization", "name": "OpenCopack", "url": canon(""),
+                          "logo": {"@type": "ImageObject", "url": canon("static/brand/favicon-512.png")}},
+            "image": [canon("static/brand/og-image.png")],
+            "mainEntityOfPage": canon(f"guides/{g['slug']}/"),
             "description": g.get("description"),
         }
+        ld = {"@context": "https://schema.org", "@graph": [
+            art,
+            breadcrumb_ld([("Directory", ""), ("Guides", "guides/"), (g["title"], f"guides/{g['slug']}/")]),
+        ]}
+        # "More guides": the next three guides in date order, wrapping around.
+        others = [guides[(gi + k) % len(guides)] for k in range(1, min(4, len(guides)))]
         page = jinja.get_template("guide.html").render(
-            title=f"{g['title']} — OpenCopack",
+            more_guides=others,
+            title=page_title(g["title"]),
             description=g.get("description") or g["title"],
             canonical=canon(f"guides/{g['slug']}/"),
             nav="guides",
@@ -385,7 +446,8 @@ def build() -> None:
     <h2>This first release</h2>
     <p>The seed directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, a curated subset of the Minnesota Department of Agriculture Co-Packer Directory, and company websites for plants in Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. remain empty because we could not verify a public co-packing offer there in this pass.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
-    <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Co-packer listings are not paid placements.</p>
+    <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
+    <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
     """
     write(DIST / "about" / "index.html", jinja.get_template("simple.html").render(
         title="About OpenCopack",
@@ -399,7 +461,7 @@ def build() -> None:
     claim_body = f"""
     <p class="kicker">Listings</p>
     <h1>Add or claim a plant</h1>
-    <p>If you operate a licensed food plant that does contract manufacturing or private-label packing, you can ask to be listed or to correct an existing page. We will only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you send us in writing to post.</p>
+    <p>If you operate a licensed food plant that does contract manufacturing or private-label packing, you can ask to be listed, to correct an existing page, or to have a listing removed. We will only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you send us in writing to post.</p>
     <p>For now, open a GitHub issue on the <a href="{REPO_URL}">OpenCopack repository</a> with the details below. Nothing is billed, and there is no paid placement in this version of the site.</p>
     <p><a class="btn" href="{CLAIM_ISSUE_URL}">Open a GitHub issue to add or claim a plant</a></p>
     <h2>Please include</h2>
@@ -410,11 +472,13 @@ def build() -> None:
       <li>Your name and role</li>
       <li>What we should add or correct (published minimum, processes, certifications, address, or a new listing)</li>
     </ul>
-    <p class="note">We may ask you to point us to a public page before a change goes live. Do not send passwords, payment details, or other sensitive credentials in the issue.</p>
+    <h2>Corrections and removals</h2>
+    <p>If a listing is wrong, outdated, or you want it removed, use the same GitHub issue or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>. Please include the plant name, city and state, what should be added, corrected, or removed, and a public source URL if you have one. We do not charge for corrections or removals. We may ask you to confirm that you are authorized to make the request.</p>
+    <p class="note">We may ask you to point us to a public page before a change goes live. Do not send passwords, payment details, tax identifiers, or other sensitive credentials in a public issue.</p>
     """
     write(DIST / "claim" / "index.html", jinja.get_template("simple.html").render(
         title="Add or claim a plant — OpenCopack",
-        description="Ask to add or correct a co-packer listing. We only publish facts that a public source or the plant confirms.",
+        description="Ask to add, correct, or remove a co-packer listing. We only publish facts that a public source or the plant confirms.",
         canonical=canon("claim/"),
         nav="claim",
         root=root_prefix(1),
@@ -427,10 +491,12 @@ def build() -> None:
     <p>Every plant page names the public source we used and the date we retrieved it. The {len(listings)} listings in this build come from:</p>
     <ul>
       <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), retrieved {generated}. We included rows marked “Co Packer” that had a city plus published product types or a minimum. Shared kitchens were left out.</li>
-      <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/">Utah Department of Agriculture and Food Co-Packer Directory</a>, retrieved {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
+      <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/">Utah Department of Agriculture and Food Co-Packer Directory</a>, retrieved {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
       <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, retrieved {generated}. This is a curated subset (sauces, beverages, snacks, dry mixes, and plants that published a minimum), not the entire MDA list.</li>
       <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved {generated}.</li>
     </ul>
+    <h2>Link checks</h2>
+    <p>We re-check company website links from time to time. On {link_checks.get("checked", generated)} we found {len(link_checks.get("plants", {}))} listed websites that did not load or showed no company content, and those listings say so on the page. A listing stays because the source still names the company, but treat its contact details as unconfirmed.</p>
     <h2>What we will not do</h2>
     <ul>
       <li>Invent a company, address, phone number, email, minimum, certification, or process.</li>
@@ -438,7 +504,12 @@ def build() -> None:
       <li>Endorse a plant or guarantee open capacity.</li>
     </ul>
     <h2>Disclaimer</h2>
-    <p>OpenCopack is an informational directory. Listings can go stale the day after we copy them. Food safety, labeling, cottage-food rules, and inspection requirements vary by product and state. Talk to the plant and, where required, a process authority before you produce anything. Links to plant and official-directory sites are provided for verification and are not paid placements. Some guides include affiliate links to tools; those are disclosed on the page, and OpenCopack may earn a commission if you sign up through them.</p>
+    <p>OpenCopack is an informational directory. Listings can go stale the day after we copy them, and they can be incomplete or wrong. Food safety, labeling, cottage-food rules, and inspection requirements vary by product and state. Talk to the plant and, where required, a process authority before you produce anything. Guides that mention FDA, USDA, or organic rules are general information, not legal advice. Links to plant and official-directory sites are provided for verification and are not paid placements. Some guides include affiliate links to tools; those are disclosed on the page and in our <a href="../disclosure/">affiliate disclosure</a>, and OpenCopack may earn a commission if you sign up through them.</p>
+    <h2>No endorsement; trademarks</h2>
+    <p>A listing is not an endorsement of the plant, and it does not mean the listed company endorses OpenCopack. Company names and marks appear only to identify those businesses and their publicly described services.</p>
+    <h2>Corrections and removals</h2>
+    <p>If you want a listing corrected or removed, see <a href="../claim/">Add or claim a plant</a> or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+    <p>See also our <a href="../terms/">terms of use</a> and <a href="../privacy/">privacy policy</a>.</p>
     """
     write(DIST / "sources" / "index.html", jinja.get_template("simple.html").render(
         title="Sources and disclaimer — OpenCopack",
@@ -448,6 +519,40 @@ def build() -> None:
         root=root_prefix(1),
         body=sources_body,
     ))
+
+    # Privacy, terms, and affiliate disclosure (legal pages).
+    legal_updated = "November 28, 2026"
+    for page in (
+        {
+            "slug": "privacy",
+            "template": "privacy.html",
+            "title": "Privacy policy — OpenCopack",
+            "description": "How OpenCopack handles information, including Cloudflare Web Analytics, email, and listing requests.",
+        },
+        {
+            "slug": "terms",
+            "template": "terms.html",
+            "title": "Terms of use — OpenCopack",
+            "description": "Terms for using the OpenCopack directory, including listing accuracy, trademarks, and affiliate links.",
+        },
+        {
+            "slug": "disclosure",
+            "template": "disclosure.html",
+            "title": "Affiliate disclosure — OpenCopack",
+            "description": "OpenCopack may earn a commission from affiliate links to ReciPal and ShipBob. Co-packer listings are not paid placements.",
+        },
+    ):
+        write(
+            DIST / page["slug"] / "index.html",
+            jinja.get_template(page["template"]).render(
+                title=page["title"],
+                description=page["description"],
+                canonical=canon(f"{page['slug']}/"),
+                nav="about",
+                root=root_prefix(1),
+                legal_updated=legal_updated,
+            ),
+        )
 
     # Affiliate hop pages (not in the sitemap; noindex). A 1s meta-refresh
     # gives the Web Analytics beacon time to record the pageview as a click.
@@ -465,19 +570,39 @@ def build() -> None:
             ),
         )
 
+    # 404 page (GitHub Pages serves /404.html for unknown paths). Absolute root so it works at any depth.
+    write(DIST / "404.html", jinja.get_template("simple.html").render(
+        title="Page not found — OpenCopack",
+        description="That page does not exist on OpenCopack.",
+        canonical=canon("404.html"),
+        nav="",
+        root="/",
+        extra_head='<meta name="robots" content="noindex">',
+        body="""
+        <p class="kicker">404</p>
+        <h1>Page not found</h1>
+        <p>That address is not part of the directory. Try the <a href="/">directory</a>, browse by <a href="/states/">state</a> or <a href="/processes/">process</a>, or read the <a href="/guides/">guides</a>.</p>
+        """,
+    ))
+
     # robots + sitemap
     write(DIST / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /go/\nSitemap: {canon('sitemap.xml')}\n")
     (DIST / ".nojekyll").write_text("")
     write(DIST / "CNAME", "opencopack.com")
-    urls = [""]
-    urls += [f"plants/{p['slug']}/" for p in listings]
-    urls += ["states/", "processes/", "guides/", "about/", "claim/", "sources/"]
-    urls += [f"states/{a.lower()}/" for a in state_abbrs]
-    urls += [f"processes/{c['slug']}/" for c in categories_meta]
-    urls += [f"guides/{g['slug']}/" for g in guides]
+    # lastmod is the date the page's content last changed, not the build date.
+    newest_guide = max((g.get("updated") or g.get("date") or generated for g in guides), default=generated)
+    checked = link_checks.get("checked") or generated
+    urls = [("", max(checked, newest_guide))]
+    urls += [(f"plants/{p['slug']}/", checked if p["slug"] in link_status else generated) for p in listings]
+    urls += [("states/", generated), ("processes/", generated), ("guides/", newest_guide),
+             ("about/", generated), ("claim/", "2026-11-28"), ("sources/", checked),
+             ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-11-28")]
+    urls += [(f"states/{a.lower()}/", generated) for a in state_abbrs]
+    urls += [(f"processes/{c['slug']}/", generated) for c in categories_meta]
+    urls += [(f"guides/{g['slug']}/", g.get("updated") or g.get("date") or generated) for g in guides]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        sm.append(f"  <url><loc>{canon(u)}</loc><lastmod>{TODAY}</lastmod></url>")
+    for u, lm in urls:
+        sm.append(f"  <url><loc>{canon(u)}</loc><lastmod>{lm}</lastmod></url>")
     sm.append("</urlset>")
     write(DIST / "sitemap.xml", "\n".join(sm) + "\n")
 

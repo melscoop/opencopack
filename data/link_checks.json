@@ -1,0 +1,37 @@
+{
+  "checked": "2026-11-28",
+  "plants": {
+    "foremother-foods-llc-boulder-co": {
+      "status": "dead",
+      "note": "The domain picaflor.co no longer resolves (no DNS record)."
+    },
+    "mineralife-nutraceuticals-llc-colorado-springs-co": {
+      "status": "dead",
+      "note": "The domain mylabelcbd.com no longer resolves (no DNS record)."
+    },
+    "two-moms-in-the-raw-longmont-co": {
+      "status": "dead",
+      "note": "The domain twomomsintheraw.com has no web host record, so the site cannot load."
+    },
+    "ava-manufacturing-denver-co": {
+      "status": "error",
+      "note": "The site's home page returned a 404 error."
+    },
+    "kitchen-network-bottling-co-denver-co": {
+      "status": "error",
+      "note": "The site did not respond (a server timeout)."
+    },
+    "golden-moon-distillery-golden-co": {
+      "status": "error",
+      "note": "The site did not load."
+    },
+    "deer-trail-gold-mining-company-deer-trail-co": {
+      "status": "error",
+      "note": "The site redirects to a generic landing page instead of a company site."
+    },
+    "culinaire-denver-co": {
+      "status": "error",
+      "note": "The home page loaded with no content."
+    }
+  }
+}

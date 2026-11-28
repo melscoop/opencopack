@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block head %}{% if extra_head %}{{ extra_head|safe }}{% endif %}{% endblock %}
 {% block content %}
 <article class="page">
   <div class="wrap prose">

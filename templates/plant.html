@@ -15,7 +15,7 @@
         <h2 id="sheet-h" class="sheet-title">Spec sheet <span>from public sources</span></h2>
         <dl class="dl">
           <div><dt>Website</dt>
-          <dd>{% if p.website %}<a href="{{ p.website }}" rel="nofollow noopener">{{ p.website }}</a>{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.website and site_check and site_check.status == 'dead' %}<span class="mono">{{ p.website }}</span><br><span class="note">Not linked: {{ site_check.note }} Checked {{ link_checks_date }}. The source still lists it, so confirm by phone or email.</span>{% elif p.website %}<a href="{{ p.website }}" rel="nofollow noopener">{{ p.website }}</a>{% if site_check %}<br><span class="note">When we checked on {{ link_checks_date }}: {{ site_check.note }} The link is kept because the source lists it; confirm by phone or email.</span>{% endif %}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
           <div><dt>Phone</dt>
           <dd>{% if p.phone %}<span class="mono">{{ p.phone }}</span>{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
           <div><dt>Email</dt>
@@ -29,7 +29,7 @@
           <div><dt>Certifications mentioned</dt>
           <dd>{% if p.certifications %}{{ p.certifications|join(', ') }}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
           <div class="{{ 'hl' if p.moq else '' }}"><dt>Published minimum</dt>
-          <dd>{% if p.moq %}<strong>{{ p.moq }}</strong>{% else %}<span class="blank">Not published in our sources — ask the plant.</span>{% endif %}</dd></div>
+          <dd>{% if p.moq %}<strong{% if p.moq|length > 40 %} class="long"{% endif %}>{{ p.moq }}</strong>{% else %}<span class="blank">Not published in our sources — ask the plant.</span>{% endif %}</dd></div>
         </dl>
       </section>
       {% if p.notes %}
@@ -52,13 +52,18 @@
     <aside class="side">
       <div class="side-box">
         <h2>Is this yours?</h2>
-        <p>Correct a fact, add a published minimum, or claim this plant.</p>
+        <p>Correct a fact, add a published minimum, claim this plant, or ask us to remove the listing.</p>
         <p><a class="btn" href="{{ root }}claim/?plant={{ p.slug }}">Claim or update</a></p>
       </div>
       <div class="side-box">
         <h2>More in {{ p.state }}</h2>
         <p><a href="{{ root }}states/{{ p.state_abbr|lower }}/">All {{ p.state }} listings</a></p>
         {% for c in p.categories[:2] %}<p><a href="{{ root }}processes/{{ c }}/">{{ category_names[c] }} co-packers</a></p>{% endfor %}
+      </div>
+      <div class="side-box">
+        <h2>Before you call</h2>
+        <p><a href="{{ root }}guides/how-to-brief-a-copacker/">How to brief a co-packer</a></p>
+        <p><a href="{{ root }}guides/what-a-minimum-run-means/">What a minimum run means</a></p>
       </div>
     </aside>
   </div>

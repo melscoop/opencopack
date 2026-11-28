@@ -244,7 +244,7 @@ def load_utah() -> list[dict]:
     """
     source = {
         "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-        "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+        "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
         "retrieved": RETRIEVED,
     }
     # Official-directory fields + website-confirmed legal/trade name
@@ -529,10 +529,12 @@ def load_gap_states() -> list[dict]:
             "city": "Lincoln",
             "state_abbr": "RI",
             "website": "https://palatepack.com/",
-            "product_types": "House beverages for restaurant and hospitality groups; alcoholic and non-alcoholic; canning and glass bottling",
-            "processes": ["Beverage co-packing", "Canning", "Glass bottling", "Private label programs", "Ship-in repacking", "Formulation"],
-            "notes": "The company's website describes beverage co-packing in Lincoln, Rhode Island, including private-label programs, canning (it mentions four can sizes from 7.…), glass bottling, alcoholic and non-alcoholic drinks, and ship-in repacking. On minimums it says production programs are built around full runs; no numeric MOQ was published in the text captured.",
-            "sources": [{"name": "Palate Pack", "url": "https://palatepack.com/", "retrieved": RETRIEVED}],
+            "product_types": "Ready-to-drink beverages in aluminum cans (7.5 oz to 16 oz); alcoholic and non-alcoholic; private label and ship-in repacking",
+            "processes": ["Beverage co-packing", "Canning", "Private label programs", "Ship-in repacking", "Formulation"],
+            "moq": "Pilot day: $25,000 for line time, no minimum quantity. Production: no minimum; about 20,000 cans per run is most efficient. Private label: 100,000+ cans per year across the program.",
+            "startup_friendly": True,
+            "notes": "Updated 2026-11-28 to match the company's current website. The site says it is built for aluminum cans (7.5 oz to 16 oz) and ready-to-drink beverages, carbonated or still, alcoholic or non-alcoholic, with pilot days, production runs, private label programs, and ship-in repacking. It also says it may not be a fit if you need aseptic or retort processing, glass bottles, hot-fill, kegs, pouches, or PET bottles. Our 2026-11-19 version of this listing mentioned glass bottling, which the current site does not support.",
+            "sources": [{"name": "Palate Pack", "url": "https://palatepack.com/", "retrieved": "2026-11-28"}],
         },
     ]
     out = []

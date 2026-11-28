@@ -510,7 +510,7 @@
       "moq": "",
       "moq_published": false,
       "startup_friendly": false,
-      "notes": "Ready Foods is a family-owned company in Denver that has been creating delicious labor-saving solutions for foodservice operators for over 50 years. We focus on kettle-cooked foods like soups, sauces, beans and dips. Our R&D chefs work closely with our QA team to create a full-service experience for our customers, complete with recipe development and ingredient sourcing support. We work hard to ensure our teammates and the food we make are safe! Learn more about our high food safety standards on our website. Interested in talking about a project? Reach out, we’d love to be a resource for you.0",
+      "notes": "The source described Ready Foods as a family-owned Denver company that has made kettle-cooked foods such as soups, sauces, beans, and dips for foodservice operators for over 50 years, and mentioned recipe development and ingredient-sourcing support. Confirm current capabilities with the company.",
       "sources": [
         {
           "name": "Colorado Department of Agriculture Co-Pack Directory",
@@ -1062,7 +1062,7 @@
       "moq": "Typically 1-shift per flavor; approx 3,000-5,000 lb/flavor.",
       "moq_published": true,
       "startup_friendly": false,
-      "notes": "Powered by industry veterans in entrepreneurship, branding, manufacturing, and R&D, Awakened Food Crafters is here to be your trusted business partner. We will help you achieve your growth vision through a shared commitment to quality, innovation, and strong communication.",
+      "notes": "The source described Awakened Food Crafters as a manufacturing and R&D partner and used language about working with brands on growth, quality, and communication. Confirm current capabilities with the company.",
       "sources": [
         {
           "name": "Colorado Department of Agriculture Co-Pack Directory",
@@ -1128,7 +1128,7 @@
       "moq": "250,000 lbs annually",
       "moq_published": true,
       "startup_friendly": false,
-      "notes": "We specialize in kettle-cooked foods, including organic, gluten-free, conventional, and USDA proteins.",
+      "notes": "The source stated that the company specializes in kettle-cooked foods, including organic, gluten-free, conventional, and USDA proteins.",
       "sources": [
         {
           "name": "Colorado Department of Agriculture Co-Pack Directory",
@@ -1796,7 +1796,7 @@
       "moq": "1,000 units",
       "moq_published": true,
       "startup_friendly": false,
-      "notes": "MDA: all natural and organic certified. We do not run nuts through our system.",
+      "notes": "MDA: the source described the plant as all natural and organic certified, and stated that nuts are not run through the system.",
       "sources": [
         {
           "name": "Minnesota Department of Agriculture Co-Packer Directory",
@@ -1915,7 +1915,7 @@
       "moq": "400 units",
       "moq_published": true,
       "startup_friendly": false,
-      "notes": "We're a one stop shop for dry ingredient co-packing, co-branding, and private label packing. FishSki Provisions is happy to lend our food manufacturing expertise to help your brand grow; support your event, and/or private label.",
+      "notes": "The source described FishSki Provisions as offering dry-ingredient co-packing, co-branding, and private-label packing, and said it also supports events and private label. Confirm current capabilities with the company.",
       "sources": [
         {
           "name": "Colorado Department of Agriculture Co-Pack Directory",
@@ -2144,11 +2144,10 @@
       "website": "https://palatepack.com/",
       "phone": "",
       "email": "",
-      "product_types": "House beverages for restaurant and hospitality groups; alcoholic and non-alcoholic; canning and glass bottling",
+      "product_types": "Ready-to-drink beverages in aluminum cans (7.5 oz to 16 oz); alcoholic and non-alcoholic; private label and ship-in repacking",
       "processes": [
         "Beverage co-packing",
         "Canning",
-        "Glass bottling",
         "Private label programs",
         "Ship-in repacking",
         "Formulation"
@@ -2157,15 +2156,15 @@
         "beverages"
       ],
       "certifications": [],
-      "moq": "",
-      "moq_published": false,
-      "startup_friendly": false,
-      "notes": "The company's website describes beverage co-packing in Lincoln, Rhode Island, including private-label programs, canning (it mentions four can sizes from 7.…), glass bottling, alcoholic and non-alcoholic drinks, and ship-in repacking. On minimums it says production programs are built around full runs; no numeric MOQ was published in the text captured.",
+      "moq": "Pilot day: $25,000 for line time, no minimum quantity. Production: no minimum; about 20,000 cans per run is most efficient. Private label: 100,000+ cans per year across the program.",
+      "moq_published": true,
+      "startup_friendly": true,
+      "notes": "Updated 2026-11-28 to match the company's current website. The site says it is built for aluminum cans (7.5 oz to 16 oz) and ready-to-drink beverages, carbonated or still, alcoholic or non-alcoholic, with pilot days, production runs, private label programs, and ship-in repacking. It also says it may not be a fit if you need aseptic or retort processing, glass bottles, hot-fill, kegs, pouches, or PET bottles. Our 2026-11-19 version of this listing mentioned glass bottling, which the current site does not support.",
       "sources": [
         {
           "name": "Palate Pack",
           "url": "https://palatepack.com/",
-          "retrieved": "2026-11-19"
+          "retrieved": "2026-11-28"
         }
       ]
     },
@@ -2240,7 +2239,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2285,7 +2284,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2330,7 +2329,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2376,7 +2375,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2414,7 +2413,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2456,7 +2455,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2498,7 +2497,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {
@@ -2539,7 +2538,7 @@
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
-          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packers/",
+          "url": "https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/",
           "retrieved": "2026-11-19"
         },
         {

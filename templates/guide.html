@@ -9,10 +9,22 @@
       {% if guide.description %}<p class="standfirst">{{ guide.description }}</p>{% endif %}
       <p class="byline"><span>OpenCopack</span>{% if guide.date %}<span>Published <time datetime="{{ guide.date }}">{{ guide.date }}</time></span>{% endif %}{% if guide.updated %}<span>Updated <time datetime="{{ guide.updated }}">{{ guide.updated }}</time></span>{% endif %}</p>
     </header>
+    {% if guide.body and '/go/' in guide.body %}
+    <p class="callout">This page contains affiliate links. OpenCopack may earn a commission if you sign up through them. See our <a href="{{ root }}disclosure/">affiliate disclosure</a>.</p>
+    {% endif %}
     <div class="article-body guide">
       {{ guide.body | safe }}
-      <p class="disclaimer">This is general information, not legal, food-safety, or business advice. Confirm process, labeling, and inspection rules with a process authority and the plant.</p>
+      <p class="disclaimer">This is general information, not legal, regulatory, food-safety, labeling, or business advice. It is not a determination of how FDA, USDA, or state rules apply to your product. Confirm process, labeling, certification, and inspection requirements with a process authority, a certifier where relevant, and the plant.</p>
     </div>
+    {% if more_guides %}
+    <nav class="more-guides" aria-labelledby="more-h">
+      <h2 id="more-h">More guides</h2>
+      <ul>
+      {% for m in more_guides %}<li><a href="{{ root }}guides/{{ m.slug }}/">{{ m.title }}</a></li>{% endfor %}
+      <li><a href="{{ root }}states/">Browse co-packers by state</a></li>
+      </ul>
+    </nav>
+    {% endif %}
   </div>
 </article>
 {% endblock %}
