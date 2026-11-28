@@ -80,21 +80,20 @@ function hostOf(url) {
   try { return new URL(/^https?:\/\//i.test(url) ? url : "https://" + url).hostname.toLowerCase().replace(/^www\./, ""); } catch { return ""; }
 }
 async function plants(env, ctx) {
-  const url = env.SITE_ORIGIN + "/plants.json";
-  const cache = caches.default;
-  let res = await cache.match(url);
-  if (!res) {
-    res = await fetch(url, { cf: { cacheTtl: 600 } });
-    if (!res.ok) res = new Response('{"plants":{}}');
-    else {
-    const copy = new Response(res.clone().body, { headers: { "Content-Type": "application/json", "Cache-Control": "max-age=600" } });
-    ctx.waitUntil(cache.put(url, copy));
+  // Cached per isolate for 10 minutes; the edge cache also holds successful responses for 10 minutes.
+  const now = Date.now();
+  if (!globalThis.__plants || now - globalThis.__plants.t > 600000) {
+    let map = {};
+    const res = await fetch(env.SITE_ORIGIN + "/plants.json", { cf: { cacheTtlByStatus: { "200-299": 600, "300-599": 0 } } });
+    if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      map = data.plants || {};
     }
+    globalThis.__plants = { t: Object.keys(map).length ? now : now - 540000, map, status: res.status };
   }
-  const data = await res.json().catch(() => ({ plants: {} }));
-  data.plants = data.plants || {};
-  if (env.TEST_PLANTS) Object.assign(data.plants, JSON.parse(env.TEST_PLANTS));
-  return data.plants || {};
+  const out = { ...globalThis.__plants.map };
+  if (env.TEST_PLANTS) Object.assign(out, JSON.parse(env.TEST_PLANTS));
+  return out;
 }
 function domainMatch(emailDomain, siteDomain) {
   if (!emailDomain || !siteDomain) return false;
@@ -197,7 +196,7 @@ async function handleClaim(req, env, ctx) {
   const siteDomain = matched || domains[0] || "";
   let status = "manual-review", verification = "manual", reason = "";
   if (!plant) reason = "listing not found";
-  else if (FREE_MAIL.has(emailDomain)) reason = "free email provider";
+  else if (FREE_MAIL.has(emailDomain) && !(env.TEST_PLANTS && plant_slug.startsWith("zz-test-") && plant.test_allow_freemail)) reason = "free email provider";
   else if (!domains.length) reason = "listing has no website or company email domain";
   else if (!matched) reason = "email domain does not match listing website";
   else { status = "new"; verification = "pending-email"; reason = "domain match"; }
@@ -560,7 +559,10 @@ export default {
     const p = url.pathname;
     try {
       if (p === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { ...BASE_HEADERS, "Content-Type": "text/plain" } });
-      if (p === "/health" || p === "/") return json({ ok: true, service: "opencopack-claims", turnstile: !!env.TURNSTILE_SECRET, mail: env.RESEND_API_KEY ? "resend" : "cloudflare" });
+      if (p === "/health" || p === "/") {
+        let n = 0; try { n = Object.keys(await plants(env, ctx)).length; } catch {}
+        return json({ ok: true, service: "opencopack-claims", turnstile: !!env.TURNSTILE_SECRET, mail: env.RESEND_API_KEY ? "resend" : "cloudflare", listings: n, listings_status: globalThis.__plants?.status });
+      }
       if (p === "/claim") {
         if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env) });
         if (req.method === "POST") return await handleClaim(req, env, ctx);
