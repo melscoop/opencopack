@@ -9,13 +9,13 @@
       <p class="lede">{{ lede }}</p>
     </header>
     {% if listings %}
-    <p class="count-line">{{ listings|length }} plant{{ 's' if listings|length != 1 else '' }} in this view</p>
+    <p class="count-line">{{ listings|length }} plant{{ 's' if listings|length != 1 else '' }} listed</p>
     {% set tbody_id = "" %}{% set filterable = false %}
     {% include "_plant_table.html" %}
     {% else %}
     <div class="empty">
-      <h2>No publicly sourced listing yet</h2>
-      <p>We looked for a public co-packing offer in this view and have not yet found one to list from a public source. That is not an inspection or an endorsement. If you operate a plant here, <a href="{{ root }}claim/">send a claim</a> with a page on your site that states you do contract manufacturing or private-label packing.</p>
+      <h2>No listings yet</h2>
+      <p>We have not found a co-packer to list here. If you operate a plant in this state or category, <a href="{{ root }}claim/">send a claim</a> with a page on your site that states you do contract manufacturing or private-label packing.</p>
     </div>
     {% endif %}
   </div>

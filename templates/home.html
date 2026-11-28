@@ -4,8 +4,8 @@
   <div class="wrap masthead-grid">
     <div>
       <p class="kicker">Directory of U.S. contract food manufacturers</p>
-      <h1>Co-packers for food and beverage brands, listed from public sources.</h1>
-      <p class="lede">Search plants by state, process, certification, and published minimum. Every listing links to the state agriculture directory or company page it came from. If a source didn’t publish a minimum or a certification, the field stays blank.</p>
+      <h1>Find a co-packer by state, process, and published minimums.</h1>
+      <p class="lede">Search U.S. food and beverage plants, then read plain guides on what to ask before you call. Every listing links to the state agriculture directory or company page it came from. If a source didn’t publish a minimum or a certification, the field stays blank.</p>
     </div>
     <aside class="spec" aria-label="About this data">
       <p class="spec-title">Directory record</p>
@@ -67,7 +67,7 @@
       {% endfor %}
     </ul>
   </section>
-  <p class="disclaimer">Seed data retrieved {{ generated }}. See <a href="{{ root }}sources/">how listings are sourced</a>. This first release emphasizes Colorado, Minnesota, Utah, and states that a competing directory had left thin (Oklahoma, Rhode Island, South Dakota). Wyoming and Washington, D.C. are still empty here because we could not yet verify a plant that publicly offers co-packing.</p>
+  <p class="disclaimer">Listings were compiled on {{ generated }} from official state directories and company websites. They are not inspections or endorsements; confirm details with the plant. This first release covers Colorado, Minnesota, and Utah most thoroughly, and also includes Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. have no listings yet. See <a href="{{ root }}sources/">how listings are sourced</a>.</p>
 </div>
 {% endblock %}
 {% block scripts %}
