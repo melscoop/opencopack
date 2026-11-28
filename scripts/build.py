@@ -484,6 +484,18 @@ def build() -> None:
     # copy data for transparency
     shutil.copy(ROOT / "data" / "copackers.json", DIST / "copackers.json")
 
+    # Affiliate-link guard: every /go/ link must be rel="sponsored nofollow" or the build fails.
+    import re as _re
+    bad = []
+    for f in DIST.rglob("*.html"):
+        for tag in _re.findall(r'<a\b[^>]*href="/go/[^"]*"[^>]*>', f.read_text()):
+            m = _re.search(r'rel="([^"]*)"', tag)
+            rels = set((m.group(1) if m else "").split())
+            if not {"sponsored", "nofollow"} <= rels:
+                bad.append(f"{f.relative_to(DIST)}: {tag}")
+    if bad:
+        raise SystemExit("Affiliate links missing rel=sponsored nofollow:\n" + "\n".join(bad))
+
     published_guides = [g["slug"] for g in guides]
     (ROOT / "logs").mkdir(exist_ok=True)
     print(f"Built {len(list(DIST.rglob('index.html')))} HTML pages into {DIST}")
