@@ -73,6 +73,22 @@ STARTUP_RE = re.compile(
 )
 
 
+# Verified corrections (2026-11-28 fact-check). Applied after compilation, keyed by slug.
+# Each value overrides the field of the same name; the reason and source are recorded alongside.
+CORRECTIONS = {
+    # Griffin's own page (https://griffinfoods.com/private-label/) lists Phone: 918-687-6311.
+    "griffin-food-company-muskogee-ok": {"phone": "918-687-6311"},
+    # Firefly's co-packing page says it sources organic ingredients; it does not claim an organic certification.
+    "firefly-brew-tulsa-ok": {"certifications": []},
+    # MDA detail block for Bare Honey: "Minimum Order Size: 200 gallons".
+    "bare-honey-co-food-manufacturing-minneapolis-mn": {"moq": "200 gallons", "moq_published": True},
+    # triscofoods.com.au redirects to triscofoods.com; the Colorado Springs plant is described at /usa-capabilities/.
+    "trisco-foods-colorado-springs-co": {"website": "https://triscofoods.com/usa-capabilities/"},
+    # yumbanashoppe.com does not load; the company's site with a Co-Packing page is yumbanaglutenfree.com.
+    "yumbana-llc-castle-rock-co": {"website": "https://www.yumbanaglutenfree.com/"},
+}
+
+
 def slugify(text: str) -> str:
     text = text.lower()
     text = re.sub(r"[^a-z0-9]+", "-", text)
@@ -421,12 +437,12 @@ def load_gap_states() -> list[dict]:
             "address": "111 S. Cherokee",
             "zip": "74403",
             "website": "https://griffinfoods.com/private-label/",
-            "phone": "",  # site said "Call us!" and listed 3579 in a truncated block; do not guess the full number
+            "phone": "918-687-6311",  # Phone: 918-687-6311 in the site footer (verified 2026-11-28)
             "email": "info@griffinfoods.com",
             "product_types": "Liquid and semi-solid foods including hot sauces, mustards, imitation vanilla, corn syrup, and molasses",
             "processes": ["Private label", "Contract manufacturing", "Contract packaging", "Pump/fill for hot sauces and other liquid foods"],
             "certifications": ["SQF", "GFSI", "Kosher", "USDA Organic", "MBE"],
-            "notes": "Griffin's Private Label page says it specializes in production and packaging of liquid and semi-solid foods, is GFSI certified through an annual SQF audit, packages Kosher under OU (Circle U), and has USDA Organic production certification under the Oklahoma Department of Agriculture (ODAFF). It describes itself as an experienced private label and contract manufacturer. A full phone number was not clearly captured from the page, so it is omitted here.",
+            "notes": "Griffin's Private Label page says it specializes in production and packaging of liquid and semi-solid foods, is GFSI certified through an annual SQF audit, packages Kosher under OU (Circle U), and has USDA Organic production certification under the Oklahoma Department of Agriculture (ODAFF). It describes itself as an experienced private label and contract manufacturer.",
             "sources": [{"name": "Griffin Foods — Private Label", "url": "https://griffinfoods.com/private-label/", "retrieved": RETRIEVED}],
         },
         {
@@ -579,6 +595,8 @@ def main() -> None:
             rec["slug"] = f"{base}-{i}"
             i += 1
         seen.add(rec["slug"])
+    for rec in records:
+        rec.update(CORRECTIONS.get(rec["slug"], {}))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated": RETRIEVED,

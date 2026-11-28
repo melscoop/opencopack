@@ -141,7 +141,7 @@
       "state_abbr": "CO",
       "address": "651 Topeka Way, Suite 500",
       "zip": "80109",
-      "website": "https://yumbanashoppe.com",
+      "website": "https://www.yumbanaglutenfree.com/",
       "phone": "303-957-8175",
       "email": "chris@yumbana.com",
       "product_types": "Bread/Cakes, Cookies/Crackers, Grains/Nuts/Seeds, Icings, Bars, Frozen Specialties",
@@ -205,7 +205,7 @@
       "state_abbr": "CO",
       "address": "1555 Garden of the Gods Road",
       "zip": "80907",
-      "website": "https://triscofoods.com.au",
+      "website": "https://triscofoods.com/usa-capabilities/",
       "phone": "719-266-5900",
       "email": "peter@triscofoods.com",
       "product_types": "Shelf Stable Sweet and Savory liquids (dressings/sauces, syrups, condiments, beverages and other liquids); liquid thickener for beverages",
@@ -1552,8 +1552,8 @@
         "jams-and-spreads"
       ],
       "certifications": [],
-      "moq": "",
-      "moq_published": false,
+      "moq": "200 gallons",
+      "moq_published": true,
       "startup_friendly": false,
       "notes": "",
       "sources": [
@@ -1967,7 +1967,7 @@
       "address": "111 S. Cherokee",
       "zip": "74403",
       "website": "https://griffinfoods.com/private-label/",
-      "phone": "",
+      "phone": "918-687-6311",
       "email": "info@griffinfoods.com",
       "product_types": "Liquid and semi-solid foods including hot sauces, mustards, imitation vanilla, corn syrup, and molasses",
       "processes": [
@@ -1990,7 +1990,7 @@
       "moq": "",
       "moq_published": false,
       "startup_friendly": false,
-      "notes": "Griffin's Private Label page says it specializes in production and packaging of liquid and semi-solid foods, is GFSI certified through an annual SQF audit, packages Kosher under OU (Circle U), and has USDA Organic production certification under the Oklahoma Department of Agriculture (ODAFF). It describes itself as an experienced private label and contract manufacturer. A full phone number was not clearly captured from the page, so it is omitted here.",
+      "notes": "Griffin's Private Label page says it specializes in production and packaging of liquid and semi-solid foods, is GFSI certified through an annual SQF audit, packages Kosher under OU (Circle U), and has USDA Organic production certification under the Oklahoma Department of Agriculture (ODAFF). It describes itself as an experienced private label and contract manufacturer.",
       "sources": [
         {
           "name": "Griffin Foods — Private Label",
@@ -2120,9 +2120,7 @@
       "categories": [
         "beverages"
       ],
-      "certifications": [
-        "Organic"
-      ],
+      "certifications": [],
       "moq": "",
       "moq_published": false,
       "startup_friendly": true,
