@@ -99,7 +99,8 @@
       "description": "Why some listings mention capsules, gummies, or skincare, and how we decided they still belong.",
       "body": "<p>OpenCopack is a food and beverage directory, but official lists — especially Utah’s — include plants that also pack dietary supplements, stick packs, or even skincare. We included a plant if the official food-and-agriculture directory listed it as a co-packer and it also handles food, beverages, or supplements. We did not create a skincare-only category.</p>\n<p>If you need a supplement contract manufacturer, read the source carefully: a gummy line and a hot-fill sauce line are not the same. The <a href=\"../../processes/supplements/\">supplements</a> hub collects listings whose sources mentioned that work.</p>",
       "status": "queued",
-      "published_on": null
+      "published_on": null,
+      "notes": "Link to /processes/supplements/ hub and add a link back from the hub to this guide."
     },
     {
       "id": 16,
@@ -119,7 +120,8 @@
       "description": "A way to use the directory’s published-minimum filter, with examples copied from official sources — not a ranking and not a promise.",
       "body": "<p>Use the home-page checkbox “Only plants that published a minimum,” then read the actual text. Whether a number is “small” depends on your recipe. Fifty gallons of sauce is a different commitment than 50,000 bars.</p>\n<p>Examples of lower published figures in this seed, each copied from an official directory or company page and cited on the listing, include Colorado rows such as 40 or 50 gallons for some sauce plants, 200 pounds at Boulder Sausage, and “None” where the sheet said so; Minnesota rows such as a 20-pound sausage minimum, 50 pounds of coffee per SKU, 100 pounds at Particle Control, and “no minimums” at Kaye Family Foods; and Focused Fluids’ company-page figure of 5,000 units. Look each one up rather than taking this paragraph as a complete or current price list.</p>\n<p>More context: <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
       "status": "queued",
-      "published_on": null
+      "published_on": null,
+      "notes": "Check Kaye Family Foods state: data says WI, draft says MN."
     },
     {
       "id": 11,
