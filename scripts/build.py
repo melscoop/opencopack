@@ -155,6 +155,7 @@ def fit_meta(text: str, limit: int = 155) -> str:
     weak = {
         "a", "an", "the", "and", "or", "to", "for", "so", "can", "of", "in", "on",
         "at", "by", "with", "from", "actually", "what", "if", "than", "but", "as",
+        "this", "these", "those", "their", "its",
     }
 
     def awkward(cut: str) -> bool:
@@ -283,18 +284,28 @@ def moq_clause(p: dict) -> str:
     return f" Published minimum: {moq}."
 
 
+def _balanced(text: str) -> bool:
+    """Reject cuts that leave a parenthesis or bracket open."""
+    return (
+        text.count("(") == text.count(")")
+        and text.count("[") == text.count("]")
+        and text.count("{") == text.count("}")
+    )
+
+
 def shorten_part(part: str, budget: int) -> str:
     """Longest prefix of one category clause that fits budget, at a clean boundary."""
     part = (part or "").strip()
     if budget < 12:
         return ""
     if len(part) <= budget:
-        return part
+        return part if _balanced(part) else ""
     weak_end = {"and", "or", "including", "with", "for", "to", "of", "the", "a", "an", "as", "plus", "other"}
     candidates: list[str] = []
     # Only strong clause boundaries — never a generic space, which cuts mid-phrase
     # ("Acidic and acidified canned foods" must not become "Acidic and acidified").
-    for sep in ("; ", ", and ", ", ", " including ", " and other "):
+    # " (" lets a long parenthetical drop as a unit instead of cutting inside it.
+    for sep in ("; ", ", and ", ", ", " including ", " and other ", " ("):
         start = 0
         while True:
             found = part.find(sep, start)
@@ -303,7 +314,7 @@ def shorten_part(part: str, budget: int) -> str:
             cand = part[:found].strip().rstrip(" ,;:.-")
             while cand.split() and cand.split()[-1].lower().rstrip(".,;:") in weak_end:
                 cand = " ".join(cand.split()[:-1]).rstrip(" ,;:.-")
-            if cand and len(cand) <= budget:
+            if cand and len(cand) <= budget and _balanced(cand):
                 candidates.append(cand)
             start = found + len(sep)
     if not candidates:
@@ -451,11 +462,18 @@ def process_description(lede: str, count: int) -> str:
         body = lede + "."
     else:
         body = ""
-    if count and body:
-        body = f"{body} {count} listed in this directory."
-    elif count:
-        body = f"{count} listed in this directory."
-    return fit_meta(body, 155)
+    limit = 160
+    if count:
+        suffixes = [f" {count} listed in this directory.", f" {count} listed."]
+        for suf in suffixes:
+            text_opt = (body + suf) if body else suf.lstrip()
+            if len(text_opt) <= limit:
+                return text_opt
+        # Prefer a complete lede over a broken count sentence.
+        if body and len(body) <= limit:
+            return body
+        return fit_meta(body or f"{count} listed in this directory.", limit)
+    return fit_meta(body, limit)
 
 def dumps(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2)
@@ -712,7 +730,7 @@ def build() -> None:
         page = jinja.get_template("guide.html").render(
             more_guides=others,
             title=page_title(g["title"]),
-            description=fit_meta(g.get("description") or g["title"], 155),
+            description=fit_meta(g.get("description") or g["title"], 160),
             canonical=canon(f"guides/{g['slug']}/"),
             nav="guides",
             root=root_prefix(2),
