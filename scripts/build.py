@@ -8,6 +8,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 import os
+import re
 
 from markupsafe import escape
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -146,21 +147,333 @@ def breadcrumb_ld(trail: list[tuple[str, str]]) -> dict:
     }
 
 
-def plant_description(p: dict) -> str:
-    """Meta description: product types if published, else a plain factual sentence."""
-    where = ", ".join(x for x in (p["city"], p["state"]) if x)
-    base = (p["product_types"] or "").strip()
-    if len(base) >= 60:
-        text = base
-    else:
-        text = f"{p['name']} is a food business in {where}, listed from public sources."
-        if base:
-            text += f" Products listed: {base}."
-        text += " Source and contact details listed."
-    if len(text) > 160:
-        text = text[:157].rsplit(" ", 1)[0].rstrip(",;: ") + "…"
-    return text
+def fit_meta(text: str, limit: int = 155) -> str:
+    """Shorten to limit at a clause or word boundary. Never mid-word, never ellipsis."""
+    text = " ".join((text or "").split())
+    if len(text) <= limit:
+        return text
+    weak = {
+        "a", "an", "the", "and", "or", "to", "for", "so", "can", "of", "in", "on",
+        "at", "by", "with", "from", "actually", "what", "if", "than", "but", "as",
+        "this", "these", "those", "their", "its",
+    }
 
+    def awkward(cut: str) -> bool:
+        words = cut.rstrip(".!?").split()
+        if not words:
+            return True
+        last = words[-1].lower().rstrip(".,;:")
+        if last in weak:
+            return True
+        if len(words) >= 2 and words[-2].lower().rstrip(".,;:") in {"so", "and", "or", "if", "than", "but"}:
+            return True
+        if (
+            len(words) >= 3
+            and words[-2].lower().rstrip(".,;:") in {"a", "an", "the"}
+            and words[-3].lower().rstrip(".,;:") in {"so", "and", "or", "to", "for", "with", "from"}
+        ):
+            return True
+        return False
+
+    best = ""
+    for sep in ("; ", ", and ", ", ", ": "):
+        idx = text.rfind(sep, 0, limit + 1)
+        if idx >= 80:
+            cut = text[:idx].rstrip(" ,;:.-")
+            if not cut.endswith((".", "!", "?")):
+                cut += "."
+            if 120 <= len(cut) <= limit and not awkward(cut) and len(cut) > len(best):
+                best = cut
+    words = text.split()
+    for i in range(len(words), 0, -1):
+        cand = " ".join(words[:i]).rstrip(" ,;:.-")
+        if not cand.endswith((".", "!", "?")):
+            cand += "."
+        if len(cand) <= limit and not awkward(cand):
+            if len(cand) > len(best):
+                best = cand
+            break
+    if best:
+        return best
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:.-") + "."
+    while len(cut) > limit:
+        parts = cut[:-1].rsplit(" ", 1)
+        if len(parts) < 2:
+            return cut[: limit - 1].rstrip() + "."
+        cut = parts[0].rstrip(" ,;:.-") + "."
+    return cut
+
+
+
+def contact_fields(p: dict) -> list[str]:
+    """Fields the plant page actually renders (non-empty website, phone, or email)."""
+    fields: list[str] = []
+    if (p.get("website") or "").strip():
+        fields.append("website")
+    if (p.get("phone") or "").strip():
+        fields.append("phone")
+    if (p.get("email") or "").strip():
+        fields.append("email")
+    return fields
+
+
+def contact_clause(fields: list[str]) -> str:
+    if not fields:
+        return ""
+    if fields == ["website"]:
+        return " A website is listed."
+    if fields == ["phone"]:
+        return " A phone number is listed."
+    if fields == ["email"]:
+        return " An email address is listed."
+    if fields == ["website", "phone"]:
+        return " Website and phone are listed."
+    if fields == ["website", "email"]:
+        return " Website and email are listed."
+    if fields == ["phone", "email"]:
+        return " Phone and email are listed."
+    return " Website, phone, and email are listed."
+
+
+def category_parts(p: dict) -> list[str]:
+    raw = (p.get("product_types") or "").strip()
+    if raw:
+        # Semicolon groups are whole clauses (e.g. products vs. private-label notes).
+        joiner = "; " if ";" in raw else ", "
+        sep = ";" if ";" in raw else ","
+        return [x.strip().rstrip(".") for x in raw.split(sep) if x.strip()], joiner
+    parts = []
+    for c in p.get("categories") or []:
+        parts.append(CATEGORY_NAMES.get(c, c))
+    return parts, ", "
+
+
+def listed_for(parts: list[str], joiner: str = ", ") -> str:
+    if not parts:
+        return "."
+    return " listed for " + joiner.join(parts) + "."
+
+
+def source_clause(p: dict) -> str:
+    sources = p.get("sources") or []
+    if not sources:
+        return ""
+    name = (sources[0].get("name") or "").strip()
+    if not name:
+        return ""
+    plant = (p.get("name") or "").strip().lower()
+    src_l = name.lower()
+    src_tokens = set(re.findall(r"[a-z0-9]+", re.sub(r"\bwebsite\b", "", src_l)))
+    plant_tokens = set(re.findall(r"[a-z0-9]+", plant))
+    # Skip sources that are just the plant's own name ("Listed from the Palate Pack").
+    if src_tokens and plant_tokens and (src_tokens <= plant_tokens or src_l in plant or plant in src_l):
+        return ""
+    if src_l.startswith("the "):
+        return f" Listed from {name}."
+    return f" Listed from the {name}."
+
+
+def moq_clause(p: dict) -> str:
+    if not p.get("moq_published"):
+        return ""
+    moq = (p.get("moq") or "").strip()
+    if not moq:
+        return ""
+    if moq.endswith("."):
+        return f" Published minimum: {moq}"
+    return f" Published minimum: {moq}."
+
+
+def _balanced(text: str) -> bool:
+    """Reject cuts that leave a parenthesis or bracket open."""
+    return (
+        text.count("(") == text.count(")")
+        and text.count("[") == text.count("]")
+        and text.count("{") == text.count("}")
+    )
+
+
+def shorten_part(part: str, budget: int) -> str:
+    """Longest prefix of one category clause that fits budget, at a clean boundary."""
+    part = (part or "").strip()
+    if budget < 12:
+        return ""
+    if len(part) <= budget:
+        return part if _balanced(part) else ""
+    weak_end = {"and", "or", "including", "with", "for", "to", "of", "the", "a", "an", "as", "plus", "other"}
+    candidates: list[str] = []
+    # Only strong clause boundaries — never a generic space, which cuts mid-phrase
+    # ("Acidic and acidified canned foods" must not become "Acidic and acidified").
+    # " (" lets a long parenthetical drop as a unit instead of cutting inside it.
+    for sep in ("; ", ", and ", ", ", " including ", " and other ", " ("):
+        start = 0
+        while True:
+            found = part.find(sep, start)
+            if found == -1:
+                break
+            cand = part[:found].strip().rstrip(" ,;:.-")
+            while cand.split() and cand.split()[-1].lower().rstrip(".,;:") in weak_end:
+                cand = " ".join(cand.split()[:-1]).rstrip(" ,;:.-")
+            if cand and len(cand) <= budget and _balanced(cand):
+                candidates.append(cand)
+            start = found + len(sep)
+    if not candidates:
+        return ""
+    return max(candidates, key=len)
+
+
+
+def plant_description(p: dict) -> str:
+    """Natural meta description from facts the plant page itself shows."""
+    name = (p.get("name") or "").strip()
+    city = (p.get("city") or "").strip()
+    st = (p.get("state_abbr") or "").strip()
+    where = ", ".join(x for x in (city, st) if x)
+    core = f"{name} is a co-packer in {where}" if where else f"{name} is a co-packer"
+    cats, joiner = category_parts(p)
+    moq = moq_clause(p)
+    contact = contact_clause(contact_fields(p))
+    source = source_clause(p)
+    max_len, min_len = 155, 120
+
+    def assemble(parts: list[str], inc_moq: bool, inc_contact: bool, inc_source: bool) -> str:
+        text = core + listed_for(parts, joiner)
+        if inc_moq:
+            text += moq
+        if inc_contact:
+            text += contact
+        if inc_source:
+            text += source
+        return text
+
+    options: list[str] = []
+    for n in range(len(cats), -1, -1):
+        parts = cats[:n] if n else []
+        for inc_moq in (True, False):
+            if inc_moq and not moq:
+                continue
+            for inc_source in (True, False):
+                if inc_source and not source:
+                    continue
+                for inc_contact in (True, False):
+                    if inc_contact and not contact:
+                        continue
+                    text = assemble(parts, inc_moq, inc_contact, inc_source)
+                    if len(text) <= max_len:
+                        options.append(text)
+                    elif parts:
+                        # Shorten the last category clause so this combo can fit.
+                        extras_len = len(assemble(parts[:-1] + ["*"], inc_moq, inc_contact, inc_source)) - len(core + listed_for(parts[:-1] + ["*"], joiner))
+                        # budget for last part: max_len - (core + joiner prefix + earlier parts + extras)
+                        prefix = core + listed_for(parts[:-1] + ["__MARK__"], joiner)
+                        # listed_for adds period at end; extras follow that period
+                        # Safer: compute room from a concrete replacement
+                        room_text = assemble(parts[:-1] + ["@"], inc_moq, inc_contact, inc_source)
+                        room = max_len - (len(room_text) - 1)  # 1 for '@'
+                        shortened = shorten_part(parts[-1], room)
+                        if shortened and (len(shortened) >= 20 or len(shortened) >= len(parts[-1]) * 0.5):
+                            text = assemble(parts[:-1] + [shortened], inc_moq, inc_contact, inc_source)
+                            if len(text) <= max_len:
+                                options.append(text)
+
+    if not options:
+        return fit_meta(assemble([], False, False, False), max_len)
+
+    def score(text: str) -> tuple:
+        n = len(text)
+        cat_len = 0
+        if " listed for " in text:
+            cat_len = len(text.split(" listed for ", 1)[1].split(".", 1)[0])
+        has_moq = 1 if moq and moq in text else 0
+        has_source = 1 if source and source in text else 0
+        has_contact = 1 if contact and contact in text else 0
+        near_band = 1 if 110 <= n <= max_len else 0
+        in_band = 1 if min_len <= n <= max_len else 0
+        return (1 if cat_len else 0, cat_len, near_band, has_moq, in_band, has_source, has_contact, n)
+
+    return max(options, key=score)
+
+
+
+def has_copack_word(name: str) -> bool:
+    return re.search(r"(?i)co-?pack", name) is not None
+
+
+def plant_title(p: dict, used: set[str]) -> str:
+    name = (p.get("name") or "").strip()
+    city = (p.get("city") or "").strip()
+    st = (p.get("state_abbr") or "").strip()
+    loc = ", ".join(x for x in (city, st) if x)
+    has = has_copack_word(name)
+    candidates: list[str] = []
+
+    def add(s: str) -> None:
+        if s and s not in candidates:
+            candidates.append(s)
+
+    if loc:
+        if has:
+            add(f"{name} in {loc} — OpenCopack")
+            add(f"{name} in {loc}")
+            add(f"{name} — OpenCopack")
+            add(name)
+        else:
+            add(f"{name} Co-Packer in {loc} — OpenCopack")
+            add(f"{name} Co-Packer in {loc}")
+            add(f"{name} Co-Packer — OpenCopack")
+            add(f"{name} Co-Packer")
+            add(f"{name} in {loc} — OpenCopack")
+            add(f"{name} in {loc}")
+            add(f"{name} — OpenCopack")
+            add(name)
+    elif has:
+        add(f"{name} — OpenCopack")
+        add(name)
+    else:
+        add(f"{name} Co-Packer — OpenCopack")
+        add(f"{name} Co-Packer")
+        add(f"{name} — OpenCopack")
+        add(name)
+
+    def pick(s: str) -> str:
+        used.add(s)
+        return s
+
+    for c in candidates:
+        if len(c) <= 60 and c not in used:
+            return pick(c)
+    for c in candidates:
+        if c not in used:
+            return pick(c)
+    # Unique fallback that still uses only on-page facts
+    if loc:
+        fallback = f"{name} in {loc}"
+        if fallback not in used:
+            return pick(fallback)
+    return pick(name)
+
+
+def process_description(lede: str, count: int) -> str:
+    """Meta description for a process hub, using the on-page lede and listing count."""
+    lede = (lede or "").strip()
+    if lede.endswith("."):
+        body = lede
+    elif lede:
+        body = lede + "."
+    else:
+        body = ""
+    limit = 160
+    if count:
+        suffixes = [f" {count} listed in this directory.", f" {count} listed."]
+        for suf in suffixes:
+            text_opt = (body + suf) if body else suf.lstrip()
+            if len(text_opt) <= limit:
+                return text_opt
+        # Prefer a complete lede over a broken count sentence.
+        if body and len(body) <= limit:
+            return body
+        return fit_meta(body or f"{count} listed in this directory.", limit)
+    return fit_meta(body, limit)
 
 def dumps(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, indent=2)
@@ -246,6 +559,7 @@ def build() -> None:
 
     # PLANTS
     link_status = link_checks.get("plants", {})
+    used_titles: set[str] = set()
     for p in listings:
         address = None
         if p["city"] or p["address"]:
@@ -272,7 +586,7 @@ def build() -> None:
         crumbs = [("Directory", ""), (p["state"], f"states/{p['state_abbr'].lower()}/"), (p["name"], f"plants/{p['slug']}/")]
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, breadcrumb_ld(crumbs)]}
         page = jinja.get_template("plant.html").render(
-            title=page_title(f"{p['name']} in {p['city']}, {p['state_abbr']}"),
+            title=plant_title(p, used_titles),
             description=plant_description(p),
             site_check=link_status.get(p["slug"]),
             canonical=canon(f"plants/{p['slug']}/"),
@@ -328,7 +642,7 @@ def build() -> None:
 
     state_index = jinja.get_template("collection.html").render(
         title="Co-packers by state — OpenCopack",
-        description="Browse food and beverage co-packer listings by U.S. state.",
+        description="Browse food and beverage co-packer listings by U.S. state, including states with no listings yet.",
         canonical=canon("states/"),
         nav="states",
         root=root_prefix(1),
@@ -364,7 +678,7 @@ def build() -> None:
         ]}
         page = jinja.get_template("hub.html").render(
             title=f"{cat['name']} co-packers — OpenCopack",
-            description=CATEGORY_LEDES.get(cat["slug"], "")[:160],
+            description=process_description(CATEGORY_LEDES.get(cat["slug"], ""), cat["count"]),
             canonical=canon(f"processes/{cat['slug']}/"),
             nav="processes",
             root=root_prefix(2),
@@ -416,7 +730,7 @@ def build() -> None:
         page = jinja.get_template("guide.html").render(
             more_guides=others,
             title=page_title(g["title"]),
-            description=g.get("description") or g["title"],
+            description=fit_meta(g.get("description") or g["title"], 160),
             canonical=canon(f"guides/{g['slug']}/"),
             nav="guides",
             root=root_prefix(2),
