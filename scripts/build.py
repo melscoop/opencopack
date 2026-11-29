@@ -295,7 +295,7 @@ def build() -> None:
             f"No co-packer listings in {in_name} yet. If you run a plant here that offers contract manufacturing or private-label packing, you can ask to be listed and point us to the page on your site that says so."
         )
         if abbr in GAP_STATES and plants:
-            lede += " We prioritized this state because public coverage of co-packers here has been thin."
+            lede += " We prioritized this state because we found few public co-packer listings here."
         ld = {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -450,7 +450,7 @@ def build() -> None:
     <h2>What a listing means</h2>
     <p>A listing means we retrieved a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It is not an inspection, a certification audit, or an endorsement. It does not mean we toured the plant, confirmed open capacity, or tasted the product. Confirm those details directly with the company. OpenCopack is not legal, regulatory, or business advice.</p>
     <h2>This first release</h2>
-    <p>The directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, a curated subset of the Minnesota Department of Agriculture Co-Packer Directory, and company websites for plants in Oklahoma, Rhode Island, and South Dakota. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
+    <p>The directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, and a curated subset of the Minnesota Department of Agriculture Co-Packer Directory. Company websites for plants in Oklahoma, Rhode Island, and South Dakota were retrieved 2026-11-19 to 2026-11-28. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
     <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
     <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
@@ -564,7 +564,7 @@ def build() -> None:
       <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), retrieved {generated}. We included rows marked “Co Packer” that had a city plus published product types or a minimum. Shared kitchens were left out. One New Mexico plant is sourced from that list.</li>
       <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/">Utah Department of Agriculture and Food Co-Packer Directory</a>, retrieved {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
       <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, retrieved {generated}. This is a curated subset (sauces, beverages, snacks, dry mixes, and plants that published a minimum), not the entire MDA list. Three Wisconsin plants are sourced from that list.</li>
-      <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved {generated}.</li>
+      <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved 2026-11-19 to 2026-11-28.</li>
     </ul>
     <h2>Link checks</h2>
     <p>We re-check company website links from time to time. On {link_checks.get("checked", generated)} we found {len(link_checks.get("plants", {}))} listed websites that did not load or showed no company content, and those listings say so on the page. A listing stays because the source still names the company, but treat its contact details as unconfirmed.</p>
@@ -667,7 +667,7 @@ def build() -> None:
     urls = [("", max(checked, newest_guide))]
     urls += [(f"plants/{p['slug']}/", checked if p["slug"] in link_status else generated) for p in listings]
     urls += [("states/", generated), ("processes/", generated), ("guides/", newest_guide),
-             ("about/", generated), ("claim/", "2026-11-28"), ("sources/", checked),
+             ("about/", "2026-11-28"), ("claim/", "2026-11-28"), ("sources/", checked),
              ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-11-28")]
     urls += [(f"states/{a.lower()}/", generated) for a in state_abbrs]
     urls += [(f"processes/{c['slug']}/", generated) for c in categories_meta]
