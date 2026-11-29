@@ -93,6 +93,11 @@ async function plants(env, ctx) {
   }
   const out = { ...globalThis.__plants.map };
   if (env.TEST_PLANTS) Object.assign(out, JSON.parse(env.TEST_PLANTS));
+  // Optional private test listings, kept only in D1 (never on the public site). Slugs must start with "zz-test-".
+  try {
+    const rows = (await env.DB.prepare("SELECT slug, name, domains FROM test_plants WHERE slug LIKE 'zz-test-%'").all()).results || [];
+    for (const r of rows) out[r.slug] = { name: r.name, state: "", domain: r.domains.split(",")[0], domains: r.domains.split(",") };
+  } catch { /* table absent: no test listings */ }
   return out;
 }
 function domainMatch(emailDomain, siteDomain) {
