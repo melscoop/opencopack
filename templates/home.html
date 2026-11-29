@@ -5,18 +5,18 @@
     <div>
       <p class="kicker">Directory of U.S. contract food manufacturers</p>
       <h1>Find a co-packer for your food or beverage brand. Filter by state, process, and published minimum.</h1>
-      <p class="lede">Search U.S. food and beverage plants, then read plain guides on what to ask before you call. Every listing links to the state agriculture directory or company page it came from. If a source didn’t publish a minimum or a certification, the field stays blank.</p>
+      <p class="lede">Search U.S. food and beverage plants, then read plain guides on what to ask before you call. Every listing links to the state agriculture directory or company page it came from. If the source page does not state a minimum or a certification, that field stays blank.</p>
     </div>
-    <aside class="spec" aria-label="About this data">
-      <p class="spec-title">Directory record</p>
+    <aside class="spec" aria-label="About this directory">
+      <p class="spec-title">At a glance</p>
       <dl>
         <div><dt>Plants listed</dt><dd>{{ listings|length }}</dd></div>
         <div><dt>States with listings</dt><dd>{{ state_count }}</dd></div>
-        <div><dt>Published minimum</dt><dd>{{ moq_count }}</dd></div>
-        <div><dt>Data retrieved</dt><dd>{{ generated }}</dd></div>
+        <div><dt>Stated minimum</dt><dd>{{ moq_count }}</dd></div>
+        <div><dt>Info last updated</dt><dd>{{ source_date_range }}</dd></div>
         <div><dt>Paid placements</dt><dd>None</dd></div>
       </dl>
-      <p class="spec-foot"><a href="{{ root }}sources/">How listings are sourced</a></p>
+      <p class="spec-foot"><a href="{{ root }}sources/">Where these listings come from</a></p>
     </aside>
   </div>
 </section>
@@ -52,7 +52,7 @@
       </label>
     </div>
     <div class="toggles">
-      <label><input type="checkbox" id="moq" name="moq"> Only plants that published a minimum</label>
+      <label><input type="checkbox" id="moq" name="moq"> Only plants that stated a minimum on the source page</label>
       <label><input type="checkbox" id="startup" name="startup"> Mentions startups, small runs, or no minimum</label>
     </div>
   </form>
@@ -67,7 +67,7 @@
       {% endfor %}
     </ul>
   </section>
-  <p class="disclaimer">Listings were compiled on {{ generated }} from official state directories and company websites. They are not inspections or endorsements; confirm details with the plant. This first release covers Colorado, Minnesota, and Utah most thoroughly, and also includes Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. have no listings yet. See <a href="{{ root }}sources/">how listings are sourced</a>.</p>
+  <p class="disclaimer">We put these listings together on {{ generated }} from official state directories and company websites. They are not inspections or endorsements; confirm details with the plant. The directory covers Colorado, Minnesota, and Utah most thoroughly, and also includes Oklahoma, Rhode Island, and South Dakota. Wyoming and Washington, D.C. have no listings yet. See <a href="{{ root }}sources/">where these listings come from</a>.</p>
 </div>
 {% endblock %}
 {% block scripts %}

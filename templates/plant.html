@@ -15,21 +15,21 @@
         <h2 id="sheet-h" class="sheet-title">Spec sheet</h2>
         <dl class="dl">
           <div><dt>Website</dt>
-          <dd>{% if p.website and site_check and site_check.status == 'dead' %}<span class="mono">{{ p.website }}</span><br><span class="note">Not linked. Link check, {{ link_checks_date }}: {{ site_check.note }} The source still lists it; confirm by phone or email.</span>{% elif p.website %}<a class="mono" href="{{ p.website }}" rel="nofollow noopener">{{ p.website }}</a>{% if site_check %}<br><span class="note">Link check, {{ link_checks_date }}: {{ site_check.note }} The link is kept because the source lists it; confirm by phone or email.</span>{% endif %}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.website and site_check and site_check.status == 'dead' %}<span class="mono">{{ p.website }}</span><br><span class="note">Not linked. Link check, {{ link_checks_date }}: {{ site_check.note }} The source still lists it; confirm by phone or email.</span>{% elif p.website %}<a class="mono" href="{{ p.website }}" rel="nofollow noopener">{{ p.website }}</a>{% if site_check %}<br><span class="note">Link check, {{ link_checks_date }}: {{ site_check.note }} The link is kept because the source lists it; confirm by phone or email.</span>{% endif %}{% else %}<span class="blank">Not on the source page</span>{% endif %}</dd></div>
           <div><dt>Phone</dt>
-          <dd>{% if p.phone %}<span class="mono">{{ p.phone }}</span>{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.phone %}<span class="mono">{{ p.phone }}</span>{% else %}<span class="blank">Not on the source page</span>{% endif %}</dd></div>
           <div><dt>Email</dt>
-          <dd>{% if p.email %}<a class="mono" href="mailto:{{ p.email }}">{{ p.email }}</a><br><span class="note">Published by the source below; confirm before sending anything sensitive.</span>{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.email %}<a class="mono" href="mailto:{{ p.email }}">{{ p.email }}</a><br><span class="note">Published by the source below; confirm before sending anything sensitive.</span>{% else %}<span class="blank">Not on the source page</span>{% endif %}</dd></div>
           <div><dt>Categories</dt>
           <dd>{% for c in p.categories %}<a href="{{ root }}processes/{{ c }}/">{{ category_names[c] }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
           <div><dt>Product types</dt>
-          <dd>{% if p.product_types %}{{ p.product_types }}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.product_types %}{{ p.product_types }}{% else %}<span class="blank">Not on the source page</span>{% endif %}</dd></div>
           <div><dt>Processes / services</dt>
-          <dd>{% if p.processes %}{{ p.processes|join(', ') }}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.processes %}{{ p.processes|join(', ') }}{% else %}<span class="blank">Not on the source page</span>{% endif %}</dd></div>
           <div><dt>Certifications mentioned</dt>
-          <dd>{% if p.certifications %}{{ p.certifications|join(', ') }}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
-          <div class="{{ 'hl' if p.moq else '' }}"><dt>Published minimum</dt>
-          <dd>{% if p.moq %}<strong{% if p.moq|length > 40 %} class="long"{% endif %}>{{ p.moq }}</strong>{% else %}<span class="blank">Not published in our sources — ask the plant.</span>{% endif %}</dd></div>
+          <dd>{% if p.certifications %}{{ p.certifications|join(', ') }}{% else %}<span class="blank">Not on the source page</span>{% endif %}</dd></div>
+          <div class="{{ 'hl' if p.moq else '' }}"><dt>Stated minimum</dt>
+          <dd>{% if p.moq %}<strong{% if p.moq|length > 40 %} class="long"{% endif %}>{{ p.moq }}</strong>{% else %}<span class="blank">Not on the source page — ask the plant.</span>{% endif %}</dd></div>
         </dl>
       </section>
       {% if p.notes %}
@@ -43,16 +43,16 @@
         <h2>Sources for this listing</h2>
         <ol>
           {% for s in p.sources %}
-          <li><a href="{{ s.url }}">{{ s.name }}</a> <span class="mono small">retrieved {{ s.retrieved }}</span>{% if s.dataset %} (<a href="{{ s.dataset }}">source dataset</a>){% endif %}</li>
+          <li><a href="{{ s.url }}">{{ s.name }}</a> <span class="mono small">as of {{ s.retrieved }}</span>{% if s.dataset %} (<a href="{{ s.dataset }}">source spreadsheet</a>){% endif %}</li>
           {% endfor %}
         </ol>
-        <p class="note">We do not invent capabilities, minimums, or contacts. If a field is blank, the source did not publish it.</p>
+        <p class="note">We do not invent capabilities, minimums, or contacts. If a field is blank, the source page did not say so.</p>
       </section>
     </div>
     <aside class="side">
       <div class="side-box">
         <h2>Is this your business?</h2>
-        <p>Correct a fact, add a published minimum, or ask us to remove the listing. Confirm with your work email; no account, no fees.</p>
+        <p>Correct a fact, add a minimum that already appears on a public page, or ask us to remove the listing. Confirm with your work email; no account, no fees.</p>
         <p><a class="btn" href="{{ root }}claim/?plant={{ p.slug }}">Claim or correct this listing</a></p>
       </div>
       <div class="side-box">

@@ -516,6 +516,18 @@ def build() -> None:
     # only include cats that exist or are core
     categories_meta = [c for c in categories_meta if c["count"] or c["slug"] in ("sauces", "beverages", "snacks", "dry-mixes")]
 
+    def _retrieved_range(plants, default=generated):
+        dates = [src["retrieved"] for p in plants for src in p.get("sources") or [] if src.get("retrieved")]
+        if not dates:
+            return default
+        lo, hi = min(dates), max(dates)
+        return lo if lo == hi else f"{lo} to {hi}"
+
+    source_date_range = _retrieved_range(listings)
+    company_site_date_range = _retrieved_range(
+        [p for p in listings if p.get("state_abbr") in ("OK", "RI", "SD")]
+    )
+
     # HOME
     item_list = {
         "@context": "https://schema.org",
@@ -547,6 +559,7 @@ def build() -> None:
         state_count=len(by_state),
         moq_count=sum(1 for p in listings if p["moq_published"]),
         generated=generated,
+        source_date_range=source_date_range,
         jsonld=dumps({"@context": "https://schema.org", "@graph": [
             {"@type": "Organization", "@id": canon("#organization"), "name": "OpenCopack", "url": canon(""),
              "logo": canon("static/brand/logo-mark.svg"), "email": "partners@opencopack.com"},
@@ -648,7 +661,7 @@ def build() -> None:
         root=root_prefix(1),
         kicker="Browse",
         heading="Co-packers by state",
-        lede="Coverage is strongest in Colorado, Minnesota, and Utah, where official agriculture departments publish co-packer directories. Oklahoma, Rhode Island, and South Dakota are included too. Wyoming and Washington, D.C. have no listings yet.",
+        lede="Most listings are in Colorado, Minnesota, and Utah, where official agriculture departments publish co-packer directories. Oklahoma, Rhode Island, and South Dakota are included too. Wyoming and Washington, D.C. have no listings yet.",
         items=[
             {"name": s["name"], "count": s["count"], "href": f"{root_prefix(1)}states/{s['abbr'].lower()}/",
              "note": "Limited coverage elsewhere" if s["abbr"] in GAP_STATES else ""}
@@ -748,7 +761,7 @@ def build() -> None:
         root=root_prefix(1),
         kicker="Before you call",
         heading="Guides",
-        lede="Plain guides on finding a co-packer, reading a published minimum, and briefing a plant before you call.",
+        lede="Plain guides on finding a co-packer, reading a stated minimum on the source page, and briefing a plant before you call.",
         list_style="articles",
         items=[{"name": g["title"], "count": 1, "href": f"{root_prefix(1)}guides/{g['slug']}/", "note": g.get("kicker", "Guide"),
                 "date": g.get("updated") or g.get("date"), "published": g.get("date"), "updated": g.get("updated"), "description": g.get("description", "")} for g in guides],
@@ -759,12 +772,12 @@ def build() -> None:
     about_body = f"""
     <p class="kicker">About</p>
     <h1>About OpenCopack</h1>
-    <p>OpenCopack is a directory of U.S. food and beverage co-packers — plants that manufacture and package a recipe for another brand. Use it to find a plant by state, process, or published minimum, then read short guides on what to ask before you call.</p>
-    <p>Every listing links to the official directory or company page it came from. We only publish what that page already said: we do not invent companies, minimums, certifications, or contact details. If a plant has not published a minimum, the field stays blank.</p>
+    <p>OpenCopack is a directory of U.S. food and beverage co-packers — plants that manufacture and package a recipe for another brand. Use it to find a plant by state, process, or stated minimum, then read short guides on what to ask before you call.</p>
+    <p>Every listing links to the official directory or company page it came from. We only publish what that page already said: we do not invent companies, minimums, certifications, or contact details. If a plant has not stated a minimum on the source page, the field stays blank.</p>
     <h2>What a listing means</h2>
-    <p>A listing means we retrieved a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It is not an inspection, a certification audit, or an endorsement. It does not mean we toured the plant, confirmed open capacity, or tasted the product. Confirm those details directly with the company. OpenCopack is not legal, regulatory, or business advice.</p>
-    <h2>This first release</h2>
-    <p>The directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, and a curated subset of the Minnesota Department of Agriculture Co-Packer Directory. Company websites for plants in Oklahoma, Rhode Island, and South Dakota were retrieved 2026-11-19 to 2026-11-28. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
+    <p>A listing means we found a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It is not an inspection, a certification audit, or an endorsement. It does not mean we toured the plant, confirmed open capacity, or tasted the product. Confirm those details directly with the company. OpenCopack is not legal, regulatory, or business advice.</p>
+    <h2>What’s in the directory so far</h2>
+    <p>We put the directory together on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, and a selected subset of the Minnesota Department of Agriculture Co-Packer Directory. Company websites for plants in Oklahoma, Rhode Island, and South Dakota were copied {company_site_date_range}. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
     <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
     <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
@@ -832,7 +845,7 @@ def build() -> None:
     <h2>Adding a new plant</h2>
     <p>To be listed, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a> with the plant name, city and state, a website page that says you offer co-packing or private-label packing, and your name and role. We only publish capabilities, minimums, certifications, and contacts that already appear on a public page or that you send us in writing to post.</p>
     <h2>Other ways to reach us</h2>
-    <p>If the form doesn't work for you, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a> with the plant name, what should change, and a public source if you have one. If you use GitHub, you can also <a href="{CLAIM_ISSUE_URL}">open an issue</a>; issues are public. We do not charge for corrections or removals.</p>
+    <p>If the form doesn't work for you, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a> with the plant name, what should change, and a public page if you have one. If you use GitHub, you can also <a href="{CLAIM_ISSUE_URL}">open an issue</a>; issues are public. We do not charge for corrections or removals.</p>
     """
     claim_head = '<script src="../static/claim.js?v=1" defer></script>'
     if TURNSTILE_SITEKEY:
@@ -871,14 +884,14 @@ def build() -> None:
     }, separators=(",", ":")))
 
     sources_body = f"""
-    <p class="kicker">Methodology</p>
+    <p class="kicker">Where listings come from</p>
     <h1>Sources and disclaimer</h1>
-    <p>Every plant page names the public source we used and the date we retrieved it. The {len(listings)} listings in this build come from:</p>
+    <p>Every plant page names the public page we used and the date we copied it. The {len(listings)} listings here come from:</p>
     <ul>
-      <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), retrieved {generated}. We included rows marked “Co Packer” that had a city plus published product types or a minimum. Shared kitchens were left out. One New Mexico plant is sourced from that list.</li>
-      <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/">Utah Department of Agriculture and Food Co-Packer Directory</a>, retrieved {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
-      <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, retrieved {generated}. This is a curated subset (sauces, beverages, snacks, dry mixes, and plants that published a minimum), not the entire MDA list. Three Wisconsin plants are sourced from that list.</li>
-      <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved 2026-11-19 to 2026-11-28.</li>
+      <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), copied {generated}. We included rows marked “Co Packer” that had a city plus listed product types or a minimum. Shared kitchens were left out. One New Mexico plant is sourced from that list.</li>
+      <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/">Utah Department of Agriculture and Food Co-Packer Directory</a>, copied {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
+      <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, copied {generated}. This is a selected subset (sauces, beverages, snacks, dry mixes, and plants that stated a minimum on the source page), not the entire MDA list. Three Wisconsin plants are sourced from that list.</li>
+      <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, copied {company_site_date_range}.</li>
     </ul>
     <h2>Link checks</h2>
     <p>We re-check company website links from time to time. On {link_checks.get("checked", generated)} we found {len(link_checks.get("plants", {}))} listed websites that did not load or showed no company content, and those listings say so on the page. A listing stays because the source still names the company, but treat its contact details as unconfirmed.</p>
