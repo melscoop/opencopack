@@ -98,8 +98,8 @@
       "kicker": "Process",
       "description": "Why some listings mention capsules, gummies, or skincare, and how we decided they still belong.",
       "body": "<p>OpenCopack is a food and beverage directory, but official lists — especially Utah’s — include plants that also pack dietary supplements, stick packs, or even skincare. We included a plant if the official food-and-agriculture directory listed it as a co-packer and it also handles food, beverages, or supplements. We did not create a skincare-only category.</p>\n<p>If you need a supplement contract manufacturer, read the source carefully: a gummy line and a hot-fill sauce line are not the same. The <a href=\"../../processes/supplements/\">supplements</a> hub collects listings whose sources mentioned that work.</p>",
-      "status": "queued",
-      "published_on": null,
+      "status": "published",
+      "published_on": "2026-11-28",
       "notes": "Link to /processes/supplements/ hub and add a link back from the hub to this guide."
     },
     {
