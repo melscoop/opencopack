@@ -13,7 +13,7 @@
         <div><dt>Plants listed</dt><dd>{{ listings|length }}</dd></div>
         <div><dt>States with listings</dt><dd>{{ state_count }}</dd></div>
         <div><dt>Stated minimum</dt><dd>{{ moq_count }}</dd></div>
-        <div><dt>Info last updated</dt><dd>{{ generated }}</dd></div>
+        <div><dt>Info last updated</dt><dd>{{ source_date_range }}</dd></div>
         <div><dt>Paid placements</dt><dd>None</dd></div>
       </dl>
       <p class="spec-foot"><a href="{{ root }}sources/">Where these listings come from</a></p>
@@ -52,7 +52,7 @@
       </label>
     </div>
     <div class="toggles">
-      <label><input type="checkbox" id="moq" name="moq"> Only plants that stated a minimum</label>
+      <label><input type="checkbox" id="moq" name="moq"> Only plants that stated a minimum on the source page</label>
       <label><input type="checkbox" id="startup" name="startup"> Mentions startups, small runs, or no minimum</label>
     </div>
   </form>
