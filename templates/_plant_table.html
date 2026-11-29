@@ -23,7 +23,7 @@
       <td class="c-loc"><span class="mono">{{ p.state_abbr }}</span> {{ p.city }}</td>
       <td class="c-prod">{% if p.product_types %}{{ p.product_types[:150] }}{% if p.product_types|length > 150 %}…{% endif %}{% else %}<span class="blank">Not published</span>{% endif %}</td>
       <td class="c-flags">
-        {% if p.moq_published %}<span class="tag tag-moq">Min. published</span>{% endif %}
+        {% if p.moq_published %}<span class="tag tag-moq">Minimum published</span>{% endif %}
         {% if p.startup_friendly %}<span class="tag tag-start">Small-run language</span>{% endif %}
         {% for c in p.certifications[:2] %}<span class="tag">{{ c }}</span>{% endfor %}
       </td>

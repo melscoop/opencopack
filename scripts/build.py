@@ -288,17 +288,18 @@ def build() -> None:
     for abbr in state_abbrs:
         plants = by_state.get(abbr, [])
         name = STATE_NAMES.get(abbr, abbr)
+        in_name = "the District of Columbia" if abbr == "DC" else name
         lede = (
-            f"Co-packers in {name}. Each listing links to the directory or company page it came from."
+            f"Co-packers in {in_name}. Each listing links to the directory or company page it came from."
             if plants else
-            f"No co-packer listings in {name} yet. If you run a plant here that offers contract manufacturing or private-label packing, you can ask to be listed and point us to the page on your site that says so."
+            f"No co-packer listings in {in_name} yet. If you run a plant here that offers contract manufacturing or private-label packing, you can ask to be listed and point us to the page on your site that says so."
         )
         if abbr in GAP_STATES and plants:
-            lede += " We prioritized this state because public coverage of co-packers here has been thin."
+            lede += " We prioritized this state because we found few public co-packer listings here."
         ld = {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            "name": f"Food co-packers in {name}",
+            "name": f"Food co-packers in {in_name}",
             "numberOfItems": len(plants),
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": canon(f"plants/{p['slug']}/"), "name": p["name"]}
@@ -310,14 +311,14 @@ def build() -> None:
             breadcrumb_ld([("Directory", ""), ("States", "states/"), (name, f"states/{abbr.lower()}/")]),
         ]}
         page = jinja.get_template("hub.html").render(
-            title=f"Food co-packers in {name} — OpenCopack",
-            description=f"Food and beverage co-packers in {name}. {len(plants)} listed in this release." if plants else f"Food and beverage co-packers in {name}. No listings yet.",
+            title=f"Food co-packers in {in_name} — OpenCopack",
+            description=f"Food and beverage co-packers in {in_name}. {len(plants)} listed in this release." if plants else f"Food and beverage co-packers in {in_name}. No listings yet.",
             canonical=canon(f"states/{abbr.lower()}/"),
             nav="states",
             root=root_prefix(2),
             kind="states",
             kind_label="States",
-            heading=f"Co-packers in {name}",
+            heading=f"Co-packers in {in_name}",
             lede=lede,
             listings=plants,
             category_names=CATEGORY_NAMES,
@@ -436,7 +437,7 @@ def build() -> None:
         lede="Plain guides on finding a co-packer, reading a published minimum, and briefing a plant before you call.",
         list_style="articles",
         items=[{"name": g["title"], "count": 1, "href": f"{root_prefix(1)}guides/{g['slug']}/", "note": g.get("kicker", "Guide"),
-                "date": g.get("updated") or g.get("date"), "description": g.get("description", "")} for g in guides],
+                "date": g.get("updated") or g.get("date"), "published": g.get("date"), "updated": g.get("updated"), "description": g.get("description", "")} for g in guides],
     )
     write(DIST / "guides" / "index.html", guides_index)
 
@@ -449,7 +450,7 @@ def build() -> None:
     <h2>What a listing means</h2>
     <p>A listing means we retrieved a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It is not an inspection, a certification audit, or an endorsement. It does not mean we toured the plant, confirmed open capacity, or tasted the product. Confirm those details directly with the company. OpenCopack is not legal, regulatory, or business advice.</p>
     <h2>This first release</h2>
-    <p>The directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, a curated subset of the Minnesota Department of Agriculture Co-Packer Directory, and company websites for plants in Oklahoma, Rhode Island, and South Dakota. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
+    <p>The directory was compiled on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, and a curated subset of the Minnesota Department of Agriculture Co-Packer Directory. Company websites for plants in Oklahoma, Rhode Island, and South Dakota were retrieved 2026-11-19 to 2026-11-28. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
     <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
     <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
@@ -563,7 +564,7 @@ def build() -> None:
       <li><a href="https://ag.colorado.gov/colorado-co-pack-directory">Colorado Department of Agriculture Co-Pack Directory</a> (Google Sheet linked from that page), retrieved {generated}. We included rows marked “Co Packer” that had a city plus published product types or a minimum. Shared kitchens were left out. One New Mexico plant is sourced from that list.</li>
       <li><a href="https://ag.utah.gov/marketing-and-economic-development/supply-chain-support/co-packing-resources/">Utah Department of Agriculture and Food Co-Packer Directory</a>, retrieved {generated}. The official table did not include business names; we added names only after reading them on the company’s own website. Two official rows were omitted because the website did not load or listed fulfillment only.</li>
       <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, retrieved {generated}. This is a curated subset (sauces, beverages, snacks, dry mixes, and plants that published a minimum), not the entire MDA list. Three Wisconsin plants are sourced from that list.</li>
-      <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved {generated}.</li>
+      <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, retrieved 2026-11-19 to 2026-11-28.</li>
     </ul>
     <h2>Link checks</h2>
     <p>We re-check company website links from time to time. On {link_checks.get("checked", generated)} we found {len(link_checks.get("plants", {}))} listed websites that did not load or showed no company content, and those listings say so on the page. A listing stays because the source still names the company, but treat its contact details as unconfirmed.</p>
@@ -652,7 +653,7 @@ def build() -> None:
         body="""
         <p class="kicker">404</p>
         <h1>Page not found</h1>
-        <p>That address is not part of the directory. Try the <a href="/">directory</a>, browse by <a href="/states/">state</a> or <a href="/processes/">process</a>, or read the <a href="/guides/">guides</a>.</p>
+        <p>There is no page at this address. Go to the <a href="/">directory</a>, browse by <a href="/states/">state</a> or <a href="/processes/">process</a>, or read the <a href="/guides/">guides</a>.</p>
         """,
     ))
 
@@ -666,7 +667,7 @@ def build() -> None:
     urls = [("", max(checked, newest_guide))]
     urls += [(f"plants/{p['slug']}/", checked if p["slug"] in link_status else generated) for p in listings]
     urls += [("states/", generated), ("processes/", generated), ("guides/", newest_guide),
-             ("about/", generated), ("claim/", "2026-11-28"), ("sources/", checked),
+             ("about/", "2026-11-28"), ("claim/", "2026-11-28"), ("sources/", checked),
              ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-11-28")]
     urls += [(f"states/{a.lower()}/", generated) for a in state_abbrs]
     urls += [(f"processes/{c['slug']}/", generated) for c in categories_meta]
