@@ -12,10 +12,10 @@
         <p class="meta">{{ [p.address, p.city]|select|join(', ') }}{% if (p.address or p.city) and (p.state_abbr or p.zip) %}, {% endif %}{% if p.state_abbr %}<span class="mono">{{ p.state_abbr }}</span>{% endif %}{% if p.state_abbr and p.zip %}, {% endif %}{% if p.zip %}<span class="mono">{{ p.zip }}</span>{% endif %}</p>
       </header>
       <section class="sheet" aria-labelledby="sheet-h">
-        <h2 id="sheet-h" class="sheet-title">Spec sheet <span>from public sources</span></h2>
+        <h2 id="sheet-h" class="sheet-title">Spec sheet</h2>
         <dl class="dl">
           <div><dt>Website</dt>
-          <dd>{% if p.website and site_check and site_check.status == 'dead' %}<span class="mono">{{ p.website }}</span><br><span class="note">Not linked: {{ site_check.note }} Checked {{ link_checks_date }}. The source still lists it, so confirm by phone or email.</span>{% elif p.website %}<a class="mono" href="{{ p.website }}" rel="nofollow noopener">{{ p.website }}</a>{% if site_check %}<br><span class="note">When we checked on {{ link_checks_date }}: {{ site_check.note }} The link is kept because the source lists it; confirm by phone or email.</span>{% endif %}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
+          <dd>{% if p.website and site_check and site_check.status == 'dead' %}<span class="mono">{{ p.website }}</span><br><span class="note">Not linked. Link check, {{ link_checks_date }}: {{ site_check.note }} The source still lists it; confirm by phone or email.</span>{% elif p.website %}<a class="mono" href="{{ p.website }}" rel="nofollow noopener">{{ p.website }}</a>{% if site_check %}<br><span class="note">Link check, {{ link_checks_date }}: {{ site_check.note }} The link is kept because the source lists it; confirm by phone or email.</span>{% endif %}{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
           <div><dt>Phone</dt>
           <dd>{% if p.phone %}<span class="mono">{{ p.phone }}</span>{% else %}<span class="blank">Not published in our sources</span>{% endif %}</dd></div>
           <div><dt>Email</dt>
@@ -33,7 +33,7 @@
         </dl>
       </section>
       {% if p.notes %}
-      <h2>What the source said</h2>
+      <h2>Source notes</h2>
       <blockquote class="source-quote"><p>{{ p.notes }}</p></blockquote>
       {% endif %}
       {% if p.startup_friendly %}
@@ -63,7 +63,7 @@
       <div class="side-box">
         <h2>Before you call</h2>
         <p><a href="{{ root }}guides/how-to-brief-a-copacker/">How to brief a co-packer</a></p>
-        <p><a href="{{ root }}guides/what-a-minimum-run-means/">What a minimum run means</a></p>
+        <p><a href="{{ root }}guides/what-a-minimum-run-means/">What a co-packer minimum means</a></p>
       </div>
     </aside>
   </div>

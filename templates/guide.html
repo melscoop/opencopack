@@ -7,7 +7,7 @@
       <p class="kicker">{{ guide.kicker|default('Guide') }}</p>
       <h1>{{ guide.title }}</h1>
       {% if guide.description %}<p class="standfirst">{{ guide.description }}</p>{% endif %}
-      <p class="byline"><span>OpenCopack</span>{% if guide.date %}<span>Published <time datetime="{{ guide.date }}">{{ guide.date }}</time></span>{% endif %}{% if guide.updated %}<span>Updated <time datetime="{{ guide.updated }}">{{ guide.updated }}</time></span>{% endif %}</p>
+      <p class="byline"><span>OpenCopack</span>{% if guide.date %}<span>Published <time datetime="{{ guide.date }}">{{ guide.date }}</time></span>{% endif %}{% if guide.updated and guide.updated != guide.date %}<span>Updated <time datetime="{{ guide.updated }}">{{ guide.updated }}</time></span>{% endif %}</p>
     </header>
     {% if guide.body and '/go/' in guide.body %}
     <p class="callout">This page contains affiliate links. OpenCopack may earn a commission if you sign up through them. See our <a href="{{ root }}disclosure/">affiliate disclosure</a>.</p>

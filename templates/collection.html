@@ -11,7 +11,7 @@
     <ol class="toc">
       {% for item in items %}
       <li>
-        <p class="toc-kicker">{{ item.note }}{% if item.date %} · <time datetime="{{ item.date }}">{{ item.date }}</time>{% endif %}</p>
+        <p class="toc-kicker">{{ item.note }}{% if item.published %} · Published <time datetime="{{ item.published }}">{{ item.published }}</time>{% if item.updated and item.updated != item.published %} · Updated <time datetime="{{ item.updated }}">{{ item.updated }}</time>{% endif %}{% elif item.date %} · <time datetime="{{ item.date }}">{{ item.date }}</time>{% endif %}</p>
         <h2><a href="{{ item.href }}">{{ item.name }}</a></h2>
         {% if item.description %}<p>{{ item.description }}</p>{% endif %}
       </li>

@@ -288,17 +288,18 @@ def build() -> None:
     for abbr in state_abbrs:
         plants = by_state.get(abbr, [])
         name = STATE_NAMES.get(abbr, abbr)
+        in_name = "the District of Columbia" if abbr == "DC" else name
         lede = (
-            f"Co-packers in {name}. Each listing links to the directory or company page it came from."
+            f"Co-packers in {in_name}. Each listing links to the directory or company page it came from."
             if plants else
-            f"No co-packer listings in {name} yet. If you run a plant here that offers contract manufacturing or private-label packing, you can ask to be listed and point us to the page on your site that says so."
+            f"No co-packer listings in {in_name} yet. If you run a plant here that offers contract manufacturing or private-label packing, you can ask to be listed and point us to the page on your site that says so."
         )
         if abbr in GAP_STATES and plants:
             lede += " We prioritized this state because public coverage of co-packers here has been thin."
         ld = {
             "@context": "https://schema.org",
             "@type": "ItemList",
-            "name": f"Food co-packers in {name}",
+            "name": f"Food co-packers in {in_name}",
             "numberOfItems": len(plants),
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": canon(f"plants/{p['slug']}/"), "name": p["name"]}
@@ -310,14 +311,14 @@ def build() -> None:
             breadcrumb_ld([("Directory", ""), ("States", "states/"), (name, f"states/{abbr.lower()}/")]),
         ]}
         page = jinja.get_template("hub.html").render(
-            title=f"Food co-packers in {name} — OpenCopack",
-            description=f"Food and beverage co-packers in {name}. {len(plants)} listed in this release." if plants else f"Food and beverage co-packers in {name}. No listings yet.",
+            title=f"Food co-packers in {in_name} — OpenCopack",
+            description=f"Food and beverage co-packers in {in_name}. {len(plants)} listed in this release." if plants else f"Food and beverage co-packers in {in_name}. No listings yet.",
             canonical=canon(f"states/{abbr.lower()}/"),
             nav="states",
             root=root_prefix(2),
             kind="states",
             kind_label="States",
-            heading=f"Co-packers in {name}",
+            heading=f"Co-packers in {in_name}",
             lede=lede,
             listings=plants,
             category_names=CATEGORY_NAMES,
@@ -436,7 +437,7 @@ def build() -> None:
         lede="Plain guides on finding a co-packer, reading a published minimum, and briefing a plant before you call.",
         list_style="articles",
         items=[{"name": g["title"], "count": 1, "href": f"{root_prefix(1)}guides/{g['slug']}/", "note": g.get("kicker", "Guide"),
-                "date": g.get("updated") or g.get("date"), "description": g.get("description", "")} for g in guides],
+                "date": g.get("updated") or g.get("date"), "published": g.get("date"), "updated": g.get("updated"), "description": g.get("description", "")} for g in guides],
     )
     write(DIST / "guides" / "index.html", guides_index)
 
@@ -652,7 +653,7 @@ def build() -> None:
         body="""
         <p class="kicker">404</p>
         <h1>Page not found</h1>
-        <p>That address is not part of the directory. Try the <a href="/">directory</a>, browse by <a href="/states/">state</a> or <a href="/processes/">process</a>, or read the <a href="/guides/">guides</a>.</p>
+        <p>There is no page at this address. Go to the <a href="/">directory</a>, browse by <a href="/states/">state</a> or <a href="/processes/">process</a>, or read the <a href="/guides/">guides</a>.</p>
         """,
     ))
 
