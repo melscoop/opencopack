@@ -623,6 +623,14 @@ def build() -> None:
         )
         if abbr in GAP_STATES and plants:
             lede += " We prioritized this state because we found few public co-packer listings here."
+        related = None
+        if abbr == "UT":
+            related = {
+                "href": f"{root_prefix(2)}guides/supplements-versus-food-on-this-site/",
+                "before": "Utah’s official directory also includes plants that pack supplements. See ",
+                "anchor": "supplements versus food on this site",
+                "after": ".",
+            }
         ld = {
             "@context": "https://schema.org",
             "@type": "ItemList",
@@ -647,6 +655,7 @@ def build() -> None:
             kind_label="States",
             heading=f"Co-packers in {in_name}",
             lede=lede,
+            related=related,
             listings=plants,
             category_names=CATEGORY_NAMES,
             jsonld=dumps(ld),
@@ -689,6 +698,14 @@ def build() -> None:
             {k: v for k, v in ld.items() if k != "@context"},
             breadcrumb_ld([("Directory", ""), ("Processes", "processes/"), (f"{cat['name']} co-packers", f"processes/{cat['slug']}/")]),
         ]}
+        related = None
+        if cat["slug"] == "supplements":
+            related = {
+                "href": f"{root_prefix(2)}guides/supplements-versus-food-on-this-site/",
+                "before": "If you are comparing a supplement line to a food line, see ",
+                "anchor": "supplements versus food on this site",
+                "after": ".",
+            }
         page = jinja.get_template("hub.html").render(
             title=f"{cat['name']} co-packers — OpenCopack",
             description=process_description(CATEGORY_LEDES.get(cat["slug"], ""), cat["count"]),
@@ -699,6 +716,7 @@ def build() -> None:
             kind_label="Processes",
             heading=f"{cat['name']} co-packers",
             lede=CATEGORY_LEDES.get(cat["slug"], ""),
+            related=related,
             listings=plants,
             category_names=CATEGORY_NAMES,
             jsonld=dumps(ld),

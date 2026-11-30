@@ -7,6 +7,9 @@
       <p class="kicker">{{ kind_label }}</p>
       <h1>{{ heading }}</h1>
       <p class="lede">{{ lede }}</p>
+      {% if related %}
+      <p>{{ related.before }}<a href="{{ related.href }}">{{ related.anchor }}</a>{{ related.after }}</p>
+      {% endif %}
     </header>
     {% if listings %}
     <p class="count-line">{{ listings|length }} plant{{ 's' if listings|length != 1 else '' }} listed</p>

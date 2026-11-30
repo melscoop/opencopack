@@ -117,11 +117,11 @@
       "slug": "published-minimums-for-smaller-runs",
       "title": "Published minimums that may fit a smaller first run",
       "kicker": "Money and scale",
-      "description": "A way to use the directory’s published-minimum filter, with examples copied from official sources — not a ranking and not a promise.",
-      "body": "<p>Use the home-page checkbox “Only plants that published a minimum,” then read the actual text. Whether a number is “small” depends on your recipe. Fifty gallons of sauce is a different commitment than 50,000 bars.</p>\n<p>Examples of lower published figures in this seed, each copied from an official directory or company page and cited on the listing, include Colorado rows such as 40 or 50 gallons for some sauce plants, 200 pounds at Boulder Sausage, and “None” where the sheet said so; Minnesota rows such as a 20-pound sausage minimum, 50 pounds of coffee per SKU, 100 pounds at Particle Control, and “no minimums” at Kaye Family Foods; and Focused Fluids’ company-page figure of 5,000 units. Look each one up rather than taking this paragraph as a complete or current price list.</p>\n<p>More context: <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
+      "description": "A way to use the directory’s stated-minimum filter, with examples copied from official sources — not a ranking and not a promise.",
+      "body": "<p>Use the home-page checkbox “Only plants that stated a minimum on the source page,” then read the actual text. Whether a number is “small” depends on your recipe. Fifty gallons of sauce is a different commitment than 50,000 bars.</p>\n<p>Examples of lower stated figures in this directory, each copied from an official directory or company page and cited on the listing, include Colorado rows such as 40 or 50 gallons for some sauce plants, 200 pounds at Boulder Sausage, and “None” where the sheet said so; Minnesota rows such as a 20-pound sausage minimum, 50 pounds of coffee per SKU, and 100 pounds at Particle Control; “no minimums” at Kaye Family Foods in River Falls, Wisconsin; and Focused Fluids’ company-page figure of 5,000 units. Look each one up rather than taking this paragraph as a complete or current price list.</p>\n<p>More context: <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a> and <a href=\"../how-to-find-a-copacker-for-small-batch-sauce/\">how to find a co-packer for a small-batch sauce</a>.</p>",
       "status": "queued",
       "published_on": null,
-      "notes": "Check Kaye Family Foods state: data says WI, draft says MN."
+      "notes": "Corrected Kaye Family Foods to River Falls, WI to match listing data (2026-11-30). Other plant/state facts checked against copackers.json."
     },
     {
       "id": 11,
