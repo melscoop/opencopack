@@ -109,8 +109,8 @@
       "kicker": "Money and scale",
       "description": "What it means when a source says “short runs are welcome,” “negotiable,” or “no minimum,” and how OpenCopack flags it.",
       "body": "<p>OpenCopack marks a plant as having “small-run language” only when the cited source used words such as startup, small business, small-batch, short runs, no minimum, trial runs, or negotiable. The filter on the home page uses that flag.</p>\n<p>Those phrases are not a published number. “Negotiable” still requires a conversation. “No minimum on stock items” may not apply to a custom recipe. “Short runs are welcome” may still mean a full kettle.</p>\n<p>Use the flag to decide who to call first, then confirm the actual first-run size in writing. More context is in <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-11-29"
     },
     {
       "id": 27,
