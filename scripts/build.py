@@ -1003,7 +1003,11 @@ def build() -> None:
     ))
 
     # robots + sitemap
-    write(DIST / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /go/\nSitemap: {canon('sitemap.xml')}\n")
+    write(DIST / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /admin/\nSitemap: {canon('sitemap.xml')}\n")
+    # /admin/ only forwards to the password-protected admin on the claims Worker. No data here; not linked or in the sitemap.
+    write(DIST / "admin" / "index.html", '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">'
+          '<meta http-equiv="refresh" content="0;url=https://api.opencopack.com/admin/correspondence"><title>OpenCopack admin</title></head>'
+          '<body><p><a href="https://api.opencopack.com/admin/correspondence" rel="nofollow">Continue to the admin sign-in</a></p></body></html>\n')
     (DIST / ".nojekyll").write_text("")
     write(DIST / "CNAME", "opencopack.com")
     # lastmod is the date the page's content last changed, not the build date.

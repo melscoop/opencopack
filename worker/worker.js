@@ -346,6 +346,29 @@ async function readSession(req, env) {
   if (!p || !sig || !safeEq(sig, await hmac(env, "sess|" + p))) return null;
   try { const d = JSON.parse(unb64uStr(p)); return d.e > Date.now() / 1000 ? d : null; } catch { return null; }
 }
+// Admin password: PBKDF2-SHA256 hash in secret ADMIN_PASSWORD_HASH, format pbkdf2-sha256$<iter>$<salt b64url>$<hash b64url>.
+const unb64uBytes = (s) => { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); };
+async function verifyPassword(env, pw) {
+  const [alg, iterS, saltB, hashB] = String(env.ADMIN_PASSWORD_HASH || "").split("$");
+  const iter = parseInt(iterS, 10);
+  if (alg !== "pbkdf2-sha256" || !saltB || !hashB || !(iter >= 10000 && iter <= 100000) || !pw || pw.length < 12 || pw.length > 256) return false;
+  const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64uBytes(saltB), iterations: iter }, key, 256);
+  return safeEq(b64u(bits), hashB);
+}
+// Global failed-login counter (all IPs). Past the limit, every sign-in is refused until the hour window rolls over.
+const LOGIN_FAIL_GLOBAL = 30;
+async function globalFails(env) {
+  const win = Math.floor(Date.now() / 1000 / 3600) * 3600;
+  const r = await env.DB.prepare("SELECT n FROM rl WHERE k=?1 AND win=?2").bind("login-fail-global", win).first();
+  return r?.n || 0;
+}
+async function bumpGlobalFails(env) {
+  const win = Math.floor(Date.now() / 1000 / 3600) * 3600;
+  await env.DB.prepare("INSERT INTO rl (k, win, n) VALUES (?1, ?2, 1) ON CONFLICT(k, win) DO UPDATE SET n = n + 1").bind("login-fail-global", win).run();
+}
+const safeNext = (n) => (typeof n === "string" && /^\/admin(\/[a-z0-9_\/-]{0,80})?$/.test(n) ? n : "/admin");
+
 function sameOrigin(req, env) {
   const o = req.headers.get("Origin");
   if (o) return o === env.API_ORIGIN || o === new URL(req.url).origin;
@@ -433,6 +456,20 @@ async function handleApi(req, env, url) {
       : (await env.DB.prepare("SELECT * FROM audit ORDER BY id DESC LIMIT " + lim).all()).results;
     return json({ ok: true, audit: rows.map((r) => ({ ...r, at_et: et(r.at) })) });
   }
+  if (parts[0] === "correspondence") {
+    if (actor !== "mogul") { await audit(env, actorLabel(actor), "denied.correspondence", null, null); return json({ ok: false, error: "only mogul may read or sync correspondence" }, 403); }
+    await ensureCorr(env);
+    if (req.method === "GET") return json({ ok: true, snapshot: await env.DB.prepare("SELECT updated_at, rows, length(data) AS bytes FROM corr_snapshot WHERE id=1").first() });
+    if (req.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
+    const v = validCorr(body);
+    if (!v.ok) return json({ ok: false, error: v.error }, 400);
+    const data = JSON.stringify(v.data);
+    if (data.length > 900000) return json({ ok: false, error: "snapshot too large" }, 413);
+    await env.DB.prepare("INSERT INTO corr_snapshot (id, data, updated_at, rows) VALUES (1, ?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at, rows=excluded.rows")
+      .bind(data, nowIso(), v.data.threads.length).run();
+    await audit(env, actorLabel(actor), "correspondence.sync", null, v.data.threads.length + " threads, " + v.data.threads.reduce((a, t) => a + t.messages.length, 0) + " messages");
+    return json({ ok: true, rows: v.data.threads.length, bytes: data.length });
+  }
   if (parts[0] !== "claims") return json({ ok: false, error: "not found" }, 404);
   if (parts.length === 1 && req.method === "GET") return json({ ok: true, claims: (await listClaims(env, q)).map((c) => ({ ...c, created_et: et(c.created_at) })) });
   const c = await getClaim(env, parts[1]);
@@ -472,12 +509,12 @@ input,select,textarea,button{font:inherit;border:1px solid var(--ink);background
 dl{display:grid;grid-template-columns:180px 1fr;gap:4px 12px;background:#fff;border:1px solid var(--ink);padding:12px}dt{font-weight:700}dd{margin:0;white-space:pre-wrap}
 .flash{border:1px solid var(--ink);background:#fff;padding:8px 12px;margin:10px 0}.err{border-color:var(--red);color:var(--red)}
 .box{border:1px solid var(--ink);background:#fff;padding:12px;margin:10px 0}`;
-function adminPage(title, body, sess) {
+function adminPage(title, body, sess, script) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>${esc(title)} — OpenCopack admin</title><style>${CSS}</style></head><body>
-<header class="top"><a class="brand" href="/admin">OpenCopack · claims admin</a>${sess ? `<nav><a href="/admin">Queue</a><a href="/admin/audit">Audit log</a></nav>
+<header class="top"><a class="brand" href="/admin">OpenCopack · admin</a>${sess ? `<nav><a href="/admin">Claims queue</a><a href="/admin/correspondence">Correspondence</a><a href="/admin/audit">Audit log</a></nav>
 <form method="post" action="/admin/logout" style="display:inline;float:right"><input type="hidden" name="csrf" value="${esc(sess.x)}"><button class="btn alt" style="padding:2px 8px">Sign out</button></form>` : ""}</header>
-<main class="wrap">${body}</main></body></html>`;
+<main class="wrap">${body}</main>${script || ""}</body></html>`;
 }
 const tag = (s) => `<span class="tag ${esc(s)}">${esc(s)}</span>`;
 
@@ -488,15 +525,19 @@ async function handleAdmin(req, env, url) {
   if (path === "/admin/login" && req.method === "POST") {
     if (!sameOrigin(req, env)) return html(adminPage("Forbidden", "<h1>Forbidden</h1>"), 403);
     if (await limited(env, "login", ip, 8, 900)) return html(adminPage("Slow down", "<h1>Too many sign-in attempts</h1><p>Wait 15 minutes.</p>"), 429);
+    if ((await globalFails(env)) >= LOGIN_FAIL_GLOBAL) { await audit(env, "unknown", "admin.login_locked", null, "global failed-login limit reached"); return html(adminPage("Locked", "<h1>Sign-in is temporarily locked</h1><p>Too many failed sign-ins. Try again within the hour.</p>"), 429); }
     const f = await req.formData();
-    const tok = String(f.get("token") || "");
-    const ok = tok.length >= 20 && env.ADMIN_TOKEN_HASH && safeEq(await sha256hex(tok), env.ADMIN_TOKEN_HASH);
-    if (!ok) { await audit(env, "unknown", "admin.login_failed", null, null); return html(adminPage("Sign in", loginForm("That token didn't match.")), 401); }
-    await audit(env, "admin (Melanie)", "admin.login", null, null);
-    return new Response(null, { status: 303, headers: { ...BASE_HEADERS, Location: "/admin",
+    const tok = String(f.get("token") || "").trim();
+    const next = safeNext(String(f.get("next") || ""));
+    let how = null;
+    if (await verifyPassword(env, tok)) how = "password";
+    else if (tok.length >= 20 && env.ADMIN_TOKEN_HASH && safeEq(await sha256hex(tok), env.ADMIN_TOKEN_HASH)) how = "token";
+    if (!how) { await bumpGlobalFails(env); await audit(env, "unknown", "admin.login_failed", null, null); return html(adminPage("Sign in", loginForm("That password didn't match.", next)), 401); }
+    await audit(env, "admin (Melanie)", "admin.login", null, "via " + how);
+    return new Response(null, { status: 303, headers: { ...BASE_HEADERS, Location: next,
       "Set-Cookie": `${COOKIE}=${await makeSession(env)}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=28800` } });
   }
-  if (!sess) return html(adminPage("Sign in", loginForm()), path === "/admin" ? 200 : 401);
+  if (!sess) return html(adminPage("Sign in", loginForm("", safeNext(path))), 401);
   if (await limited(env, "admin-ui", ip, 300, 60)) return html(adminPage("Slow down", "<h1>Rate limited</h1>"), 429);
 
   if (req.method === "POST") {
@@ -571,6 +612,7 @@ ${rows.map((c) => `<tr><td class="mono">${esc(et(c.created_at))}</td><td>${esc(c
 ${log.map((a) => `<tr><td class="mono">${esc(et(a.at))}</td><td>${esc(a.actor)}</td><td class="mono">${esc(a.action)}</td><td>${esc(a.detail || "")}</td></tr>`).join("")}</tbody></table>`;
     return html(adminPage(c.plant_name || "Claim", body, sess));
   }
+  if (path === "/admin/correspondence") return await correspondencePage(env, sess);
   if (path === "/admin/audit") {
     const rows = (await env.DB.prepare("SELECT * FROM audit ORDER BY id DESC LIMIT 500").all()).results;
     const body = `<h1>Audit log</h1><p>Append-only. Latest 500 entries. Times are Eastern.</p><table><thead><tr><th>#</th><th>When (ET)</th><th>Who</th><th>Action</th><th>Claim</th><th>Detail</th></tr></thead><tbody>
@@ -579,9 +621,124 @@ ${rows.map((a) => `<tr><td class="mono">${a.id}</td><td class="mono">${esc(et(a.
   }
   return html(adminPage("Not found", "<h1>Not found</h1>", sess), 404);
 }
-function loginForm(err) {
-  return `<h1>Sign in</h1>${err ? `<p class="flash err">${esc(err)}</p>` : ""}<p>Paste the OpenCopack admin token.</p>
-<form method="post" action="/admin/login"><p><input type="password" name="token" autocomplete="current-password" size="50" required></p><p><button>Sign in</button></p></form>`;
+function loginForm(err, next) {
+  return `<h1>Sign in</h1>${err ? `<p class="flash err">${esc(err)}</p>` : ""}<p>Enter the OpenCopack admin password (the admin token also works).</p>
+<form method="post" action="/admin/login"><input type="hidden" name="next" value="${esc(safeNext(next || "/admin"))}"><p><label>Password<br><input type="password" name="token" autocomplete="current-password" size="50" required></label></p><p><button>Sign in</button></p></form>`;
+}
+
+// ---------- correspondence log (admin only) ----------
+// Snapshot pushed by /workspace/mogul/admin/sync_correspondence.py (mogul bearer token). Never published anywhere else.
+const CORR_STATUSES = ["awaiting reply", "replied", "applied", "approved", "declined", "no reply", "info only"];
+async function ensureCorr(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS corr_snapshot (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL, updated_at TEXT NOT NULL, rows INTEGER NOT NULL)").run();
+}
+const isoOk = (v) => v === null || v === "" || (typeof v === "string" && !isNaN(Date.parse(v)));
+function validCorr(b) {
+  if (!b || !Array.isArray(b.threads)) return { ok: false, error: "threads[] required" };
+  if (b.threads.length > 2000) return { ok: false, error: "too many threads" };
+  const threads = [];
+  for (const t of b.threads) {
+    const status = CORR_STATUSES.includes(t.status) ? t.status : "awaiting reply";
+    const msgs = (Array.isArray(t.messages) ? t.messages : []).slice(0, 500).filter((m) => m && isoOk(m.at)).map((m) => ({
+      at: m.at || null, dir: m.dir === "received" ? "received" : "sent", subject: clip(m.subject, 200), auto: !!m.auto, note: clip(m.note, 200) }));
+    if (!isoOk(t.first_at) || !isoOk(t.last_at)) return { ok: false, error: "bad date in " + clip(t.id, 40) };
+    threads.push({ id: clip(t.id, 80), org: clip(t.org, 120), category: clip(t.category, 40), contact: clip(t.contact, 200), subject: clip(t.subject, 200),
+      first_at: t.first_at || null, last_at: t.last_at || null, last_dir: t.last_dir === "received" ? "received" : t.last_dir === "sent" ? "sent" : "",
+      sent: msgs.filter((m) => m.dir === "sent").length, received: msgs.filter((m) => m.dir === "received").length,
+      status, summary: clip(t.summary, 400), next_step: clip(t.next_step, 300), messages: msgs });
+  }
+  return { ok: true, data: { generated_at: isoOk(b.generated_at) ? b.generated_at : nowIso(), threads } };
+}
+const etDay = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(iso)); // YYYY-MM-DD
+const shortDay = (iso) => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", month: "short", day: "numeric" }).format(new Date(iso));
+function weekStart(day) { const d = new Date(day + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
+function weeklyChart(threads) {
+  const wk = {};
+  for (const t of threads) for (const m of t.messages) if (m.at) { const w = weekStart(etDay(m.at)); (wk[w] ||= { sent: 0, received: 0 })[m.dir]++; }
+  const keys = Object.keys(wk).sort();
+  if (!keys.length) return "<p>No dated messages yet.</p>";
+  const all = []; for (let d = new Date(keys[0] + "T12:00:00Z"); d.toISOString().slice(0, 10) <= keys[keys.length - 1]; d.setUTCDate(d.getUTCDate() + 7)) all.push(d.toISOString().slice(0, 10));
+  const max = Math.max(1, ...all.map((k) => Math.max(wk[k]?.sent || 0, wk[k]?.received || 0)));
+  const H = 180, top = 16, bw = 22, gap = 26, left = 34, W = left + all.length * (bw * 2 + gap) + 10;
+  const y = (n) => top + H - (n / max) * H;
+  let g = "";
+  for (let i = 0; i <= 4; i++) { const v = Math.round((max * i) / 4); g += `<line x1="${left}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#1B1A17" stroke-opacity=".15"/><text x="${left - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; }
+  all.forEach((k, i) => {
+    const x = left + 8 + i * (bw * 2 + gap), s = wk[k]?.sent || 0, r = wk[k]?.received || 0;
+    g += `<rect x="${x}" y="${y(s)}" width="${bw}" height="${top + H - y(s)}" fill="#A4321C"><title>Week of ${esc(k)}: ${s} sent</title></rect>`;
+    g += `<rect x="${x + bw}" y="${y(r)}" width="${bw}" height="${top + H - y(r)}" fill="#1B1A17"><title>Week of ${esc(k)}: ${r} received</title></rect>`;
+    g += `<text x="${x + bw}" y="${top + H + 16}" text-anchor="middle">${esc(shortDay(k + "T17:00:00Z"))}</text>`;
+    if (s) g += `<text x="${x + bw / 2}" y="${y(s) - 4}" text-anchor="middle">${s}</text>`;
+    if (r) g += `<text x="${x + bw * 1.5}" y="${y(r) - 4}" text-anchor="middle">${r}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${top + H + 26}" width="100%" style="max-width:${Math.max(W, 320)}px" role="img" aria-label="Messages per week, sent and received" font-family="IBM Plex Mono,monospace" font-size="11" fill="#1B1A17">${g}</svg>
+<p class="legend"><span class="sw" style="background:#A4321C"></span>Sent <span class="sw" style="background:#1B1A17"></span>Received <span class="mono">(weeks start Monday, Eastern time)</span></p>`;
+}
+const STATUS_COLORS = { "awaiting reply": "#F3D9A4", replied: "#DDE8C8", applied: "#E2D6BF", approved: "#C8D8E8", declined: "#E8C4B8", "no reply": "#D9D2C5", "info only": "#FFFFFF" };
+function statusChart(threads) {
+  const c = {}; for (const t of threads) c[t.status] = (c[t.status] || 0) + 1;
+  const rows = CORR_STATUSES.filter((s) => c[s]);
+  if (!rows.length) return "<p>No threads yet.</p>";
+  const max = Math.max(...rows.map((s) => c[s])), bh = 22, gap = 8, left = 110, W = 420;
+  let g = "";
+  rows.forEach((s, i) => {
+    const yy = i * (bh + gap), w = Math.max(2, ((W - left - 40) * c[s]) / max);
+    g += `<text x="${left - 8}" y="${yy + 15}" text-anchor="end">${esc(s)}</text><rect x="${left}" y="${yy}" width="${w}" height="${bh}" fill="${STATUS_COLORS[s]}" stroke="#1B1A17"><title>${esc(s)}: ${c[s]}</title></rect><text x="${left + w + 6}" y="${yy + 15}">${c[s]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${rows.length * (bh + gap)}" width="100%" style="max-width:${W}px" role="img" aria-label="Threads by status" font-family="IBM Plex Mono,monospace" font-size="12" fill="#1B1A17">${g}</svg>`;
+}
+const CORR_CSS = `<style>.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}
+.card{background:#fff;border:1px solid #1B1A17;padding:10px 12px}.card b{display:block;font-size:28px;line-height:1.2}.card span{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.charts{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px}@media(max-width:800px){.charts{grid-template-columns:1fr}}
+.legend{font-size:13px;margin:4px 0 0}.sw{display:inline-block;width:11px;height:11px;border:1px solid #1B1A17;margin:0 4px 0 8px;vertical-align:-1px}
+th[data-k]{cursor:pointer;white-space:nowrap}th[data-d=asc]::after{content:" ▲"}th[data-d=desc]::after{content:" ▼"}
+.tbl{overflow-x:auto}td details summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px}td ol{margin:4px 0;padding-left:18px;font-size:13px}
+.dir{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid #1B1A17;padding:0 4px}.dir.received{background:#1B1A17;color:#EDE4D3}.dir.sent{background:#A4321C;color:#fff;border-color:#A4321C}
+.small{font-size:13px;color:#4a463e}.wrap{max-width:1400px}td.wide{min-width:220px}</style>`;
+async function correspondencePage(env, sess) {
+  await ensureCorr(env);
+  const row = await env.DB.prepare("SELECT data, updated_at FROM corr_snapshot WHERE id=1").first();
+  if (!row) return html(adminPage("Correspondence", "<h1>Correspondence</h1><p>No snapshot yet. Run the sync script.</p>", sess));
+  let d; try { d = JSON.parse(row.data); } catch { d = { threads: [] }; }
+  const th = d.threads || [];
+  const last = th.map((t) => t.last_at).filter(Boolean).sort().pop();
+  const n = (s) => th.filter((t) => t.status === s).length;
+  const ms = (iso) => (iso ? Date.parse(iso) : 0);
+  const cats = [...new Set(th.map((t) => t.category).filter(Boolean))].sort();
+  const sorted = [...th].sort((a, b) => ms(b.last_at) - ms(a.last_at));
+  const nonce = randId(16);
+  const tr = sorted.map((t) => {
+    const tl = t.messages.map((m) => `<li>${m.at ? esc(et(m.at)) : "date unknown"} <span class="dir ${m.dir}">${m.dir}</span> ${esc(m.subject)}${m.auto ? " <em>(auto-reply)</em>" : ""}${m.note ? ` <em>${esc(m.note)}</em>` : ""}</li>`).join("");
+    return `<tr data-status="${esc(t.status)}" data-cat="${esc(t.category)}">
+<td data-v="${ms(t.last_at)}" class="mono">${t.last_at ? esc(shortDay(t.last_at)) : "—"}</td>
+<td><b>${esc(t.org)}</b>${t.messages.length ? `<details><summary>${t.messages.length} message${t.messages.length === 1 ? "" : "s"}</summary><ol>${tl}</ol></details>` : ""}</td>
+<td class="small">${esc(t.contact)}</td><td class="small">${esc(t.category)}</td>
+<td>${t.last_dir ? `<span class="dir ${t.last_dir}">${t.last_dir}</span> ` : ""}${esc(t.subject)}</td>
+<td data-v="${t.sent}" class="mono">${t.sent}</td><td data-v="${t.received}" class="mono">${t.received}</td>
+<td>${`<span class="tag" style="background:${STATUS_COLORS[t.status] || "#fff"}">${esc(t.status)}</span>`}</td>
+<td class="small wide">${esc(t.summary)}</td><td class="small wide">${esc(t.next_step)}</td>
+<td data-v="${ms(t.first_at)}" class="mono">${t.first_at ? esc(shortDay(t.first_at)) : "—"}</td></tr>`;
+  }).join("");
+  const body = `${CORR_CSS}<h1>Partner &amp; outreach correspondence</h1>
+<p class="small">Partner, affiliate and outreach email from partners@opencopack.com and the bot inbox. Synced ${esc(et(row.updated_at))}. Times are Eastern.</p>
+<div class="cards"><div class="card"><span>Total threads</span><b>${th.length}</b></div><div class="card"><span>Awaiting reply</span><b>${n("awaiting reply")}</b></div>
+<div class="card"><span>Partners approved</span><b>${n("approved")}</b></div><div class="card"><span>Last activity</span><b style="font-size:18px">${last ? esc(et(last)) : "—"}</b></div></div>
+<div class="charts"><div class="box"><h2 style="margin-top:0">Messages per week</h2>${weeklyChart(th)}</div><div class="box"><h2 style="margin-top:0">Threads by status</h2>${statusChart(th)}</div></div>
+<h2>All threads</h2>
+<div class="row"><label>Search<br><input id="fq" type="search" placeholder="Org, contact, subject…"></label>
+<label>Status<br><select id="fs"><option value="">All</option>${CORR_STATUSES.filter((s) => n(s)).map((s) => `<option>${esc(s)}</option>`).join("")}</select></label>
+<label>Type<br><select id="fc"><option value="">All</option>${cats.map((c) => `<option>${esc(c)}</option>`).join("")}</select></label>
+<span class="mono">Showing <span id="fn">${th.length}</span> of ${th.length}. Click a column to sort.</span></div>
+<div class="tbl"><table id="ct"><thead><tr><th data-k="n" data-d="desc">Last activity</th><th data-k="s">Organization</th><th data-k="s">Contact</th><th data-k="s">Type</th><th data-k="s">Latest message</th><th data-k="n">Sent</th><th data-k="n">Recv</th><th data-k="s">Status</th><th data-k="s">Summary</th><th data-k="s">Next step</th><th data-k="n">First contact</th></tr></thead>
+<tbody>${tr || `<tr><td colspan="11">No threads.</td></tr>`}</tbody></table></div>`;
+  const js = `<script nonce="${nonce}">(()=>{const t=document.getElementById('ct'),tb=t.tBodies[0],q=document.getElementById('fq'),fs=document.getElementById('fs'),fc=document.getElementById('fc'),fn=document.getElementById('fn');
+function ap(){const s=q.value.toLowerCase(),st=fs.value,c=fc.value;let k=0;for(const r of tb.rows){const ok=(!s||r.textContent.toLowerCase().includes(s))&&(!st||r.dataset.status===st)&&(!c||r.dataset.cat===c);r.hidden=!ok;if(ok)k++;}fn.textContent=k;}
+[q,fs,fc].forEach(e=>e.addEventListener('input',ap));
+const hs=[...t.tHead.rows[0].cells];hs.forEach((h,i)=>h.addEventListener('click',()=>{const d=h.dataset.d==='asc'?'desc':'asc';hs.forEach(x=>delete x.dataset.d);h.dataset.d=d;const num=h.dataset.k==='n';
+const v=r=>{const c=r.cells[i];return num?parseFloat(c.dataset.v||'0'):c.textContent.trim().toLowerCase();};
+[...tb.rows].sort((a,b)=>{const x=v(a),y=v(b);const o=num?x-y:x.localeCompare(y);return d==='asc'?o:-o;}).forEach(r=>tb.appendChild(r));}));})();</script>`;
+  return html(adminPage("Correspondence", body, sess, js), 200, {
+    "Content-Security-Policy": `default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; img-src 'self' https://opencopack.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'` });
 }
 
 // ---------- entry ----------

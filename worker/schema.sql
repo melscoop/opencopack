@@ -48,3 +48,10 @@ CREATE TABLE IF NOT EXISTS rl (
   n INTEGER NOT NULL,
   PRIMARY KEY (k, win)
 );
+-- Correspondence snapshot for /admin/correspondence (pushed by the ops-box sync script; one row).
+CREATE TABLE IF NOT EXISTS corr_snapshot (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  data TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  rows INTEGER NOT NULL
+);
