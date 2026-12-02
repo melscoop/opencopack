@@ -194,6 +194,26 @@
       "published_on": null
     },
     {
+      "id": 31,
+      "slug": "nutrition-labels-and-recipe-costing-before-you-call",
+      "title": "Nutrition labels and recipe costing before you call a co-packer",
+      "kicker": "Outreach",
+      "description": "Why a draft nutrition facts panel, ingredient list, and recipe cost help a plant quote you, and how to prepare them.",
+      "body": "<p>A co-packer can often say yes or no from a short brief, but a quote usually needs more than a flavor description. Plants often ask for a draft nutrition facts label, an ingredient list that flags allergens, and enough cost detail to talk about a unit price. Having those ready — even as drafts you expect to revise — saves a round of email.</p>\n<p>You can get a nutrition facts panel from a lab, a dietitian, or software that calculates one from a recipe. One such tool is <a href=\"/go/recipal/\" rel=\"sponsored nofollow noopener\" target=\"_blank\">ReciPal</a>, which generates FDA and CFIA nutrition facts labels and ingredient lists from a recipe, with options to download a print-ready PDF or PNG. It also supports recipe costing that can include food, packaging, labor, and overhead. OpenCopack may earn a commission if you sign up through this link. ReciPal is not the only option, and a label you generate still needs to match the formula the plant will actually run.</p>\n<p>Bring the draft panel and ingredient list with the one-page brief described in <a href=\"../how-to-brief-a-copacker/\">how to brief a co-packer</a>. Confirm final labeling with the plant and, where required, a process authority.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
+      "id": 24,
+      "slug": "checklist-before-you-sign",
+      "title": "A checklist before you sign a co-pack agreement",
+      "kicker": "Outreach",
+      "description": "Non-legal due-diligence questions drawn from official state directory checklists.",
+      "body": "<p>This is not legal advice and it is not a contract template. It restates the kinds of questions official directories already tell founders to ask before they rely on a plant.</p>\n<ul><li>What is the minimum and what units is it in? Is a trial smaller than that possible?</li><li>Who buys ingredients and packaging, and can you inspect those invoices if you are charged for them?</li><li>How is your formula kept confidential from other customers?</li><li>Are you allowed on site during a production run?</li><li>What quality checks are done, and can you see records?</li><li>What happens if the plant is sold, is unionized, or loses a major client?</li><li>How are yield losses measured and billed?</li><li>What is the lead time, and how are late or short deliveries handled?</li></ul>\n<p>The Utah Department of Agriculture’s co-packer page and the Colorado Co-Pack Directory checklist are the public sources for this style of question list.</p>",
+      "status": "queued",
+      "published_on": null
+    },
+    {
       "id": 17,
       "slug": "private-label-vs-copacking-vs-comanufacturing",
       "title": "Private label, co-packing, and co-manufacturing",
@@ -294,32 +314,12 @@
       "published_on": null
     },
     {
-      "id": 24,
-      "slug": "checklist-before-you-sign",
-      "title": "A checklist before you sign a co-pack agreement",
-      "kicker": "Outreach",
-      "description": "Non-legal due-diligence questions drawn from official state directory checklists.",
-      "body": "<p>This is not legal advice and it is not a contract template. It restates the kinds of questions official directories already tell founders to ask before they rely on a plant.</p>\n<ul><li>What is the minimum and what units is it in? Is a trial smaller than that possible?</li><li>Who buys ingredients and packaging, and can you inspect those invoices if you are charged for them?</li><li>How is your formula kept confidential from other customers?</li><li>Are you allowed on site during a production run?</li><li>What quality checks are done, and can you see records?</li><li>What happens if the plant is sold, is unionized, or loses a major client?</li><li>How are yield losses measured and billed?</li><li>What is the lead time, and how are late or short deliveries handled?</li></ul>\n<p>The Utah Department of Agriculture’s co-packer page and the Colorado Co-Pack Directory checklist are the public sources for this style of question list.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
       "id": 28,
       "slug": "how-to-update-a-stale-listing",
       "title": "How to update a stale listing",
       "kicker": "Methodology",
       "description": "Official directories go out of date. Here is how a plant or a founder can get a fact corrected.",
       "body": "<p>State directories tell you, in so many words, to contact the plant for the latest information. We agree. If you find a closed plant, a bad phone number, or a minimum that has changed, use the <a href=\"../../claim/\">claim page</a> and, if you can, point to a public URL that supports the correction.</p>\n<p>Until a public inbox is connected, the claim form only prepares a draft. We would rather leave a field blank than overwrite it with an unsourced rumor.</p>",
-      "status": "queued",
-      "published_on": null
-    },
-    {
-      "id": 31,
-      "slug": "nutrition-labels-and-recipe-costing-before-you-call",
-      "title": "Nutrition labels and recipe costing before you call a co-packer",
-      "kicker": "Outreach",
-      "description": "Why a draft nutrition facts panel, ingredient list, and recipe cost help a plant quote you, and how to prepare them.",
-      "body": "<p>A co-packer can often say yes or no from a short brief, but a quote usually needs more than a flavor description. Plants often ask for a draft nutrition facts label, an ingredient list that flags allergens, and enough cost detail to talk about a unit price. Having those ready — even as drafts you expect to revise — saves a round of email.</p>\n<p>You can get a nutrition facts panel from a lab, a dietitian, or software that calculates one from a recipe. One such tool is <a href=\"/go/recipal/\" rel=\"sponsored nofollow noopener\" target=\"_blank\">ReciPal</a>, which generates FDA and CFIA nutrition facts labels and ingredient lists from a recipe, with options to download a print-ready PDF or PNG. It also supports recipe costing that can include food, packaging, labor, and overhead. OpenCopack may earn a commission if you sign up through this link. ReciPal is not the only option, and a label you generate still needs to match the formula the plant will actually run.</p>\n<p>Bring the draft panel and ingredient list with the one-page brief described in <a href=\"../how-to-brief-a-copacker/\">how to brief a co-packer</a>. Confirm final labeling with the plant and, where required, a process authority.</p>",
       "status": "queued",
       "published_on": null
     }
