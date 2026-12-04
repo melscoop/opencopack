@@ -150,8 +150,8 @@
       "kicker": "Process",
       "description": "Where to look in OpenCopack if you need blending, pouches, or stick packs rather than a sauce kettle.",
       "body": "<p>Dry products use different equipment than sauces. Look first at the <a href=\"../../processes/dry-mixes/\">dry mixes, spices, and grains</a> hub, and at Utah plants such as Propeller Co-Pack and KeyStone Co-Pack whose official or company pages mention blending, stick packs, or pouches.</p>\n<p>Published minima for dry products are often in pounds, not gallons — for example Minnesota listings that state “150 pounds custom seasoning or dry blends” or “100 pounds.” Convert your recipe to the unit the plant uses before you decide it is too big or too small. See <a href=\"../what-a-minimum-run-means/\">what a minimum run means</a>.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-12-03"
     },
     {
       "id": 29,
