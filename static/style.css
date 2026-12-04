@@ -220,3 +220,6 @@ article h2 { font-size: 1.5rem; margin: 2rem 0 .6rem; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .claim-status { border: 1px solid var(--ink); padding: 10px 12px; margin: 0; background: var(--kraft); }
 .claim-status.err { border-width: 2px; }
+.calc input { padding: 8px; font: inherit; width: 12em; max-width: 100%; border: 1px solid var(--ink); background: #fff; }
+.calc-out table { margin-top: 8px; }
+.calc-warn { border-left: 4px solid var(--red); padding: 6px 10px; }

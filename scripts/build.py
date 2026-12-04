@@ -1002,6 +1002,10 @@ def build() -> None:
         """,
     ))
 
+    # Free tools and data report (informational).
+    from tools_pages import build_tools
+    tool_urls = build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, categories_meta)
+
     # robots + sitemap
     write(DIST / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /admin/\nSitemap: {canon('sitemap.xml')}\n")
     # /admin/ only forwards to the password-protected admin on the claims Worker. No data here; not linked or in the sitemap.
@@ -1018,6 +1022,7 @@ def build() -> None:
     urls += [("states/", generated), ("processes/", generated), ("guides/", newest_guide),
              ("about/", "2026-11-28"), ("claim/", "2026-11-28"), ("sources/", checked),
              ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-11-28")]
+    urls += [(u, generated) for u in tool_urls]
     urls += [(f"states/{a.lower()}/", generated) for a in state_abbrs]
     urls += [(f"processes/{c['slug']}/", generated) for c in categories_meta]
     urls += [(f"guides/{g['slug']}/", g.get("updated") or g.get("date") or generated) for g in guides]
