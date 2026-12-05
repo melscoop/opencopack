@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First-run cash calculator for co-packer minimums — OpenCopack</title>
+  <meta name="description" content="Free calculator: cash needed for a co-packer&#39;s first run, months to sell through vs shelf life, and break-even units. Informational, runs in your browser.">
+  <link rel="canonical" href="https://opencopack.com/tools/first-run-calculator/">
+  <meta name="theme-color" content="#1B1A17">
+  <meta property="og:site_name" content="OpenCopack">
+  <meta property="og:title" content="First-run cash calculator for co-packer minimums — OpenCopack">
+  <meta property="og:description" content="Free calculator: cash needed for a co-packer&#39;s first run, months to sell through vs shelf life, and break-even units. Informational, runs in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://opencopack.com/tools/first-run-calculator/">
+  <meta property="og:image" content="https://opencopack.com/static/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OpenCopack — U.S. food and beverage co-packers">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://opencopack.com/static/brand/og-image.png">
+  <link rel="icon" href="../../static/brand/favicon.ico" sizes="any">
+  <link rel="icon" href="../../static/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../static/brand/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../static/fonts.css?v=1">
+  <link rel="stylesheet" href="../../static/style.css?v=5">
+  
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="OpenCopack home">
+        <img src="../../static/brand/logo-compact.svg" alt="OpenCopack" width="213" height="36">
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../../" >Directory</a>
+        <a href="../../states/" >States</a>
+        <a href="../../processes/" >Processes</a>
+        <a href="../../guides/" >Guides</a>
+        <a href="../../claim/" >Claim a listing</a>
+        <a href="../../about/" >About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    
+<article class="page">
+  <div class="wrap prose">
+    
+    <p class="kicker">Free tool</p>
+    <h1>First-run cash calculator</h1>
+    <p>Before you agree to a co-packer's minimum, check what the first run costs in cash and how long it takes to sell. If you enter the plant's minimum, it also tells you whether your run is below it. Enter your own numbers. The numbers pre-filled in the form are placeholders for illustration, not typical prices, quotes, or advice. Nothing you type leaves your browser.</p>
+    <p class="callout">This page contains affiliate links. OpenCopack may earn a commission if you sign up through them. See our <a href="../../disclosure/">affiliate disclosure</a>.</p>
+    <p class="note"><strong>Informational only, not financial, legal, or business advice.</strong> It is a rough estimate. Real quotes add setup or changeover fees, testing, freight, storage, and yield loss. Ask each plant what their price includes.</p>
+    <form id="frc" class="calc" onsubmit="return false">
+      <p><label class="fld" for="units">Units in the first run (all SKUs)</label><br><input id="units" type="number" min="1" step="1" value="2000" inputmode="numeric"></p>
+      <p><label class="fld" for="minimum">Plant's minimum, in the same units (optional)</label><br><input id="minimum" type="number" min="1" step="1" placeholder="e.g. 2500" inputmode="numeric"></p>
+      <p><label class="fld" for="tolling">Co-packer price per unit ($)</label><br><input id="tolling" type="number" min="0" step="0.01" value="1.25"></p>
+      <p><label class="fld" for="ingredients">Ingredients you supply, per unit ($, 0 if turnkey)</label><br><input id="ingredients" type="number" min="0" step="0.01" value="0.60"></p>
+      <p><label class="fld" for="packaging">Packaging and labels, per unit ($)</label><br><input id="packaging" type="number" min="0" step="0.01" value="0.45"></p>
+      <p><label class="fld" for="fixed">One-time costs ($: setup fee, process authority, label design, lab tests)</label><br><input id="fixed" type="number" min="0" step="1" value="750"></p>
+      <p><label class="fld" for="freight">Freight and storage for the run ($)</label><br><input id="freight" type="number" min="0" step="1" value="300"></p>
+      <p><label class="fld" for="price">Your average selling price per unit ($, wholesale or blended)</label><br><input id="price" type="number" min="0" step="0.01" value="4.50"></p>
+      <p><label class="fld" for="sell">Units you realistically sell per month</label><br><input id="sell" type="number" min="1" step="1" value="250"></p>
+      <p><label class="fld" for="shelf">Shelf life (months)</label><br><input id="shelf" type="number" min="1" step="1" value="12"></p>
+    </form>
+    <div id="frc-out" class="calc-out" aria-live="polite"></div>
+    <noscript><p class="calc-warn">This calculator needs JavaScript to run in your browser. Without it, you can do the same math by hand: cash out the door = units × (co-packer price + ingredients + packaging) + one-time costs + freight and storage; months to sell through = units ÷ units sold per month.</p></noscript>
+    <h2>How to read the result</h2>
+    <ul>
+      <li><strong>Cash out the door</strong> is what you pay before you sell anything. Compare it with the money you actually have, not with projected sales.</li>
+      <li><strong>Months to sell through</strong> vs <strong>shelf life</strong>: if the run takes longer to sell than it lasts, a smaller run at a higher unit price can be the cheaper choice.</li>
+      <li><strong>Break-even units</strong> is how many units you must sell to get your cash back at your price.</li>
+    </ul>
+    <p>See what plants publish in the <a href="../../reports/copacker-minimums/">co-packer minimums report</a>, how to read a minimum in <a href="../../guides/what-a-minimum-run-means/">what a minimum run means</a>, and how to <a href="../../guides/how-to-brief-a-copacker/">brief a co-packer</a>.</p>
+    <h2>Related tools</h2>
+    <p>A first-run budget often sits next to a draft nutrition facts panel. One option is <a href="/go/nutritionfactlabel/" rel="sponsored nofollow noopener">NutritionFactLabel</a>, which has a free tier and paid plans from there. OpenCopack may earn a commission if you sign up through this link. Another option is <a href="/go/recipal/" rel="sponsored nofollow noopener">ReciPal</a>, which can draft a panel and cost a recipe. OpenCopack may earn a commission if you sign up through this link. A generated label still has to match the formula the plant will actually run, and we do not claim that any tool's output will pass any given review.</p>
+    
+    <h2>Real-world examples</h2>
+    <p>These are public, citable first or early co-packer runs. Figures are quoted as the source reported them, with the date of that source. All figures are self-reported by the founders (or, for Driftwest, in a case study based on the founder's interview); we have not verified them. We do not endorse these brands or their plants. A "Try it" button fills only the fields listed; anything the source did not publish is left blank for you to enter. Per-unit figures we calculated from a source's totals, and any assumption we added, are labeled as such.</p>
+
+    <div class="case" id="case-bbq-2020">
+      <h3>A 336-bottle BBQ sauce run (2020)</h3>
+      <p>A founder on Reddit listed buying 336 twelve-ounce glass bottles and lids for a co-packed BBQ sauce batch, with a planned selling price of $6 a bottle. Shipping of about $7 a bottle (which they said they had not planned for; not inbound freight) made online sales lose money; they still had about 50 bottles when they shut the website and planned to try farmers markets instead.</p>
+      <ul>
+        <li>Run size: 336 bottles. The post lists 336 bottles and 336 lids bought and says a 12 oz bottle; we treat 336 as the run size (our reading).</li>
+        <li>Co-packer "to cook and bottle BBQ sauce": $381.</li>
+        <li>Produce (ingredients): $890.</li>
+        <li>336 glass bottles $103.06, 336 lids $40.32, labels $141.</li>
+        <li>Planned selling price: $6 a bottle. They wrote that selling all 336 bottles would bring in $2,016.</li>
+        <li>Sell-through and shelf life were not published. Inbound freight for the run was not published.</li>
+      </ul>
+      <p class="note"><strong>For the calculator (our division, rounded to the cent):</strong> co-packer $381 ÷ 336 = $1.13/unit; ingredients $890 ÷ 336 = $2.65/unit; packaging ($103.06 + $40.32 + $141) ÷ 336 = $0.85/unit. One-time fees and inbound freight were not itemized for the run, so those fields are set to $0 (<strong>our assumption</strong>). Sell-through and shelf life are left blank.</p>
+      <p><button type="button" class="btn try-example" data-example='{"units":336,"tolling":1.13,"ingredients":2.65,"packaging":0.85,"fixed":0,"freight":0,"price":6}'>Try it</button></p>
+      <p class="note">Source: u/patsee (pseudonymous), "BBQ sauce company," r/passive_income, posted February 10, 2020 (UTC). A self-reported post; we have not verified any figure. Retrieved December 4, 2026. <a href="https://www.reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/">reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/</a></p>
+    </div>
+
+    <div class="case" id="case-sendy-2019">
+      <h3>Sendy Sauce: 25 gallons, about 672 bottles, sold in three weeks (2019)</h3>
+      <p>Kali and Clay Vansteel of Sendy Sauce (Eagle, Colorado) had their first batch packed with a Denver co-packer on July 17, 2019. They described it as 25 gallons, "roughly 672 bottles," and wrote that they gave themselves a year to sell it. After approaching local businesses as wholesale partners, they were out of sauce in three weeks. The interview does not publish the co-packer fee, ingredients, packaging, or selling price, so those fields stay blank.</p>
+      <ul>
+        <li>Run size: 25 gallons, roughly 672 bottles, as reported (July 17, 2019).</li>
+        <li>Sell-through: sold out in three weeks, as reported.</li>
+        <li>They had given themselves a year to sell the batch; that is their plan, not a stated product shelf life, so it is not entered as shelf life.</li>
+      </ul>
+      <p class="note"><strong>For the calculator (our conversion, not a figure they published):</strong> 672 bottles in three weeks is about 896 bottles in a four-week month (672 × 4 ÷ 3), assuming the three weeks began when the batch was packed; the interview does not say when they started counting. Cost and price fields are left blank.</p>
+      <p><button type="button" class="btn try-example" data-example='{"units":672,"sell":896}'>Try it</button></p>
+      <p class="note">Source: "Meet Kali and Clay Vansteel of Sendy Sauce Hot Sauce in Eagle," VoyageDenver, March 24, 2020, retrieved December 4, 2026. <a href="https://voyagedenver.com/interview/meet-kali-and-clay-vansteel/">voyagedenver.com/interview/meet-kali-and-clay-vansteel/</a></p>
+    </div>
+
+    <div class="case" id="case-driftwest-2017">
+      <h3>Driftwest: 1,800 cases on the first run, then a 99-case first order (2017)</h3>
+      <p>Julianne Richardson launched Driftwest water kefir in Oregon with a co-packer in 2017. A USDA-supported case study says she prepared to launch with a run of 600 cases of each of three flavors, and an accompanying figure labels that as 1,800 cases in the first production run. Fruit purees for the launch cost $11,000; she also rented a kitchen for $400 a month to house the kefir grains, plus cold-chain transport, storage, packaging, and a tolling fee that are mentioned but not priced. The product had a shorter shelf life than many bottled beverages, and she did not have a retailer lined up before the run. After the first run, a regional grocery chain with 11 Oregon stores bought 99 cases. There is no "Try it" button here because the source does not say how many bottles are in a case, or what the tolling fee or selling price was, and we will not guess.</p>
+      <ul>
+        <li>First run: 600 cases of each of three flavors, described as 1,800 cases in total.</li>
+        <li>Fruit purees: $11,000.</li>
+        <li>Kitchen rent: $400 a month (an ongoing cost, not a one-time run fee).</li>
+        <li>First grocery order after the run: 99 cases.</li>
+        <li>Shelf life is described as shorter than many bottled beverages, but no number of months is given.</li>
+      </ul>
+      <p class="note">Source: "Driftwest: Transitioning from Cold-Chain to Shelf-Stable with Sparkle," USDA case study hosted by Portland Community College Small Business Development Center, PDF retrieved December 4, 2026. <a href="https://www.pcc.edu/small-business/wp-content/uploads/sites/219/2025/08/Copy-of-Driftwest-USDA-Case-Study-FINAL.pdf">pcc.edu/.../Copy-of-Driftwest-USDA-Case-Study-FINAL.pdf</a></p>
+    </div>
+
+    <div class="case" id="case-kpop">
+      <h3>KPOP Sauce: about 6,000 bottles, and a 25,000-unit cap minimum (Starter Story, published September 5, 2018)</h3>
+      <p>The founders of KPOP Sauce wrote that their first production run was "approximately 6,000 bottles," after a Kickstarter that ended with nearly $40,000 from over 1,200 backers. The cap minimum they faced was 25,000, "yet we only needed 6,000 for our first run"; they negotiated a structure in which they paid only for the bottles and caps delivered to their manufacturer. The interview does not publish the co-packer fee, ingredient or packaging totals, or a selling price, so there is no cost prefill — only the run size.</p>
+      <ul>
+        <li>First run: approximately 6,000 bottles, as reported.</li>
+        <li>Cap minimum order quantity: 25,000. The founders wrote they "only needed 6,000 for our first run" and negotiated to pay only for the bottles and caps delivered to their manufacturer, as reported.</li>
+      </ul>
+      <p><button type="button" class="btn try-example" data-example='{"units":6000}'>Try it (run size only)</button></p>
+      <p class="note">Source: "How Two Students Made $100K Bringing Korean Hot Sauce To America," Starter Story, published September 5, 2018, retrieved December 4, 2026. The page links separate follow-up stories (2019 and 2022); we used no figures from those. <a href="https://www.starterstory.com/stories/kpop-foods">starterstory.com/stories/kpop-foods</a></p>
+    </div>
+
+    
+    <h2>How input costs have moved since 2015</h2>
+    <p>We did not find a public price index for co-packer quotes themselves. The chart below tracks U.S. Bureau of Labor Statistics <a href="https://www.bls.gov/ppi/">Producer Price Indexes</a> for costs that sit behind those quotes: food manufacturing, metal cans, glass containers, plastic bottles, and sugar and confectionery. Series names here are our short labels; the official BLS titles are in the table below and in the CSV. BLS publishes these series on different base periods (for example WPU025 is 1982=100). The first four series are industry indexes; WPU025 is a commodity index. We (OpenCopack) rebased each series by dividing each month by that series' 2015 average of the twelve monthly values and multiplying by 100; BLS does not publish the rebased numbers. The CSV "value" column is BLS's native index, so those raw values are not comparable across series; only the rebased_2015 column is. <strong>This tracks costs behind co-packer quotes, not quotes themselves.</strong></p>
+    <div class="ppi-wrap" role="region" aria-label="Producer price index chart, 2015 to 2026. Scroll horizontally on a small screen." tabindex="0"><svg class="ppi-chart" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="ppi-title ppi-desc">
+<title id="ppi-title">Producer Price Indexes for food manufacturing, metal cans, glass containers, plastic bottles, and sugar, 2015 to 2026, rebased so 2015 equals 100</title>
+<desc id="ppi-desc">U.S. Bureau of Labor Statistics producer price indexes, not seasonally adjusted, rebased to a 2015 annual average of 100. Data through 2026-10 (July through October 2026 preliminary).</desc>
+<rect x="48" y="16" width="656" height="280" fill="#FBF8F2" stroke="#C9BCA3"/>
+<line x1="48" y1="296.0" x2="704" y2="296.0" stroke="#C9BCA3" stroke-dasharray="3 4"/>
+<text x="40" y="300.0" text-anchor="end" font-size="11" fill="#4D473D">80</text>
+<line x1="48" y1="234.6" x2="704" y2="234.6" stroke="#C9BCA3" stroke-dasharray="3 4"/>
+<text x="40" y="238.6" text-anchor="end" font-size="11" fill="#4D473D">100</text>
+<line x1="48" y1="173.1" x2="704" y2="173.1" stroke="#C9BCA3" stroke-dasharray="3 4"/>
+<text x="40" y="177.1" text-anchor="end" font-size="11" fill="#4D473D">120</text>
+<line x1="48" y1="111.7" x2="704" y2="111.7" stroke="#C9BCA3" stroke-dasharray="3 4"/>
+<text x="40" y="115.7" text-anchor="end" font-size="11" fill="#4D473D">140</text>
+<line x1="48" y1="50.2" x2="704" y2="50.2" stroke="#C9BCA3" stroke-dasharray="3 4"/>
+<text x="40" y="54.2" text-anchor="end" font-size="11" fill="#4D473D">160</text>
+<line x1="48.0" y1="16" x2="48.0" y2="296" stroke="#E2D6BF"/>
+<text x="48.0" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2015</text>
+<line x1="103.8" y1="16" x2="103.8" y2="296" stroke="#E2D6BF"/>
+<text x="103.8" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2016</text>
+<line x1="159.7" y1="16" x2="159.7" y2="296" stroke="#E2D6BF"/>
+<text x="159.7" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2017</text>
+<line x1="215.5" y1="16" x2="215.5" y2="296" stroke="#E2D6BF"/>
+<text x="215.5" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2018</text>
+<line x1="271.3" y1="16" x2="271.3" y2="296" stroke="#E2D6BF"/>
+<text x="271.3" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2019</text>
+<line x1="327.1" y1="16" x2="327.1" y2="296" stroke="#E2D6BF"/>
+<text x="327.1" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2020</text>
+<line x1="383.0" y1="16" x2="383.0" y2="296" stroke="#E2D6BF"/>
+<text x="383.0" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2021</text>
+<line x1="438.8" y1="16" x2="438.8" y2="296" stroke="#E2D6BF"/>
+<text x="438.8" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2022</text>
+<line x1="494.6" y1="16" x2="494.6" y2="296" stroke="#E2D6BF"/>
+<text x="494.6" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2023</text>
+<line x1="550.5" y1="16" x2="550.5" y2="296" stroke="#E2D6BF"/>
+<text x="550.5" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2024</text>
+<line x1="606.3" y1="16" x2="606.3" y2="296" stroke="#E2D6BF"/>
+<text x="606.3" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2025</text>
+<line x1="662.1" y1="16" x2="662.1" y2="296" stroke="#E2D6BF"/>
+<text x="662.1" y="312" text-anchor="middle" font-size="11" fill="#4D473D">2026</text>
+<text x="704.0" y="326" text-anchor="end" font-size="11" fill="#4D473D">2026-10</text>
+<polyline fill="none" stroke="#1B1A17" stroke-width="2" points="48.0,229.2 52.7,233.1 57.3,234.2 62.0,235.1 66.6,233.0 71.3,229.9 75.9,231.6 80.6,231.6 85.2,234.8 89.9,237.7 94.5,239.8 99.2,244.4 103.8,247.0 108.5,245.6 113.1,246.0 117.8,244.9 122.4,243.5 127.1,240.8 131.7,241.1 136.4,242.8 141.0,242.9 145.7,245.2 150.4,247.0 155.0,245.3 159.7,244.3 164.3,243.8 169.0,242.0 173.6,241.2 178.3,238.6 182.9,235.0 187.6,236.5 192.2,236.5 196.9,239.3 201.5,240.0 206.2,241.7 210.8,242.1 215.5,242.1 220.1,241.2 224.8,238.6 229.4,237.9 234.1,235.3 238.8,236.6 243.4,238.8 248.1,240.5 252.7,241.4 257.4,240.9 262.0,241.2 266.7,240.0 271.3,239.5 276.0,238.8 280.6,237.9 285.3,235.3 289.9,233.9 294.6,233.6 299.2,233.9 303.9,233.6 308.5,233.6 313.2,234.2 317.8,232.1 322.5,232.4 327.1,233.3 331.8,235.6 336.5,235.4 341.1,234.4 345.8,212.1 350.4,230.3 355.1,233.8 359.7,234.7 364.4,234.2 369.0,232.1 373.7,229.3 378.3,229.9 383.0,229.3 387.6,223.8 392.3,219.0 396.9,210.0 401.6,200.5 406.2,192.9 410.9,198.3 415.5,192.5 420.2,188.3 424.9,192.2 429.5,192.0 434.2,191.8 438.8,184.7 443.5,177.9 448.1,172.3 452.8,162.1 457.4,155.2 462.1,151.5 466.7,150.7 471.4,150.9 476.0,151.7 480.7,154.6 485.3,151.5 490.0,154.4 494.6,152.8 499.3,157.4 503.9,154.2 508.6,155.6 513.2,154.7 517.9,155.5 522.6,155.8 527.2,153.9 531.9,151.9 536.5,152.7 541.2,156.4 545.8,155.1 550.5,157.8 555.1,155.8 559.8,152.5 564.4,150.8 569.1,149.8 573.7,147.0 578.4,144.9 583.0,145.3 587.7,142.9 592.3,144.5 597.0,142.2 601.6,142.4 606.3,140.9 611.0,136.5 615.6,136.4 620.3,134.7 624.9,132.3 629.6,129.8 634.2,129.0 638.9,126.0 643.5,123.3 648.2,130.4 652.8,131.5 657.5,134.0 662.1,134.1 666.8,133.2 671.4,130.3 676.1,127.0 680.7,124.9 685.4,122.6 690.0,124.9 694.7,127.3 699.3,127.3 704.0,126.8"/>
+<polyline fill="none" stroke="#A4321C" stroke-width="2" points="48.0,231.5 52.7,232.5 57.3,232.7 62.0,231.3 66.6,229.9 71.3,229.7 75.9,236.4 80.6,236.4 85.2,236.6 89.9,239.2 94.5,239.2 99.2,239.2 103.8,242.2 108.5,245.9 113.1,249.1 117.8,251.7 122.4,251.7 127.1,251.9 131.7,251.7 136.4,251.7 141.0,251.9 145.7,252.3 150.4,252.1 155.0,251.9 159.7,251.7 164.3,248.3 169.0,247.3 173.6,243.6 178.3,243.6 182.9,243.6 187.6,242.9 192.2,242.6 196.9,243.0 201.5,242.0 206.2,236.0 210.8,236.2 215.5,233.1 220.1,232.9 224.8,230.5 229.4,222.0 234.1,221.8 238.8,220.4 243.4,218.8 248.1,218.4 252.7,221.6 257.4,222.6 262.0,222.4 266.7,222.2 271.3,222.0 276.0,221.0 280.6,213.5 285.3,215.0 289.9,209.9 294.6,216.8 299.2,221.2 303.9,221.0 308.5,221.4 313.2,222.4 317.8,222.2 322.5,222.0 327.1,215.8 331.8,216.0 336.5,220.6 341.1,222.6 345.8,222.4 350.4,222.4 355.1,224.2 359.7,224.2 364.4,224.2 369.0,222.0 373.7,222.0 378.3,221.8 383.0,216.8 387.6,215.4 392.3,203.6 396.9,200.6 401.6,203.6 406.2,200.8 410.9,193.8 415.5,193.3 420.2,193.5 424.9,185.7 429.5,185.6 434.2,175.4 438.8,127.9 443.5,117.7 448.1,120.8 452.8,97.3 457.4,91.1 462.1,84.2 466.7,92.4 471.4,92.8 476.0,88.5 480.7,89.4 485.3,89.5 490.0,89.2 494.6,96.9 499.3,94.1 503.9,95.7 508.6,94.7 513.2,94.7 517.9,95.0 522.6,95.6 527.2,104.9 531.9,106.2 536.5,110.7 541.2,110.7 545.8,110.7 550.5,108.7 555.1,108.6 559.8,110.5 564.4,111.2 569.1,111.6 573.7,111.1 578.4,107.4 583.0,107.4 587.7,108.0 592.3,109.4 597.0,110.1 601.6,109.8 606.3,107.8 611.0,107.5 615.6,103.7 620.3,98.6 624.9,89.2 629.6,89.0 634.2,88.5 638.9,81.9 643.5,80.1 648.2,79.3 652.8,79.7 657.5,68.3 662.1,63.4 666.8,68.4 671.4,65.4 676.1,53.4 680.7,49.4 685.4,48.1 690.0,41.0 694.7,42.5 699.3,47.9 704.0,49.0"/>
+<polyline fill="none" stroke="#2F4A3A" stroke-width="2" points="48.0,234.9 52.7,234.4 57.3,234.4 62.0,234.7 66.6,234.6 71.3,234.4 75.9,234.4 80.6,234.4 85.2,234.4 89.9,234.4 94.5,234.7 99.2,234.7 103.8,235.0 108.5,234.6 113.1,234.6 117.8,233.8 122.4,233.8 127.1,233.9 131.7,233.6 136.4,233.5 141.0,233.5 145.7,233.5 150.4,233.5 155.0,233.0 159.7,231.3 164.3,231.3 169.0,228.9 173.6,229.9 178.3,230.6 182.9,230.5 187.6,230.5 192.2,230.8 196.9,230.6 201.5,230.6 206.2,229.5 210.8,229.5 215.5,225.7 220.1,225.9 224.8,224.5 229.4,224.0 234.1,223.2 238.8,223.0 243.4,222.7 248.1,222.7 252.7,222.7 257.4,222.7 262.0,222.7 266.7,222.6 271.3,216.4 276.0,216.2 280.6,216.1 285.3,215.3 289.9,214.7 294.6,214.3 299.2,214.3 303.9,214.3 308.5,213.9 313.2,213.9 317.8,213.9 322.5,213.9 327.1,206.3 331.8,206.3 336.5,206.3 341.1,206.3 345.8,207.7 350.4,207.7 355.1,207.7 359.7,207.7 364.4,207.7 369.0,208.3 373.7,208.3 378.3,208.3 383.0,202.4 387.6,202.4 392.3,192.1 396.9,192.1 401.6,192.4 406.2,192.4 410.9,190.4 415.5,190.4 420.2,171.6 424.9,171.6 429.5,163.6 434.2,163.5 438.8,149.9 443.5,149.4 448.1,149.4 452.8,149.4 457.4,149.4 462.1,147.7 466.7,146.4 471.4,146.4 476.0,146.4 480.7,146.4 485.3,137.2 490.0,137.2 494.6,101.7 499.3,102.8 503.9,102.8 508.6,102.8 513.2,100.4 517.9,100.4 522.6,101.1 527.2,99.2 531.9,108.6 536.5,108.5 541.2,111.0 545.8,111.2 550.5,95.8 555.1,94.4 559.8,94.3 564.4,97.5 569.1,96.7 573.7,96.2 578.4,81.8 583.0,83.1 587.7,83.1 592.3,81.2 597.0,81.3 601.6,81.0 606.3,74.8 611.0,73.8 615.6,72.6 620.3,72.6 624.9,71.5 629.6,71.5 634.2,72.1 638.9,72.3 643.5,72.6 648.2,72.1 652.8,72.1 657.5,70.4 662.1,57.9 666.8,54.1 671.4,58.2 676.1,58.1 680.7,58.0 685.4,57.7 690.0,57.6 694.7,57.5 699.3,57.1 704.0,56.9"/>
+<polyline fill="none" stroke="#3D5A80" stroke-width="2" points="48.0,222.7 52.7,226.7 57.3,230.7 62.0,236.5 66.6,234.7 71.3,234.3 75.9,235.2 80.6,234.5 85.2,236.5 89.9,239.4 94.5,241.2 99.2,242.1 103.8,246.1 108.5,246.5 113.1,246.5 117.8,247.0 122.4,247.0 127.1,245.4 131.7,250.3 136.4,252.1 141.0,251.9 145.7,251.5 150.4,250.8 155.0,250.3 159.7,246.1 164.3,244.8 169.0,243.9 173.6,243.0 178.3,241.4 182.9,241.7 187.6,240.5 192.2,241.4 196.9,241.0 201.5,240.1 206.2,238.5 210.8,237.2 215.5,231.9 220.1,229.4 224.8,228.0 229.4,225.4 234.1,222.7 238.8,219.4 243.4,221.6 248.1,219.4 252.7,216.9 257.4,210.5 262.0,207.1 266.7,208.4 271.3,205.1 276.0,208.2 280.6,208.7 285.3,212.9 289.9,214.0 294.6,212.7 299.2,216.5 303.9,220.9 308.5,221.2 313.2,222.9 317.8,223.6 322.5,225.4 327.1,226.5 331.8,227.4 336.5,227.8 341.1,228.7 345.8,230.5 350.4,231.0 355.1,237.6 359.7,243.4 364.4,242.8 369.0,241.0 373.7,239.9 378.3,239.0 383.0,234.7 387.6,232.5 392.3,228.5 396.9,222.9 401.6,214.0 406.2,210.5 410.9,206.9 415.5,200.7 420.2,198.0 424.9,192.8 429.5,190.2 434.2,190.2 438.8,179.5 443.5,180.5 448.1,181.7 452.8,174.6 457.4,170.1 462.1,162.4 466.7,157.0 471.4,147.6 476.0,149.5 480.7,152.8 485.3,153.5 490.0,153.7 494.6,163.2 499.3,167.5 503.9,167.3 508.6,171.1 513.2,169.1 517.9,167.4 522.6,168.1 527.2,169.5 531.9,169.9 536.5,171.0 541.2,169.9 545.8,168.8 550.5,165.8 555.1,169.4 559.8,168.7 564.4,168.5 569.1,168.5 573.7,168.0 578.4,169.6 583.0,169.5 587.7,167.0 592.3,165.8 597.0,166.2 601.6,166.7 606.3,161.5 611.0,164.1 615.6,164.3 620.3,163.8 624.9,162.8 629.6,163.2 634.2,163.6 638.9,163.6 643.5,164.2 648.2,164.3 652.8,163.4 657.5,163.3 662.1,161.7 666.8,158.4 671.4,158.1 676.1,154.6 680.7,150.0 685.4,140.3 690.0,137.8 694.7,137.7 699.3,140.0 704.0,139.2"/>
+<polyline fill="none" stroke="#8A6A1B" stroke-width="2" points="48.0,235.3 52.7,234.6 57.3,235.0 62.0,234.9 66.6,234.2 71.3,233.8 75.9,233.3 80.6,234.2 85.2,233.8 89.9,234.0 94.5,236.0 99.2,235.7 103.8,234.7 108.5,234.5 113.1,233.1 117.8,231.9 122.4,235.3 127.1,235.8 131.7,234.5 136.4,235.3 141.0,235.7 145.7,235.1 150.4,240.9 155.0,241.3 159.7,241.1 164.3,239.1 169.0,238.0 173.6,238.0 178.3,237.4 182.9,236.6 187.6,236.8 192.2,236.8 196.9,237.0 201.5,235.7 206.2,234.7 210.8,235.3 215.5,236.3 220.1,235.4 224.8,234.6 229.4,232.2 234.1,232.5 238.8,233.5 243.4,234.6 248.1,234.2 252.7,234.5 257.4,234.9 262.0,233.2 266.7,232.8 271.3,232.8 276.0,231.6 280.6,231.9 285.3,230.7 289.9,230.5 294.6,229.7 299.2,228.8 303.9,225.2 308.5,224.3 313.2,224.6 317.8,223.2 322.5,222.2 327.1,221.9 331.8,222.1 336.5,222.9 341.1,224.8 345.8,223.9 350.4,226.4 355.1,226.7 359.7,227.7 364.4,225.9 369.0,227.0 373.7,232.6 378.3,233.5 383.0,233.3 387.6,233.5 392.3,230.9 396.9,230.1 401.6,228.5 406.2,227.1 410.9,226.7 415.5,223.1 420.2,218.5 424.9,216.4 429.5,218.0 434.2,217.0 438.8,214.0 443.5,208.4 448.1,205.1 452.8,203.1 457.4,199.2 462.1,198.7 466.7,193.8 471.4,190.1 476.0,186.3 480.7,184.8 485.3,186.2 490.0,186.9 494.6,185.4 499.3,177.0 503.9,175.2 508.6,174.0 513.2,171.1 517.9,167.2 522.6,164.6 527.2,164.0 531.9,167.9 536.5,167.0 541.2,166.8 545.8,165.8 550.5,164.3 555.1,154.6 559.8,148.0 564.4,138.1 569.1,140.5 573.7,134.3 578.4,134.9 583.0,129.6 587.7,128.2 592.3,128.2 597.0,122.3 601.6,108.7 606.3,110.1 611.0,121.6 615.6,121.8 620.3,109.0 624.9,109.4 629.6,110.7 634.2,112.8 638.9,111.4 643.5,110.3 648.2,106.2 652.8,109.7 657.5,112.2 662.1,114.7 666.8,120.1 671.4,120.0 676.1,121.0 680.7,119.5 685.4,120.9 690.0,117.2 694.7,115.8 699.3,115.7 704.0,109.3"/>
+</svg></div>
+    <ul class="ppi-legend"><li><span class="ppi-swatch" style="background:#1B1A17"></span> <a href="https://data.bls.gov/timeseries/PCU311---311---">Food manufacturing</a> <span class="mono">PCU311---311---</span> — +35.1% in October 2026 (preliminary) vs. the 2015 average</li><li><span class="ppi-swatch" style="background:#A4321C"></span> <a href="https://data.bls.gov/timeseries/PCU332431332431">Metal can manufacturing</a> <span class="mono">PCU332431332431</span> — +60.4% in October 2026 (preliminary) vs. the 2015 average</li><li><span class="ppi-swatch" style="background:#2F4A3A"></span> <a href="https://data.bls.gov/timeseries/PCU327213327213">Glass container manufacturing</a> <span class="mono">PCU327213327213</span> — +57.8% in October 2026 (preliminary) vs. the 2015 average</li><li><span class="ppi-swatch" style="background:#3D5A80"></span> <a href="https://data.bls.gov/timeseries/PCU326160326160">Plastics bottle manufacturing</a> <span class="mono">PCU326160326160</span> — +31.1% in October 2026 (preliminary) vs. the 2015 average</li><li><span class="ppi-swatch" style="background:#8A6A1B"></span> <a href="https://data.bls.gov/timeseries/WPU025">Sugar and confectionery (processed foods and feeds commodity index)</a> <span class="mono">WPU025</span> — +40.8% in October 2026 (preliminary) vs. the 2015 average</li></ul>
+    <p class="note">Monthly indexes, not seasonally adjusted, retrieved from the BLS public API on December 4, 2026 (America/New_York). Data through 2026-10. BLS marks the four most recent months (July through October 2026) as preliminary; they can be revised for up to four months after original publication. A value of 135 means that series is 35% above its 2015 average. Open the series ID to see the BLS page. A machine-readable copy is in <a href="../../data/ppi-copack-costs.csv">ppi-copack-costs.csv</a>.</p>
+    <h3>Official BLS series titles and base periods</h3><div class='ppi-wrap' role='region' aria-label='Official BLS series titles and base periods. Scroll horizontally on a small screen.' tabindex='0'><table class='ppi-table'><thead><tr><th>Series ID</th><th>Official title</th><th>BLS base</th></tr></thead><tbody><tr><td><span class='mono'>PCU311---311---</span></td><td>PPI industry sub-sector data for Food mfg, not seasonally adjusted (industry index)</td><td>December 1984</td></tr><tr><td><span class='mono'>PCU332431332431</span></td><td>PPI industry data for Metal can mfg, not seasonally adjusted (industry index)</td><td>June 1981</td></tr><tr><td><span class='mono'>PCU327213327213</span></td><td>PPI industry data for Glass container manufacturing, not seasonally adjusted (industry index)</td><td>June 1982</td></tr><tr><td><span class='mono'>PCU326160326160</span></td><td>PPI industry data for Plastics bottle manufacturing, not seasonally adjusted (industry index)</td><td>June 1993</td></tr><tr><td><span class='mono'>WPU025</span></td><td>PPI Commodity data for Processed foods and feeds-Sugar and confectionery, not seasonally adjusted (commodity index)</td><td>1982=100</td></tr></tbody></table></div>
+    <h3>Annual averages (2015 = 100)</h3>
+    <div class="ppi-wrap" role="region" aria-label="Annual average producer price indexes, 2015 to 2026. Scroll horizontally on a small screen." tabindex="0"><table class="ppi-table"><thead><tr><th>Series</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026*</th></tr></thead><tbody><tr><th scope='row'>Food manufacturing</th><td>100</td><td>97</td><td>98</td><td>98</td><td>100</td><td>101</td><td>110</td><td>124</td><td>126</td><td>128</td><td>133</td><td>135</td></tr><tr><th scope='row'>Metal can manufacturing</th><td>100</td><td>95</td><td>97</td><td>103</td><td>105</td><td>104</td><td>112</td><td>144</td><td>144</td><td>141</td><td>147</td><td>159</td></tr><tr><th scope='row'>Glass container manufacturing</th><td>100</td><td>100</td><td>101</td><td>104</td><td>106</td><td>109</td><td>116</td><td>129</td><td>142</td><td>147</td><td>153</td><td>158</td></tr><tr><th scope='row'>Plastics bottle manufacturing</th><td>100</td><td>95</td><td>98</td><td>105</td><td>106</td><td>100</td><td>108</td><td>123</td><td>121</td><td>122</td><td>123</td><td>128</td></tr><tr><th scope='row'>Sugar and confectionery (processed foods and feeds commodity index)</th><td>100</td><td>100</td><td>99</td><td>100</td><td>102</td><td>103</td><td>103</td><td>112</td><td>121</td><td>132</td><td>140</td><td>138</td></tr></tbody></table></div>
+    <p class="note">2026 is the average of the first 10 months, not a full year. The 2026 average includes preliminary months (July through October 2026). These are calendar-year averages of the monthly rebased index, not December-to-December changes.</p>
+    
+    <script src="../../static/firstrun.js?v=3" defer></script>
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="../../static/brand/logo-reverse.svg" alt="OpenCopack — food &amp; beverage co-packers" width="249" height="42" loading="lazy">
+      </div>
+      <div class="footer-copy">
+        <p>OpenCopack puts together public lists of co-packers. It is not a marketplace, not an endorsement of any plant, and not legal or business advice. Confirm capabilities, minimums, certifications, and capacity directly with the company.</p>
+        <p>Co-packer listings are not paid placements. Some guides contain affiliate links; OpenCopack may earn a commission if you sign up through them.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="../../contact/">Contact</a>
+        <a href="../../sources/">Sources &amp; disclaimer</a>
+        <a href="../../disclosure/">Affiliate disclosure</a>
+        <a href="../../privacy/">Privacy</a>
+        <a href="../../terms/">Terms</a>
+        <a href="../../claim/">Claim, correct, or remove a listing</a>
+        <a href="../../about/">About</a>
+        <a href="../../sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </footer>
+  
+  
+  <!-- Cloudflare Web Analytics -->
+  <script defer type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a31146b16cb243f381d57d9a0b918d20"}'></script>
+  <!-- End Cloudflare Web Analytics -->
+  
+</body>
+</html>
