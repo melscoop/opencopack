@@ -103,25 +103,27 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
     write(DIST / "reports" / "copacker-minimums" / "index.html", jinja.get_template("simple.html").render(
         title=f"Co-packer minimums: what {n} listings publish — OpenCopack",
         description=f"{pub} of {n} co-packer listings publish a minimum run, in gallons, pounds, or units. A state and process breakdown, the verbatim numbers, and a free CSV.",
-        canonical=canon("reports/copacker-minimums/"), nav="guides", root=root_prefix(2), body=report))
+        canonical=canon("reports/copacker-minimums/"), nav="tools", root=root_prefix(2), body=report))
 
     calc = """
     <p class="kicker">Free tool</p>
     <h1>First-run cash calculator</h1>
-    <p>Before you agree to a co-packer's minimum, check what the first run costs in cash and how long it takes to sell. Enter your own numbers. Nothing you type leaves your browser.</p>
+    <p>Before you agree to a co-packer's minimum, check what the first run costs in cash and how long it takes to sell. If you enter the plant's minimum, it also tells you whether your run is below it. Enter your own numbers. Nothing you type leaves your browser.</p>
     <p class="note"><strong>Informational only, not financial, legal, or business advice.</strong> It is a rough estimate. Real quotes add setup or changeover fees, testing, freight, storage, and yield loss. Ask each plant what their price includes.</p>
     <form id="frc" class="calc" onsubmit="return false">
-      <p><label class="fld" for="units">Units in the first run (all SKUs)</label><br><input id="units" type="number" min="1" value="2000" inputmode="numeric"></p>
+      <p><label class="fld" for="units">Units in the first run (all SKUs)</label><br><input id="units" type="number" min="1" step="1" value="2000" inputmode="numeric"></p>
+      <p><label class="fld" for="minimum">Plant's minimum, in the same units (optional)</label><br><input id="minimum" type="number" min="1" step="1" placeholder="e.g. 2500" inputmode="numeric"></p>
       <p><label class="fld" for="tolling">Co-packer price per unit ($)</label><br><input id="tolling" type="number" min="0" step="0.01" value="1.25"></p>
       <p><label class="fld" for="ingredients">Ingredients you supply, per unit ($, 0 if turnkey)</label><br><input id="ingredients" type="number" min="0" step="0.01" value="0.60"></p>
       <p><label class="fld" for="packaging">Packaging and labels, per unit ($)</label><br><input id="packaging" type="number" min="0" step="0.01" value="0.45"></p>
       <p><label class="fld" for="fixed">One-time costs ($: setup fee, process authority, label design, lab tests)</label><br><input id="fixed" type="number" min="0" step="1" value="750"></p>
       <p><label class="fld" for="freight">Freight and storage for the run ($)</label><br><input id="freight" type="number" min="0" step="1" value="300"></p>
       <p><label class="fld" for="price">Your average selling price per unit ($, wholesale or blended)</label><br><input id="price" type="number" min="0" step="0.01" value="4.50"></p>
-      <p><label class="fld" for="sell">Units you realistically sell per month</label><br><input id="sell" type="number" min="1" value="250"></p>
-      <p><label class="fld" for="shelf">Shelf life (months)</label><br><input id="shelf" type="number" min="1" value="12"></p>
+      <p><label class="fld" for="sell">Units you realistically sell per month</label><br><input id="sell" type="number" min="1" step="1" value="250"></p>
+      <p><label class="fld" for="shelf">Shelf life (months)</label><br><input id="shelf" type="number" min="1" step="1" value="12"></p>
     </form>
     <div id="frc-out" class="calc-out" aria-live="polite"></div>
+    <noscript><p class="calc-warn">This calculator needs JavaScript to run in your browser. Without it, you can do the same math by hand: cash out the door = units × (co-packer price + ingredients + packaging) + one-time costs + freight and storage; months to sell through = units ÷ units sold per month.</p></noscript>
     <h2>How to read the result</h2>
     <ul>
       <li><strong>Cash out the door</strong> is what you pay before you sell anything. Compare it with the money you actually have, not with projected sales.</li>
@@ -134,5 +136,5 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
     write(DIST / "tools" / "first-run-calculator" / "index.html", jinja.get_template("simple.html").render(
         title="First-run cash calculator for co-packer minimums — OpenCopack",
         description="Free calculator: cash needed for a co-packer's first run, months to sell through vs shelf life, and break-even units. Informational, runs in your browser.",
-        canonical=canon("tools/first-run-calculator/"), nav="guides", root=root_prefix(2), body=calc))
+        canonical=canon("tools/first-run-calculator/"), nav="tools", root=root_prefix(2), body=calc))
     return ["tools/first-run-calculator/", "reports/copacker-minimums/"]

@@ -6,6 +6,7 @@
       <p class="kicker">{{ kicker }}</p>
       <h1>{{ heading }}</h1>
       <p class="lede">{{ lede }}</p>
+      {% if extra_html %}{{ extra_html|safe }}{% endif %}
     </header>
     {% if list_style == 'articles' %}
     <ol class="toc">

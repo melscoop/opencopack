@@ -781,6 +781,7 @@ def build() -> None:
         heading="Guides",
         lede="Plain guides on finding a co-packer, reading a stated minimum on the source page, and briefing a plant before you call.",
         list_style="articles",
+        extra_html=f'<p class="note">Free tools: <a href="{root_prefix(1)}tools/first-run-calculator/">first-run cash calculator</a> · <a href="{root_prefix(1)}reports/copacker-minimums/">co-packer minimums report (+CSV)</a></p>',
         items=[{"name": g["title"], "count": 1, "href": f"{root_prefix(1)}guides/{g['slug']}/", "note": g.get("kicker", "Guide"),
                 "date": g.get("updated") or g.get("date"), "published": g.get("date"), "updated": g.get("updated"), "description": g.get("description", "")} for g in guides],
     )
