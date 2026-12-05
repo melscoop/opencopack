@@ -23,7 +23,7 @@
         else if(x<0){errs.push(LABEL[id]+" can't be negative.");ok=false;}
         else if((REQ_MIN1[id]||OPTIONAL[id])&&x<1){errs.push(LABEL[id]+" must be at least 1.");ok=false;}
         else if(INT[id]&&Math.floor(x)!==x){errs.push(LABEL[id]+" must be a whole number.");ok=false;}
-        else if(x>1e9){errs.push(LABEL[id]+" is too large for this estimate.");ok=false;}
+        else if(x>1e9){errs.push(LABEL[id]+(PLURAL[id]?" are too large":" is too large")+" for this estimate.");ok=false;}
         else vals[id]=x;
       }
       if(ok) el.removeAttribute("aria-invalid"); else el.setAttribute("aria-invalid","true");

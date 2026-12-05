@@ -112,7 +112,7 @@ def render_ppi_section() -> str:
         f'<svg class="ppi-chart" viewBox="0 0 {W} {H}" width="720" height="340" role="img" '
         f'aria-labelledby="ppi-title ppi-desc">',
         '<title id="ppi-title">Producer Price Indexes for food manufacturing, metal cans, glass containers, plastic bottles, and sugar, 2015 to 2026, rebased so 2015 equals 100</title>',
-        f'<desc id="ppi-desc">U.S. Bureau of Labor Statistics producer price indexes, not seasonally adjusted, rebased to a 2015 annual average of 100. Data through {through_label}{" (latest month preliminary)" if prelim else ""}.</desc>',
+        f'<desc id="ppi-desc">U.S. Bureau of Labor Statistics producer price indexes, not seasonally adjusted, rebased to a 2015 annual average of 100. Data through {through_label}{" (" + month_phrase(prelim_dates) + " preliminary)" if prelim else ""}.</desc>',
         f'<rect x="{L}" y="{T}" width="{plot_w}" height="{plot_h}" fill="#FBF8F2" stroke="#C9BCA3"/>',
     ]
     for tv in ticks_y:
@@ -201,18 +201,18 @@ def render_ppi_section() -> str:
         )
     title_table = (
         "<h3>Official BLS series titles and base periods</h3>"
-        "<div class='ppi-wrap'><table class='ppi-table'><thead><tr><th>Series ID</th><th>Official title</th><th>BLS base</th></tr></thead>"
+        "<div class='ppi-wrap' role='region' aria-label='Official BLS series titles and base periods. Scroll horizontally on a small screen.' tabindex='0'><table class='ppi-table'><thead><tr><th>Series ID</th><th>Official title</th><th>BLS base</th></tr></thead>"
         f"<tbody>{''.join(title_rows)}</tbody></table></div>"
     )
 
     return f"""
     <h2>How input costs have moved since 2015</h2>
     <p>We did not find a public price index for co-packer quotes themselves. The chart below tracks U.S. Bureau of Labor Statistics <a href="https://www.bls.gov/ppi/">Producer Price Indexes</a> for costs that sit behind those quotes: food manufacturing, metal cans, glass containers, plastic bottles, and sugar and confectionery. Series names here are our short labels; the official BLS titles are in the table below and in the CSV. BLS publishes these series on different base periods (for example WPU025 is 1982=100). The first four series are industry indexes; WPU025 is a commodity index. We (OpenCopack) rebased each series by dividing each month by that series' 2015 average of the twelve monthly values and multiplying by 100; BLS does not publish the rebased numbers. The CSV "value" column is BLS's native index, so those raw values are not comparable across series; only the rebased_2015 column is. <strong>This tracks costs behind co-packer quotes, not quotes themselves.</strong></p>
-    <div class="ppi-wrap">{svg}</div>
+    <div class="ppi-wrap" role="region" aria-label="Producer price index chart, 2015 to 2026. Scroll horizontally on a small screen." tabindex="0">{svg}</div>
     <ul class="ppi-legend">{''.join(legend_items)}</ul>
     <p class="note">Monthly indexes, not seasonally adjusted, retrieved from the BLS public API on December 4, 2026 (America/New_York). Data through {through_label}.{prelim_note} A value of 135 means that series is 35% above its 2015 average. Open the series ID to see the BLS page. A machine-readable copy is in <a href="../../data/ppi-copack-costs.csv">ppi-copack-costs.csv</a>.</p>
     {title_table}
     <h3>Annual averages (2015 = 100)</h3>
-    <div class="ppi-wrap"><table class="ppi-table"><thead><tr><th>Series</th>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
+    <div class="ppi-wrap" role="region" aria-label="Annual average producer price indexes, 2015 to 2026. Scroll horizontally on a small screen." tabindex="0"><table class="ppi-table"><thead><tr><th>Series</th>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
     <p class="note">{ytd_note.strip() if ytd_note else ""} These are calendar-year averages of the monthly rebased index, not December-to-December changes.</p>
     """

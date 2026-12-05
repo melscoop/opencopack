@@ -195,7 +195,7 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
     <p>See what plants publish in the <a href="../../reports/copacker-minimums/">co-packer minimums report</a>, how to read a minimum in <a href="../../guides/what-a-minimum-run-means/">what a minimum run means</a>, and how to <a href="../../guides/how-to-brief-a-copacker/">brief a co-packer</a>.</p>
     {examples}
     {ppi}
-    <script src="../../static/firstrun.js?v=2" defer></script>
+    <script src="../../static/firstrun.js?v=3" defer></script>
     """
     calc = calc.replace("{examples}", EXAMPLES_HTML).replace("{ppi}", render_ppi_section())
     write(DIST / "tools" / "first-run-calculator" / "index.html", jinja.get_template("simple.html").render(
