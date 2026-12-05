@@ -32,7 +32,7 @@
   function run(){
     var out=document.getElementById("frc-out"), r=read();
     if(r.errs.length){
-      out.innerHTML='<div class="calc-warn" role="alert"><p><strong>Please check your inputs:</strong></p><ul>'+r.errs.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+'</ul></div>';
+      out.innerHTML='<div class="calc-warn"><p><strong>Please check your inputs:</strong></p><ul>'+r.errs.map(function(e){return "<li>"+esc(e)+"</li>";}).join("")+'</ul></div>';
       return;
     }
     var v=r.vals, u=v.units, perUnit=v.tolling+v.ingredients+v.packaging;
@@ -54,5 +54,22 @@
       '</tbody></table>'+notes+'<p class="note">Estimate only. Not advice.</p>';
   }
   ids.forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener("input",run);});
+  document.querySelectorAll(".try-example").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var raw;
+      try{raw=JSON.parse(btn.getAttribute("data-example")||"{}");}catch(e){return;}
+      ids.forEach(function(id){
+        var el=document.getElementById(id); if(!el) return;
+        if(Object.prototype.hasOwnProperty.call(raw,id) && raw[id]!==null && raw[id]!==""){
+          el.value=String(raw[id]);
+        } else {
+          el.value="";
+        }
+      });
+      var form=document.getElementById("frc");
+      if(form&&form.scrollIntoView) form.scrollIntoView({behavior:"smooth",block:"start"});
+      run();
+    });
+  });
   run();
 })();

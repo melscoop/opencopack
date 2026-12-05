@@ -2,7 +2,9 @@
 Built from data/copackers.json only. Informational, not advice."""
 import csv, io, re
 from collections import Counter, defaultdict
+from pathlib import Path
 from html import escape
+from ppi_chart import render_ppi_section
 
 def unit_class(moq: str) -> str:
     m = (moq or "").strip().lower()
@@ -24,6 +26,66 @@ def unit_class(moq: str) -> str:
 
 ORDER = ["Volume (gallons)", "Weight (pounds)", "Units, cases, or containers", "Says no minimum",
          "Negotiable / varies (no number)", "Other wording", "Not published"]
+
+
+EXAMPLES_HTML = """
+    <h2>Real-world examples</h2>
+    <p>These are public, citable first or early co-packer runs. Figures are quoted as the source reported them, with the date of that source. We do not endorse these brands or their plants. A "Try it" button fills only the fields listed; anything the source did not publish is left blank for you to enter. Per-unit figures we calculated from a source's totals, and any assumption we added, are labeled as such.</p>
+
+    <div class="case" id="case-bbq-2020">
+      <h3>A 336-bottle BBQ sauce run (2020)</h3>
+      <p>A founder on Reddit described a first co-packed BBQ sauce run of 336 twelve-ounce bottles, with a planned selling price of $6 a bottle. Outbound shipping of about $7 a bottle (not inbound freight) wiped out the margin on direct-to-consumer sales; they still had about 50 bottles when they shut the website and planned to try farmers markets instead.</p>
+      <ul>
+        <li>Run size: 336 bottles (12 oz), as reported.</li>
+        <li>Co-packer "to cook and bottle BBQ sauce": $381.</li>
+        <li>Produce (ingredients): $890.</li>
+        <li>336 glass bottles $103.06, 336 lids $40.32, labels $141.</li>
+        <li>Planned selling price: $6 a bottle. They wrote that selling all 336 bottles would bring in $2,016.</li>
+        <li>Sell-through and shelf life were not published. Inbound freight for the run was not published.</li>
+      </ul>
+      <p class="note"><strong>For the calculator (our division, rounded to the cent):</strong> co-packer $381 ÷ 336 = $1.13/unit; ingredients $890 ÷ 336 = $2.65/unit; packaging ($103.06 + $40.32 + $141) ÷ 336 = $0.85/unit. One-time fees and inbound freight were not itemized for the run, so those fields are set to $0 (<strong>our assumption</strong>). Sell-through and shelf life are left blank.</p>
+      <p><button type="button" class="btn try-example" data-example='{"units":336,"tolling":1.13,"ingredients":2.65,"packaging":0.85,"fixed":0,"freight":0,"price":6}'>Try it</button></p>
+      <p class="note">Source: u/patsee, "BBQ sauce company," r/passive_income, February 10, 2020. <a href="https://www.reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/">reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/</a></p>
+    </div>
+
+    <div class="case" id="case-sendy-2019">
+      <h3>Sendy Sauce: 25 gallons, about 672 bottles, sold in three weeks (2019)</h3>
+      <p>Kali and Clay Vansteel of Sendy Sauce (Eagle, Colorado) had their first batch packed with a Denver co-packer on July 17, 2019. They described it as 25 gallons, "roughly 672 bottles," and wrote that they gave themselves a year to sell it. After approaching local businesses as wholesale partners, they were out of sauce in three weeks. The interview does not publish the co-packer fee, ingredients, packaging, or selling price, so those fields stay blank.</p>
+      <ul>
+        <li>Run size: 25 gallons, roughly 672 bottles, as reported (July 17, 2019).</li>
+        <li>Sell-through: sold out in three weeks, as reported.</li>
+        <li>They had given themselves a year to sell the batch; that is their plan, not a stated product shelf life, so it is not entered as shelf life.</li>
+      </ul>
+      <p class="note"><strong>For the calculator (our conversion, not a figure they published):</strong> 672 bottles in three weeks is about 896 bottles in a four-week month (672 × 4 ÷ 3). Cost and price fields are left blank.</p>
+      <p><button type="button" class="btn try-example" data-example='{"units":672,"sell":896}'>Try it</button></p>
+      <p class="note">Source: "Meet Kali and Clay Vansteel of Sendy Sauce Hot Sauce in Eagle," VoyageDenver, March 24, 2020. <a href="https://voyagedenver.com/interview/meet-kali-and-clay-vansteel/">voyagedenver.com/interview/meet-kali-and-clay-vansteel/</a></p>
+    </div>
+
+    <div class="case" id="case-driftwest-2017">
+      <h3>Driftwest: 1,800 cases on the first run, then a 99-case first order (2017)</h3>
+      <p>Julianne Richardson launched Driftwest water kefir in Oregon with a co-packer in 2017. A USDA-supported case study says she prepared to launch with a run of 600 cases of each of three flavors, and an accompanying figure labels that as 1,800 cases in the first production run. Fruit purees for the launch cost $11,000; she also rented a kitchen for $400 a month to house the kefir grains, plus cold-chain transport, storage, packaging, and a tolling fee that are mentioned but not priced. The product had a shorter shelf life than many bottled beverages, and she did not have a retailer lined up before the run. After the first run, a regional grocery chain with 11 Oregon stores bought 99 cases. There is no "Try it" button here because the source does not say how many bottles are in a case, or what the tolling fee or selling price was, and we will not guess.</p>
+      <ul>
+        <li>First run: 600 cases of each of three flavors, described as 1,800 cases in total.</li>
+        <li>Fruit purees: $11,000.</li>
+        <li>Kitchen rent: $400 a month (an ongoing cost, not a one-time run fee).</li>
+        <li>First grocery order after the run: 99 cases.</li>
+        <li>Shelf life is described as shorter than many bottled beverages, but no number of months is given.</li>
+      </ul>
+      <p class="note">Source: "Driftwest: Transitioning from Cold-Chain to Shelf-Stable with Sparkle," USDA case study hosted by Portland Community College Small Business Development Center, PDF retrieved December 4, 2026. <a href="https://www.pcc.edu/small-business/wp-content/uploads/sites/219/2025/08/Copy-of-Driftwest-USDA-Case-Study-FINAL.pdf">pcc.edu/.../Copy-of-Driftwest-USDA-Case-Study-FINAL.pdf</a></p>
+    </div>
+
+    <div class="case" id="case-kpop">
+      <h3>KPOP Sauce: about 6,000 bottles, and a 25,000-unit cap minimum (undated interview, later updated 2022)</h3>
+      <p>The founders of KPOP Sauce wrote that their first production run was "approximately 6,000 bottles," after a Kickstarter that ended with nearly $40,000 from over 1,200 backers. The cap minimum they faced was 25,000, "yet we only needed 6,000 for our first run"; they negotiated to pay only for caps actually delivered to the manufacturer. The interview does not publish the co-packer fee, ingredient or packaging totals, or a selling price, so there is no cost prefill — only the run size.</p>
+      <ul>
+        <li>First run: approximately 6,000 bottles, as reported.</li>
+        <li>Cap supplier minimum: 25,000, with payment only for the 6,000 delivered, as reported.</li>
+      </ul>
+      <p><button type="button" class="btn try-example" data-example='{"units":6000}'>Try it (run size only)</button></p>
+      <p class="note">Source: "How Two Students Made $100K Bringing Korean Hot Sauce To America," Starter Story, retrieved December 4, 2026. The page also carries a 2022 revenue update; the first-run figures appear in the founders' narrative, not in that later update. <a href="https://www.starterstory.com/stories/kpop-foods">starterstory.com/stories/kpop-foods</a></p>
+    </div>
+"""
+
 
 def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, categories_meta):
     cat_name = {c["slug"]: c.get("name", c["slug"]) for c in categories_meta}
@@ -131,10 +193,16 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
       <li><strong>Break-even units</strong> is how many units you must sell to get your cash back at your price.</li>
     </ul>
     <p>See what plants publish in the <a href="../../reports/copacker-minimums/">co-packer minimums report</a>, how to read a minimum in <a href="../../guides/what-a-minimum-run-means/">what a minimum run means</a>, and how to <a href="../../guides/how-to-brief-a-copacker/">brief a co-packer</a>.</p>
+    {examples}
+    {ppi}
     <script src="../../static/firstrun.js" defer></script>
     """
+    calc = calc.replace("{examples}", EXAMPLES_HTML).replace("{ppi}", render_ppi_section())
     write(DIST / "tools" / "first-run-calculator" / "index.html", jinja.get_template("simple.html").render(
         title="First-run cash calculator for co-packer minimums — OpenCopack",
         description="Free calculator: cash needed for a co-packer's first run, months to sell through vs shelf life, and break-even units. Informational, runs in your browser.",
         canonical=canon("tools/first-run-calculator/"), nav="tools", root=root_prefix(2), body=calc))
+    ppi_csv = Path(__file__).resolve().parents[1] / "data" / "ppi-copack-costs.csv"
+    if ppi_csv.exists():
+        write(DIST / "data" / "ppi-copack-costs.csv", ppi_csv.read_text())
     return ["tools/first-run-calculator/", "reports/copacker-minimums/"]
