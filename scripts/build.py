@@ -44,6 +44,12 @@ AFFILIATE_HOPS = [
         "destination": "https://partnerwith.shipbob.com/z8mh90veiuzz",
         "description": "Continue to ShipBob. This is an affiliate link; OpenCopack may earn a commission if you sign up.",
     },
+    {
+        "slug": "nutritionfactlabel",
+        "name": "NutritionFactLabel",
+        "destination": "https://r.freemius.com/37290/10662783/",
+        "description": "Continue to NutritionFactLabel. This is an affiliate link; OpenCopack may earn a commission if you sign up.",
+    },
 ]
 
 CATEGORY_NAMES = {
@@ -810,6 +816,22 @@ def build() -> None:
         body=about_body,
     ))
 
+    contact_body = """
+    <p class="kicker">Contact</p>
+    <h1>Contact OpenCopack</h1>
+    <p>For partner and affiliate questions, listing corrections or removals, privacy requests, and other mail about this directory, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+    <p>If you run a listed plant and want a fact corrected or a listing taken down, the <a href="../claim/">claim form</a> is usually the fastest path. You can also use the same email.</p>
+    <p>We have not published a mailing address or phone number on this site. Partner and affiliate discussions stay on email.</p>
+    """
+    write(DIST / "contact" / "index.html", jinja.get_template("simple.html").render(
+        title="Contact OpenCopack",
+        description="Email partners@opencopack.com for partner and affiliate questions, listing corrections, and other mail about this directory.",
+        canonical=canon("contact/"),
+        nav="about",
+        root=root_prefix(1),
+        body=contact_body,
+    ))
+
     plant_options = "\n".join(
         f'<option value="{p["slug"]}">{escape(p["name"])} ({p["state_abbr"]})</option>'
         for p in sorted(listings, key=lambda x: x["name"].lower())
@@ -939,25 +961,28 @@ def build() -> None:
     ))
 
     # Privacy, terms, and affiliate disclosure (legal pages).
-    legal_updated = "November 28, 2026"
+    # last-updated dates follow the last content change on that page, not the build date.
     for page in (
         {
             "slug": "privacy",
             "template": "privacy.html",
             "title": "Privacy policy — OpenCopack",
             "description": "How OpenCopack handles information, including Cloudflare Web Analytics, email, and listing requests.",
+            "legal_updated": "November 28, 2026",
         },
         {
             "slug": "terms",
             "template": "terms.html",
             "title": "Terms of use — OpenCopack",
             "description": "Terms for using the OpenCopack directory, including listing accuracy, trademarks, and affiliate links.",
+            "legal_updated": "November 28, 2026",
         },
         {
             "slug": "disclosure",
             "template": "disclosure.html",
             "title": "Affiliate disclosure — OpenCopack",
-            "description": "OpenCopack may earn a commission from affiliate links to ReciPal and ShipBob. Co-packer listings are not paid placements.",
+            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, and NutritionFactLabel. Co-packer listings are not paid placements.",
+            "legal_updated": "December 5, 2026",
         },
     ):
         write(
@@ -968,7 +993,7 @@ def build() -> None:
                 canonical=canon(f"{page['slug']}/"),
                 nav="about",
                 root=root_prefix(1),
-                legal_updated=legal_updated,
+                legal_updated=page["legal_updated"],
             ),
         )
 
@@ -1022,8 +1047,9 @@ def build() -> None:
     urls = [("", max(checked, newest_guide))]
     urls += [(f"plants/{p['slug']}/", checked if p["slug"] in link_status else generated) for p in listings]
     urls += [("states/", generated), ("processes/", generated), ("guides/", newest_guide),
-             ("about/", "2026-11-28"), ("claim/", "2026-11-28"), ("sources/", checked),
-             ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-11-28")]
+             ("about/", "2026-11-28"), ("claim/", "2026-11-28"), ("contact/", "2026-12-05"),
+             ("sources/", checked),
+             ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-12-05")]
     urls += [(u, generated) for u in tool_urls]
     urls += [(f"states/{a.lower()}/", generated) for a in state_abbrs]
     urls += [(f"processes/{c['slug']}/", generated) for c in categories_meta]

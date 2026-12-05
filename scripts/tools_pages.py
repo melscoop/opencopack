@@ -171,6 +171,7 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
     <p class="kicker">Free tool</p>
     <h1>First-run cash calculator</h1>
     <p>Before you agree to a co-packer's minimum, check what the first run costs in cash and how long it takes to sell. If you enter the plant's minimum, it also tells you whether your run is below it. Enter your own numbers. The numbers pre-filled in the form are placeholders for illustration, not typical prices, quotes, or advice. Nothing you type leaves your browser.</p>
+    <p class="callout">This page contains affiliate links. OpenCopack may earn a commission if you sign up through them. See our <a href="../../disclosure/">affiliate disclosure</a>.</p>
     <p class="note"><strong>Informational only, not financial, legal, or business advice.</strong> It is a rough estimate. Real quotes add setup or changeover fees, testing, freight, storage, and yield loss. Ask each plant what their price includes.</p>
     <form id="frc" class="calc" onsubmit="return false">
       <p><label class="fld" for="units">Units in the first run (all SKUs)</label><br><input id="units" type="number" min="1" step="1" value="2000" inputmode="numeric"></p>
@@ -193,6 +194,8 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
       <li><strong>Break-even units</strong> is how many units you must sell to get your cash back at your price.</li>
     </ul>
     <p>See what plants publish in the <a href="../../reports/copacker-minimums/">co-packer minimums report</a>, how to read a minimum in <a href="../../guides/what-a-minimum-run-means/">what a minimum run means</a>, and how to <a href="../../guides/how-to-brief-a-copacker/">brief a co-packer</a>.</p>
+    <h2>Related tools</h2>
+    <p>A first-run budget often sits next to a draft nutrition facts panel. One option is <a href="/go/nutritionfactlabel/" rel="sponsored nofollow noopener">NutritionFactLabel</a>, which has a free tier and paid plans from there. OpenCopack may earn a commission if you sign up through this link. Another option is <a href="/go/recipal/" rel="sponsored nofollow noopener">ReciPal</a>, which can draft a panel and cost a recipe. OpenCopack may earn a commission if you sign up through this link. A generated label still has to match the formula the plant will actually run, and we do not claim that any tool's output will pass any given review.</p>
     {examples}
     {ppi}
     <script src="../../static/firstrun.js?v=3" defer></script>
