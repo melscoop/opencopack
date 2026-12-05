@@ -4,6 +4,7 @@
   var INT={units:1,minimum:1,sell:1,shelf:1};
   var REQ_MIN1={units:1,sell:1,shelf:1};
   var OPTIONAL={minimum:1};
+  var PLURAL={units:1,ingredients:1,fixed:1,freight:1,sell:1};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
   function money(n,dp){dp=dp||0;var s=Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:dp,maximumFractionDigits:dp});return (n<0?"-$":"$")+s;}
   function num(n,dp){return n.toLocaleString(undefined,{minimumFractionDigits:dp||0,maximumFractionDigits:dp||0});}
@@ -15,7 +16,7 @@
       var raw=el.value.trim(), ok=true;
       if(raw===""){
         if(OPTIONAL[id]){vals[id]=null;el.removeAttribute("aria-invalid");return;}
-        errs.push(LABEL[id]+" is required."); ok=false;
+        errs.push(LABEL[id]+(PLURAL[id]?" are required.":" is required.")); ok=false;
       } else {
         var x=Number(raw);
         if(!isFinite(x)){errs.push(LABEL[id]+" must be a number.");ok=false;}
@@ -69,6 +70,13 @@
       var form=document.getElementById("frc");
       if(form&&form.scrollIntoView) form.scrollIntoView({behavior:"smooth",block:"start"});
       run();
+      var focusEl=null;
+      ids.forEach(function(id){
+        if(OPTIONAL[id]||focusEl) return;
+        var el=document.getElementById(id);
+        if(el&&el.value.trim()==="") focusEl=el;
+      });
+      if(focusEl) focusEl.focus();
     });
   });
   run();

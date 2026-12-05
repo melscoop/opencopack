@@ -30,13 +30,13 @@ ORDER = ["Volume (gallons)", "Weight (pounds)", "Units, cases, or containers", "
 
 EXAMPLES_HTML = """
     <h2>Real-world examples</h2>
-    <p>These are public, citable first or early co-packer runs. Figures are quoted as the source reported them, with the date of that source. We do not endorse these brands or their plants. A "Try it" button fills only the fields listed; anything the source did not publish is left blank for you to enter. Per-unit figures we calculated from a source's totals, and any assumption we added, are labeled as such.</p>
+    <p>These are public, citable first or early co-packer runs. Figures are quoted as the source reported them, with the date of that source. All figures are self-reported by the founders (or, for Driftwest, in a case study based on the founder's interview); we have not verified them. We do not endorse these brands or their plants. A "Try it" button fills only the fields listed; anything the source did not publish is left blank for you to enter. Per-unit figures we calculated from a source's totals, and any assumption we added, are labeled as such.</p>
 
     <div class="case" id="case-bbq-2020">
       <h3>A 336-bottle BBQ sauce run (2020)</h3>
-      <p>A founder on Reddit described a first co-packed BBQ sauce run of 336 twelve-ounce bottles, with a planned selling price of $6 a bottle. Outbound shipping of about $7 a bottle (not inbound freight) wiped out the margin on direct-to-consumer sales; they still had about 50 bottles when they shut the website and planned to try farmers markets instead.</p>
+      <p>A founder on Reddit listed buying 336 twelve-ounce glass bottles and lids for a co-packed BBQ sauce batch, with a planned selling price of $6 a bottle. Shipping of about $7 a bottle (which they said they had not planned for; not inbound freight) made online sales lose money; they still had about 50 bottles when they shut the website and planned to try farmers markets instead.</p>
       <ul>
-        <li>Run size: 336 bottles (12 oz), as reported.</li>
+        <li>Run size: 336 bottles. The post lists 336 bottles and 336 lids bought and says a 12 oz bottle; we treat 336 as the run size (our reading).</li>
         <li>Co-packer "to cook and bottle BBQ sauce": $381.</li>
         <li>Produce (ingredients): $890.</li>
         <li>336 glass bottles $103.06, 336 lids $40.32, labels $141.</li>
@@ -45,7 +45,7 @@ EXAMPLES_HTML = """
       </ul>
       <p class="note"><strong>For the calculator (our division, rounded to the cent):</strong> co-packer $381 ÷ 336 = $1.13/unit; ingredients $890 ÷ 336 = $2.65/unit; packaging ($103.06 + $40.32 + $141) ÷ 336 = $0.85/unit. One-time fees and inbound freight were not itemized for the run, so those fields are set to $0 (<strong>our assumption</strong>). Sell-through and shelf life are left blank.</p>
       <p><button type="button" class="btn try-example" data-example='{"units":336,"tolling":1.13,"ingredients":2.65,"packaging":0.85,"fixed":0,"freight":0,"price":6}'>Try it</button></p>
-      <p class="note">Source: u/patsee, "BBQ sauce company," r/passive_income, February 10, 2020. <a href="https://www.reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/">reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/</a></p>
+      <p class="note">Source: u/patsee (pseudonymous), "BBQ sauce company," r/passive_income, posted February 10, 2020 (UTC). A self-reported post; we have not verified any figure. Retrieved December 4, 2026. <a href="https://www.reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/">reddit.com/r/passive_income/comments/f1ldol/bbq_sauce_company/</a></p>
     </div>
 
     <div class="case" id="case-sendy-2019">
@@ -56,9 +56,9 @@ EXAMPLES_HTML = """
         <li>Sell-through: sold out in three weeks, as reported.</li>
         <li>They had given themselves a year to sell the batch; that is their plan, not a stated product shelf life, so it is not entered as shelf life.</li>
       </ul>
-      <p class="note"><strong>For the calculator (our conversion, not a figure they published):</strong> 672 bottles in three weeks is about 896 bottles in a four-week month (672 × 4 ÷ 3). Cost and price fields are left blank.</p>
+      <p class="note"><strong>For the calculator (our conversion, not a figure they published):</strong> 672 bottles in three weeks is about 896 bottles in a four-week month (672 × 4 ÷ 3), assuming the three weeks began when the batch was packed; the interview does not say when they started counting. Cost and price fields are left blank.</p>
       <p><button type="button" class="btn try-example" data-example='{"units":672,"sell":896}'>Try it</button></p>
-      <p class="note">Source: "Meet Kali and Clay Vansteel of Sendy Sauce Hot Sauce in Eagle," VoyageDenver, March 24, 2020. <a href="https://voyagedenver.com/interview/meet-kali-and-clay-vansteel/">voyagedenver.com/interview/meet-kali-and-clay-vansteel/</a></p>
+      <p class="note">Source: "Meet Kali and Clay Vansteel of Sendy Sauce Hot Sauce in Eagle," VoyageDenver, March 24, 2020, retrieved December 4, 2026. <a href="https://voyagedenver.com/interview/meet-kali-and-clay-vansteel/">voyagedenver.com/interview/meet-kali-and-clay-vansteel/</a></p>
     </div>
 
     <div class="case" id="case-driftwest-2017">
@@ -75,14 +75,14 @@ EXAMPLES_HTML = """
     </div>
 
     <div class="case" id="case-kpop">
-      <h3>KPOP Sauce: about 6,000 bottles, and a 25,000-unit cap minimum (undated interview, later updated 2022)</h3>
-      <p>The founders of KPOP Sauce wrote that their first production run was "approximately 6,000 bottles," after a Kickstarter that ended with nearly $40,000 from over 1,200 backers. The cap minimum they faced was 25,000, "yet we only needed 6,000 for our first run"; they negotiated to pay only for caps actually delivered to the manufacturer. The interview does not publish the co-packer fee, ingredient or packaging totals, or a selling price, so there is no cost prefill — only the run size.</p>
+      <h3>KPOP Sauce: about 6,000 bottles, and a 25,000-unit cap minimum (Starter Story, published September 5, 2018)</h3>
+      <p>The founders of KPOP Sauce wrote that their first production run was "approximately 6,000 bottles," after a Kickstarter that ended with nearly $40,000 from over 1,200 backers. The cap minimum they faced was 25,000, "yet we only needed 6,000 for our first run"; they negotiated a structure in which they paid only for the bottles and caps delivered to their manufacturer. The interview does not publish the co-packer fee, ingredient or packaging totals, or a selling price, so there is no cost prefill — only the run size.</p>
       <ul>
         <li>First run: approximately 6,000 bottles, as reported.</li>
-        <li>Cap supplier minimum: 25,000, with payment only for the 6,000 delivered, as reported.</li>
+        <li>Cap minimum order quantity: 25,000. The founders wrote they "only needed 6,000 for our first run" and negotiated to pay only for the bottles and caps delivered to their manufacturer, as reported.</li>
       </ul>
       <p><button type="button" class="btn try-example" data-example='{"units":6000}'>Try it (run size only)</button></p>
-      <p class="note">Source: "How Two Students Made $100K Bringing Korean Hot Sauce To America," Starter Story, retrieved December 4, 2026. The page also carries a 2022 revenue update; the first-run figures appear in the founders' narrative, not in that later update. <a href="https://www.starterstory.com/stories/kpop-foods">starterstory.com/stories/kpop-foods</a></p>
+      <p class="note">Source: "How Two Students Made $100K Bringing Korean Hot Sauce To America," Starter Story, published September 5, 2018, retrieved December 4, 2026. The page links separate follow-up stories (2019 and 2022); we used no figures from those. <a href="https://www.starterstory.com/stories/kpop-foods">starterstory.com/stories/kpop-foods</a></p>
     </div>
 """
 
@@ -170,7 +170,7 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
     calc = """
     <p class="kicker">Free tool</p>
     <h1>First-run cash calculator</h1>
-    <p>Before you agree to a co-packer's minimum, check what the first run costs in cash and how long it takes to sell. If you enter the plant's minimum, it also tells you whether your run is below it. Enter your own numbers. Nothing you type leaves your browser.</p>
+    <p>Before you agree to a co-packer's minimum, check what the first run costs in cash and how long it takes to sell. If you enter the plant's minimum, it also tells you whether your run is below it. Enter your own numbers. The numbers pre-filled in the form are placeholders for illustration, not typical prices, quotes, or advice. Nothing you type leaves your browser.</p>
     <p class="note"><strong>Informational only, not financial, legal, or business advice.</strong> It is a rough estimate. Real quotes add setup or changeover fees, testing, freight, storage, and yield loss. Ask each plant what their price includes.</p>
     <form id="frc" class="calc" onsubmit="return false">
       <p><label class="fld" for="units">Units in the first run (all SKUs)</label><br><input id="units" type="number" min="1" step="1" value="2000" inputmode="numeric"></p>
@@ -195,7 +195,7 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
     <p>See what plants publish in the <a href="../../reports/copacker-minimums/">co-packer minimums report</a>, how to read a minimum in <a href="../../guides/what-a-minimum-run-means/">what a minimum run means</a>, and how to <a href="../../guides/how-to-brief-a-copacker/">brief a co-packer</a>.</p>
     {examples}
     {ppi}
-    <script src="../../static/firstrun.js" defer></script>
+    <script src="../../static/firstrun.js?v=2" defer></script>
     """
     calc = calc.replace("{examples}", EXAMPLES_HTML).replace("{ppi}", render_ppi_section())
     write(DIST / "tools" / "first-run-calculator" / "index.html", jinja.get_template("simple.html").render(

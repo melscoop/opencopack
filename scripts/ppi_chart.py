@@ -18,6 +18,31 @@ COLORS = {
     "WPU025": "#8A6A1B",
 }
 ORDER = list(COLORS)
+MONTH_NAMES = {
+    1: "January", 2: "February", 3: "March", 4: "April",
+    5: "May", 6: "June", 7: "July", 8: "August",
+    9: "September", 10: "October", 11: "November", 12: "December",
+}
+
+
+def is_preliminary(row: dict) -> bool:
+    """True when the BLS footnote starts with P (preliminary)."""
+    fn = (row.get("footnote") or "").lstrip()
+    return fn.startswith("P:") or fn.startswith("P ")
+
+
+def month_phrase(dates: list[str]) -> str:
+    """'July through October 2026' for consecutive months in one year."""
+    if not dates:
+        return ""
+    ds = sorted(dates)
+    years = {d[:4] for d in ds}
+    months = [MONTH_NAMES[int(d[5:7])] for d in ds]
+    if len(ds) == 1:
+        return f"{months[0]} {ds[0][:4]}"
+    if len(years) == 1 and len(ds) > 1:
+        return f"{months[0]} through {months[-1]} {ds[0][:4]}"
+    return ", ".join(f"{m} {d[:4]}" for m, d in zip(months, ds))
 
 
 def load_rows():
@@ -42,7 +67,15 @@ def render_ppi_section() -> str:
     last_dates = {sid: by_id[sid][-1]["date"] for sid in by_id}
     through = max(last_dates.values())
     through_label = f"{through[:4]}-{through[5:]}"
-    prelim = any("Preliminary" in (by_id[sid][-1].get("footnote") or "") for sid in by_id)
+    prelim_dates = sorted({r["date"] for r in rows if is_preliminary(r)})
+    prelim = bool(prelim_dates)
+    # Official titles / bases (same on every row of a series)
+    official = {}
+    for sid, pts in by_id.items():
+        official[sid] = {
+            "title": pts[0].get("official_title") or "",
+            "base": pts[0].get("bls_base") or "",
+        }
 
     # Chart geometry
     W, H, L, R, T, B = 720, 340, 48, 16, 16, 44
@@ -110,14 +143,17 @@ def render_ppi_section() -> str:
         pts = by_id.get(sid) or []
         if not pts:
             continue
-        last = float(pts[-1]["rebased_2015"])
+        last_row = pts[-1]
+        last = float(last_row["rebased_2015"])
         chg = last - 100
         sign = f"{chg:+.1f}%"
+        last_month = month_phrase([last_row["date"]])
+        last_prelim = " (preliminary)" if is_preliminary(last_row) else ""
         href = f"https://data.bls.gov/timeseries/{sid}"
         legend_items.append(
             f'<li><span class="ppi-swatch" style="background:{COLORS[sid]}"></span> '
             f'<a href="{href}">{escape(names[sid])}</a> '
-            f'<span class="mono">{escape(sid)}</span> — {sign} since 2015</li>'
+            f'<span class="mono">{escape(sid)}</span> — {sign} in {escape(last_month)}{last_prelim} vs. the 2015 average</li>'
         )
 
     # Annual average table (2026 is year-to-date through the latest month)
@@ -143,14 +179,40 @@ def render_ppi_section() -> str:
         tds = "".join(f"<td>{annual[sid][y]:.0f}</td>" if y in annual[sid] else "<td></td>" for y in years)
         body.append(f"<tr><th scope='row'>{escape(names[sid])}</th>{tds}</tr>")
 
-    prelim_note = " The latest month is preliminary and can be revised for up to four months." if prelim else ""
+    if prelim:
+        n = len(prelim_dates)
+        n_word = {1: "one most recent month", 2: "two most recent months", 3: "three most recent months", 4: "four most recent months"}.get(n, f"{n} most recent months")
+        prelim_note = (
+            f" BLS marks the {n_word} ({month_phrase(prelim_dates)}) as preliminary; "
+            "they can be revised for up to four months after original publication."
+        )
+        ytd_note += f" The {last_year} average includes preliminary months ({month_phrase(prelim_dates)})."
+    else:
+        prelim_note = ""
+
+    title_rows = []
+    for sid in ORDER:
+        o = official.get(sid) or {}
+        kind = "commodity index" if sid == "WPU025" else "industry index"
+        title_rows.append(
+            f"<tr><td><span class='mono'>{escape(sid)}</span></td>"
+            f"<td>{escape(o.get('title') or names[sid])} ({kind})</td>"
+            f"<td>{escape(o.get('base') or '')}</td></tr>"
+        )
+    title_table = (
+        "<h3>Official BLS series titles and base periods</h3>"
+        "<div class='ppi-wrap'><table class='ppi-table'><thead><tr><th>Series ID</th><th>Official title</th><th>BLS base</th></tr></thead>"
+        f"<tbody>{''.join(title_rows)}</tbody></table></div>"
+    )
+
     return f"""
     <h2>How input costs have moved since 2015</h2>
-    <p>There is no public price index for co-packer quotes themselves. The chart below tracks U.S. Bureau of Labor Statistics <a href="https://www.bls.gov/ppi/">Producer Price Indexes</a> for costs that sit behind those quotes: food manufacturing, metal cans, glass containers, plastic bottles, and sugar and confectionery. Each series is rebased so its 2015 annual average equals 100. <strong>This tracks costs behind co-packer quotes, not quotes themselves.</strong></p>
+    <p>We did not find a public price index for co-packer quotes themselves. The chart below tracks U.S. Bureau of Labor Statistics <a href="https://www.bls.gov/ppi/">Producer Price Indexes</a> for costs that sit behind those quotes: food manufacturing, metal cans, glass containers, plastic bottles, and sugar and confectionery. Series names here are our short labels; the official BLS titles are in the table below and in the CSV. BLS publishes these series on different base periods (for example WPU025 is 1982=100). The first four series are industry indexes; WPU025 is a commodity index. We (OpenCopack) rebased each series by dividing each month by that series' 2015 average of the twelve monthly values and multiplying by 100; BLS does not publish the rebased numbers. The CSV "value" column is BLS's native index, so those raw values are not comparable across series; only the rebased_2015 column is. <strong>This tracks costs behind co-packer quotes, not quotes themselves.</strong></p>
     <div class="ppi-wrap">{svg}</div>
     <ul class="ppi-legend">{''.join(legend_items)}</ul>
     <p class="note">Monthly indexes, not seasonally adjusted, retrieved from the BLS public API on December 4, 2026 (America/New_York). Data through {through_label}.{prelim_note} A value of 135 means that series is 35% above its 2015 average. Open the series ID to see the BLS page. A machine-readable copy is in <a href="../../data/ppi-copack-costs.csv">ppi-copack-costs.csv</a>.</p>
+    {title_table}
     <h3>Annual averages (2015 = 100)</h3>
-    <table class="ppi-table"><thead><tr><th>Series</th>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>
+    <div class="ppi-wrap"><table class="ppi-table"><thead><tr><th>Series</th>{head}</tr></thead><tbody>{''.join(body)}</tbody></table></div>
     <p class="note">{ytd_note.strip() if ytd_note else ""} These are calendar-year averages of the monthly rebased index, not December-to-December changes.</p>
     """

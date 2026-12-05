@@ -912,6 +912,7 @@ def build() -> None:
       <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, copied {generated}. This is a selected subset (sauces, beverages, snacks, dry mixes, and plants that stated a minimum on the source page), not the entire MDA list. Three Wisconsin plants are sourced from that list.</li>
       <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, copied {company_site_date_range}.</li>
     </ul>
+    <p>Tools and reports: the first-run calculator cites four public founder accounts and U.S. Bureau of Labor Statistics Producer Price Index data; each is cited with its date on that page. See the <a href="../tools/first-run-calculator/">first-run cash calculator</a>.</p>
     <h2>Link checks</h2>
     <p>We re-check company website links from time to time. On {link_checks.get("checked", generated)} we found {len(link_checks.get("plants", {}))} listed websites that did not load or showed no company content, and those listings say so on the page. A listing stays because the source still names the company, but treat its contact details as unconfirmed.</p>
     <h2>What we will not do</h2>

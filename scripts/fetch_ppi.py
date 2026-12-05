@@ -21,18 +21,53 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "ppi-copack-costs.csv"
 API = "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+RETRIEVED = "2026-12-04"
+SERIES_URL = "https://data.bls.gov/timeseries/{sid}"
 
 # Official BLS titles, verified on data.bls.gov on 2026-12-04.
 # PCU311311 (suggested as "food manufacturing") is not a valid series;
 # food manufacturing is PCU311---311---. PCU3261603261606 is not a valid
 # series; plastics bottle manufacturing is PCU326160326160.
+# Official titles and base periods were read from data.bls.gov on 2026-12-04.
+# short_name is our label on the page; official_title is BLS's wording.
 SERIES = [
-    ("PCU311---311---", "Food manufacturing"),
-    ("PCU332431332431", "Metal can manufacturing"),
-    ("PCU327213327213", "Glass container manufacturing"),
-    ("PCU326160326160", "Plastics bottle manufacturing"),
-    ("WPU025", "Sugar and confectionery"),
+    {
+        "id": "PCU311---311---",
+        "short_name": "Food manufacturing",
+        "official_title": "PPI industry sub-sector data for Food mfg, not seasonally adjusted",
+        "bls_base": "December 1984",
+        "kind": "industry",
+    },
+    {
+        "id": "PCU332431332431",
+        "short_name": "Metal can manufacturing",
+        "official_title": "PPI industry data for Metal can mfg, not seasonally adjusted",
+        "bls_base": "June 1981",
+        "kind": "industry",
+    },
+    {
+        "id": "PCU327213327213",
+        "short_name": "Glass container manufacturing",
+        "official_title": "PPI industry data for Glass container manufacturing, not seasonally adjusted",
+        "bls_base": "June 1982",
+        "kind": "industry",
+    },
+    {
+        "id": "PCU326160326160",
+        "short_name": "Plastics bottle manufacturing",
+        "official_title": "PPI industry data for Plastics bottle manufacturing, not seasonally adjusted",
+        "bls_base": "June 1993",
+        "kind": "industry",
+    },
+    {
+        "id": "WPU025",
+        "short_name": "Sugar and confectionery (processed foods and feeds commodity index)",
+        "official_title": "PPI Commodity data for Processed foods and feeds-Sugar and confectionery, not seasonally adjusted",
+        "bls_base": "1982=100",
+        "kind": "commodity",
+    },
 ]
+SERIES_BY_ID = {s["id"]: s for s in SERIES}
 
 
 def pull(ids: list[str], start: int, end: int) -> dict[str, list[dict]]:
@@ -59,7 +94,7 @@ def footnote(p: dict) -> str:
 
 
 def main() -> None:
-    ids = [s[0] for s in SERIES]
+    ids = [s["id"] for s in SERIES]
     # Two windows so we cover ~2015 through the current year despite the 10-year cap.
     year = date.today().year
     merged: dict[str, dict[tuple[str, str], dict]] = {i: {} for i in ids}
@@ -78,7 +113,7 @@ def main() -> None:
             raise SystemExit(f"{sid} is missing a full 2015 year ({len(vals)} months)")
         avg2015[sid] = sum(vals) / len(vals)
 
-    names = dict(SERIES)
+    meta = SERIES_BY_ID
     rows = []
     for sid, by in merged.items():
         for (y, per), p in sorted(by.items()):
@@ -86,11 +121,15 @@ def main() -> None:
             value = float(p["value"])
             rows.append({
                 "series_id": sid,
-                "series_name": names[sid],
+                "series_name": meta[sid]["short_name"],
+                "official_title": meta[sid]["official_title"],
+                "bls_base": meta[sid]["bls_base"],
+                "source_url": SERIES_URL.format(sid=sid),
+                "retrieved": RETRIEVED,
                 "date": f"{y}-{month:02d}",
                 "year": y,
                 "period": per,
-                "value": f"{value:.3f}".rstrip("0").rstrip(".") if value != int(value) else str(int(value)) if value == int(value) else f"{value:.3f}",
+                "value": f"{value:.3f}",
                 "rebased_2015": f"{(value / avg2015[sid]) * 100:.2f}",
                 "footnote": footnote(p),
             })
@@ -99,12 +138,13 @@ def main() -> None:
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["series_id", "series_name", "date", "year", "period", "value", "rebased_2015", "footnote"])
+        w = csv.DictWriter(f, fieldnames=["series_id", "series_name", "official_title", "bls_base", "source_url", "retrieved", "date", "year", "period", "value", "rebased_2015", "footnote"])
         w.writeheader()
         w.writerows(rows)
 
     print(f"Wrote {len(rows)} rows to {OUT.relative_to(ROOT)}")
-    for sid, name in SERIES:
+    for spec in SERIES:
+        sid, name = spec["id"], spec["short_name"]
         pts = [r for r in rows if r["series_id"] == sid]
         first, last = pts[0], pts[-1]
         chg = (float(last["rebased_2015"]) - 100)
