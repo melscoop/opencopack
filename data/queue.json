@@ -160,8 +160,8 @@
       "kicker": "State notes",
       "description": "How to use the Colorado official directory listings for sauces, dressings, and related liquids.",
       "body": "<p>Colorado’s official co-pack spreadsheet is the single largest source in this seed. If you make a sauce, start with the <a href=\"../../states/co/\">Colorado hub</a> and the <a href=\"../../processes/sauces/\">sauces</a> filter, then read the published minimum on each card.</p>\n<p>Examples of official “minimum run” language on Colorado sauce-related rows include figures such as 40 gallons, 50 gallons, and 100 gallons, and phrases such as “None” or “Short runs are welcome.” Those are the Department of Agriculture sheet’s words, copied onto the plant pages with a retrieval date. They are not OpenCopack’s quotes, and they can change.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-12-04"
     },
     {
       "id": 25,
