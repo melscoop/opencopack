@@ -73,8 +73,9 @@ STARTUP_RE = re.compile(
 )
 
 
-# Verified corrections (2026-11-28 fact-check). Applied after compilation, keyed by slug.
-# Each value overrides the field of the same name; the reason and source are recorded alongside.
+# Verified corrections. Applied after compilation, keyed by slug.
+# Each value overrides the field of the same name; dated notes are stored in
+# correction_notes so plant pages can show a visible correction, not a silent edit.
 CORRECTIONS = {
     # Griffin's own page (https://griffinfoods.com/private-label/) lists Phone: 918-687-6311.
     "griffin-food-company-muskogee-ok": {"phone": "918-687-6311"},
@@ -86,6 +87,80 @@ CORRECTIONS = {
     "trisco-foods-colorado-springs-co": {"website": "https://triscofoods.com/usa-capabilities/"},
     # yumbanashoppe.com does not load; the company's site with a Co-Packing page is yumbanaglutenfree.com.
     "yumbana-llc-castle-rock-co": {"website": "https://www.yumbanaglutenfree.com/"},
+    # 2026-12-06 fact-check (Trace). Visible dated notes belong on the plant page.
+    "boulder-organic-foods-niwot-co": {
+        "certifications": ["Organic"],
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Removed Gluten-free from certifications. The Colorado Department of Agriculture sheet lists gluten-free as a food type in Information, and the QUALITY CONTROL list (FDA, USDA, OTCO, SQF, Costco, HACCP) does not include a gluten-free certification. Organic is unchanged.",
+            }
+        ],
+    },
+    "sturdiwheat-inc-red-wing-mn": {
+        "certifications": ["Organic"],
+        "phone": "651-385-9300 or 800-201-9650",
+        "email": "Pancakes@Sturdiwheat.com",
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Changed certifications from USDA Organic to Organic. The Minnesota Department of Agriculture directory says “All natural and organic certified” and does not name USDA.",
+            },
+            {
+                "date": "Dec 6, 2026",
+                "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Suzanne Blue). The 2026-11-19 listing left them blank.",
+            },
+        ],
+    },
+    "palate-pack-lincoln-ri": {
+        "phone": "(401) 305-4955",
+        "email": "Team@PalatePack.com",
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Added phone and email from the Palate Pack website footer. The 2026-11-28 listing left them blank.",
+            }
+        ],
+    },
+    "cpack-manufacturing-orem-ut": {
+        "email": "support@cpackmanufacturing.com",
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Added email from the Utah Department of Agriculture and Food co-packer directory table. The 2026-11-19 listing left it blank.",
+            }
+        ],
+    },
+    "inharvest-inc-bemidji-mn": {
+        "phone": "800-346-7032",
+        "email": "JohnW@InHarvest.com",
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as John Wagar). The 2026-11-19 listing left them blank.",
+            }
+        ],
+    },
+    "croix-valley-foods-hudson-wi": {
+        "phone": "612-756-4985",
+        "email": "info@CroixValleyFoods.com",
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Damon Holter). The 2026-11-19 listing left them blank.",
+            }
+        ],
+    },
+    "twt-sauce-inc-hudson-wi": {
+        "phone": "651-226-3034",
+        "email": "info@jomommas.com",
+        "correction_notes": [
+            {
+                "date": "Dec 6, 2026",
+                "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Wayne Kemper). The 2026-11-19 listing left them blank.",
+            }
+        ],
+    },
 }
 
 
@@ -529,6 +604,8 @@ def load_gap_states() -> list[dict]:
             "city": "Lincoln",
             "state_abbr": "RI",
             "website": "https://palatepack.com/",
+            "phone": "(401) 305-4955",
+            "email": "Team@PalatePack.com",
             "product_types": "Ready-to-drink beverages in aluminum cans (7.5 oz to 16 oz); alcoholic and non-alcoholic; private label and ship-in repacking",
             "processes": ["Beverage co-packing", "Canning", "Private label programs", "Ship-in repacking", "Formulation"],
             "moq": "Pilot day: $25,000 for line time, no minimum quantity. Production: no minimum; about 20,000 cans per run is most efficient. Private label: 100,000+ cans per year across the program.",
@@ -602,7 +679,7 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated": RETRIEVED,
-        "disclaimer": "Listings are compiled from public official directories and company websites. Fields that a source did not publish are left blank. Capabilities, minimums, and contacts must be reconfirmed with the plant. OpenCopack does not endorse listed companies.",
+        "disclaimer": "Listings are compiled from public official directories and company websites. A blank field means we did not copy that detail; check the source page. Capabilities, minimums, and contacts must be reconfirmed with the plant. OpenCopack does not endorse listed companies.",
         "listings": records,
     }
     OUT.write_text(json.dumps(payload, indent=2, ensure_ascii=False))

@@ -1,6 +1,6 @@
 # OpenCopack
 
-A static directory of U.S. food and beverage co-packers. Listings are compiled from official state agriculture directories and company websites. If a source did not publish a fact, the field is left blank.
+A static directory of U.S. food and beverage co-packers. Listings are compiled from official state agriculture directories and company websites. A blank field means we did not copy that detail; check the source page.
 
 - Live site: https://opencopack.com/
 - Repository: https://github.com/melscoop/opencopack

@@ -132,6 +132,8 @@ input[type="checkbox"] { accent-color: var(--red); width: 16px; height: 16px; }
 .dl dd { margin: 0; padding: 10px 14px; overflow-wrap: anywhere; }
 .dl .hl dd strong { font-family: var(--mono); font-weight: 500; background: var(--brine); color: #fff; padding: 1px 6px; }
 .source-quote { margin: 0 0 22px; padding: 2px 0 2px 18px; border-left: 3px solid var(--red); font-family: var(--serif); font-size: 1.15rem; }
+.corrections { margin: 0 0 22px; }
+.corrections .note { margin: 0 0 8px; }
 .callout { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 10px 0; font-size: 15px; }
 .sources { margin: 28px 0 0; padding-top: 4px; border-top: 2px solid var(--ink); font-size: 14.5px; }
 .sources h2 { font-family: var(--cond); font-size: 13px; text-transform: uppercase; letter-spacing: .1em; margin: 8px 0; }

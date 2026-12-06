@@ -1,6 +1,6 @@
 {
   "generated": "2026-11-19",
-  "disclaimer": "Listings are compiled from public official directories and company websites. Fields that a source did not publish are left blank. Capabilities, minimums, and contacts must be reconfirmed with the plant. OpenCopack does not endorse listed companies.",
+  "disclaimer": "Listings are compiled from public official directories and company websites. A blank field means we did not copy that detail; check the source page. Capabilities, minimums, and contacts must be reconfirmed with the plant. OpenCopack does not endorse listed companies.",
   "listings": [
     {
       "slug": "the-spice-guy-aurora-co",
@@ -1122,13 +1122,18 @@
         "sauces"
       ],
       "certifications": [
-        "Organic",
-        "Gluten-free"
+        "Organic"
       ],
       "moq": "250,000 lbs annually",
       "moq_published": true,
       "startup_friendly": false,
       "notes": "The source stated that the company specializes in kettle-cooked foods, including organic, gluten-free, conventional, and USDA proteins.",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Removed Gluten-free from certifications. The Colorado Department of Agriculture sheet lists gluten-free as a food type in Information, and the QUALITY CONTROL list (FDA, USDA, OTCO, SQF, Costco, HACCP) does not include a gluten-free certification. Organic is unchanged."
+        }
+      ],
       "sources": [
         {
           "name": "Colorado Department of Agriculture Co-Pack Directory",
@@ -1334,8 +1339,8 @@
       "address": "",
       "zip": "",
       "website": "",
-      "phone": "",
-      "email": "",
+      "phone": "800-346-7032",
+      "email": "JohnW@InHarvest.com",
       "product_types": "Grains, rice, beans, and lentils",
       "processes": [],
       "categories": [
@@ -1346,6 +1351,12 @@
       "moq_published": true,
       "startup_friendly": false,
       "notes": "",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as John Wagar). The 2026-11-19 listing left them blank."
+        }
+      ],
       "sources": [
         {
           "name": "Minnesota Department of Agriculture Co-Packer Directory",
@@ -1783,20 +1794,30 @@
       "address": "",
       "zip": "",
       "website": "",
-      "phone": "",
-      "email": "",
+      "phone": "651-385-9300 or 800-201-9650",
+      "email": "Pancakes@Sturdiwheat.com",
       "product_types": "Dry mixing and packaging",
       "processes": [],
       "categories": [
         "dry-mixes"
       ],
       "certifications": [
-        "USDA Organic"
+        "Organic"
       ],
       "moq": "1,000 units",
       "moq_published": true,
       "startup_friendly": false,
       "notes": "MDA: the source described the plant as all natural and organic certified, and stated that nuts are not run through the system.",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Changed certifications from USDA Organic to Organic. The Minnesota Department of Agriculture directory says “All natural and organic certified” and does not name USDA."
+        },
+        {
+          "date": "Dec 6, 2026",
+          "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Suzanne Blue). The 2026-11-19 listing left them blank."
+        }
+      ],
       "sources": [
         {
           "name": "Minnesota Department of Agriculture Co-Packer Directory",
@@ -2142,8 +2163,8 @@
       "address": "",
       "zip": "",
       "website": "https://palatepack.com/",
-      "phone": "",
-      "email": "",
+      "phone": "(401) 305-4955",
+      "email": "Team@PalatePack.com",
       "product_types": "Ready-to-drink beverages in aluminum cans (7.5 oz to 16 oz); alcoholic and non-alcoholic; private label and ship-in repacking",
       "processes": [
         "Beverage co-packing",
@@ -2160,6 +2181,12 @@
       "moq_published": true,
       "startup_friendly": true,
       "notes": "Updated 2026-11-28 to match the company's current website. The site says it is built for aluminum cans (7.5 oz to 16 oz) and ready-to-drink beverages, carbonated or still, alcoholic or non-alcoholic, with pilot days, production runs, private label programs, and ship-in repacking. It also says it may not be a fit if you need aseptic or retort processing, glass bottles, hot-fill, kegs, pouches, or PET bottles. Our 2026-11-19 version of this listing mentioned glass bottling, which the current site does not support.",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Added phone and email from the Palate Pack website footer. The 2026-11-28 listing left them blank."
+        }
+      ],
       "sources": [
         {
           "name": "Palate Pack",
@@ -2259,7 +2286,7 @@
       "zip": "84057",
       "website": "https://cpackmanufacturing.com/",
       "phone": "801-224-1910",
-      "email": "",
+      "email": "support@cpackmanufacturing.com",
       "product_types": "Dietary Supplements, Gummies",
       "processes": [
         "Blending",
@@ -2281,6 +2308,12 @@
       "moq_published": false,
       "startup_friendly": false,
       "notes": "UDAF lists supplement and gummy packing. The company's website describes itself as an FDA-registered, cGMP-certified nutraceutical contract manufacturer in Orem, Utah.",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Added email from the Utah Department of Agriculture and Food co-packer directory table. The 2026-11-19 listing left it blank."
+        }
+      ],
       "sources": [
         {
           "name": "Utah Department of Agriculture and Food Co-Packer Directory",
@@ -2557,8 +2590,8 @@
       "address": "",
       "zip": "",
       "website": "",
-      "phone": "",
-      "email": "",
+      "phone": "612-756-4985",
+      "email": "info@CroixValleyFoods.com",
       "product_types": "Acidic and acidified canned foods",
       "processes": [],
       "categories": [
@@ -2569,6 +2602,12 @@
       "moq_published": true,
       "startup_friendly": false,
       "notes": "",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Damon Holter). The 2026-11-19 listing left them blank."
+        }
+      ],
       "sources": [
         {
           "name": "Minnesota Department of Agriculture Co-Packer Directory",
@@ -2586,8 +2625,8 @@
       "address": "",
       "zip": "",
       "website": "",
-      "phone": "",
-      "email": "",
+      "phone": "651-226-3034",
+      "email": "info@jomommas.com",
       "product_types": "Acidic and acidified canned foods like salsa, sauces, and marinades",
       "processes": [],
       "categories": [
@@ -2601,6 +2640,12 @@
       "moq_published": true,
       "startup_friendly": true,
       "notes": "MDA: gluten-free facility focusing on acidic and acidified foods through small-batch production to support emerging small businesses. Products listed include salsa, pasta sauces, bloody mary and cocktail mixes, barbecue sauces, marinades, hot sauces, and chili sauces.",
+      "correction_notes": [
+        {
+          "date": "Dec 6, 2026",
+          "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Wayne Kemper). The 2026-11-19 listing left them blank."
+        }
+      ],
       "sources": [
         {
           "name": "Minnesota Department of Agriculture Co-Packer Directory",

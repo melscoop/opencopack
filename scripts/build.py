@@ -798,7 +798,7 @@ def build() -> None:
     <p class="kicker">About</p>
     <h1>About OpenCopack</h1>
     <p>OpenCopack is a directory of U.S. food and beverage co-packers — plants that manufacture and package a recipe for another brand. Use it to find a plant by state, process, or stated minimum, then read short guides on what to ask before you call.</p>
-    <p>Every listing links to the official directory or company page it came from. We only publish what that page already said: we do not invent companies, minimums, certifications, or contact details. If a plant has not stated a minimum on the source page, the field stays blank.</p>
+    <p>Every listing links to the official directory or company page it came from. We only publish what that page already said: we do not invent companies, minimums, certifications, or contact details. A blank field means we did not copy that detail; check the source page.</p>
     <h2>What a listing means</h2>
     <p>A listing means we found a public page — usually an official state agriculture directory or the company’s own site — and copied only what that page stated. It is not an inspection, a certification audit, or an endorsement. It does not mean we toured the plant, confirmed open capacity, or tasted the product. Confirm those details directly with the company. OpenCopack is not legal, regulatory, or business advice.</p>
     <h2>What’s in the directory so far</h2>
@@ -934,6 +934,7 @@ def build() -> None:
       <li><a href="https://www.mda.state.mn.us/minnesota-co-packer-directory">Minnesota Department of Agriculture Co-Packer Directory</a>, copied {generated}. This is a selected subset (sauces, beverages, snacks, dry mixes, and plants that stated a minimum on the source page), not the entire MDA list. Three Wisconsin plants are sourced from that list.</li>
       <li>Company websites for plants in Oklahoma, Rhode Island, and South Dakota, each cited on the plant page, copied {company_site_date_range}.</li>
     </ul>
+    <p>A blank field means we did not copy that detail; check the source page. We do not invent contacts, minimums, or certifications, but we also do not copy every fact a source publishes.</p>
     <p>Tools and reports: the first-run calculator cites four public accounts of first production runs and U.S. Bureau of Labor Statistics Producer Price Index data; each is cited with its date on that page. See the <a href="../tools/first-run-calculator/">first-run cash calculator</a>.</p>
     <h2>Link checks</h2>
     <p>We re-check company website links from time to time. On {link_checks.get("checked", generated)} we found {len(link_checks.get("plants", {}))} listed websites that did not load or showed no company content, and those listings say so on the page. A listing stays because the source still names the company, but treat its contact details as unconfirmed.</p>
@@ -975,7 +976,7 @@ def build() -> None:
             "template": "terms.html",
             "title": "Terms of use — OpenCopack",
             "description": "Terms for using the OpenCopack directory, including listing accuracy, trademarks, and affiliate links.",
-            "legal_updated": "November 28, 2026",
+            "legal_updated": "December 6, 2026",
         },
         {
             "slug": "disclosure",
