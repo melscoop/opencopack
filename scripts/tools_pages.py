@@ -141,7 +141,7 @@ def build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, cat
       <li><strong>{pub} of {n}</strong> listings ({pct(pub,n)}) publish some wording about a minimum. <strong>{n-pub}</strong> publish nothing.</li>
       <li>Minimums are quoted in different units (gallons, pounds, units or cases), so two numbers are often not comparable until you convert them to your own pack size.</li>
       <li>"No minimum" and "negotiable" appear too. Those are invitations to ask, not promises of a tiny run.</li>
-      <li>A blank minimum is not the same as a low one. It only means the source did not say.</li>
+      <li>A blank minimum is not the same as a low one. A blank field means we did not copy that detail; check the source page.</li>
       <li>{startup} listings carry our "startup-friendly" tag, which comes from wording on their public pages.</li>
     </ul>
     <h2>How minimums are worded</h2>

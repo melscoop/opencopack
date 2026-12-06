@@ -90,6 +90,7 @@ CORRECTIONS = {
     # 2026-12-06 fact-check (Trace). Visible dated notes belong on the plant page.
     "boulder-organic-foods-niwot-co": {
         "certifications": ["Organic"],
+        "notes": "The source stated that the company specializes in kettle-cooked foods, including organic, gluten-free, conventional, and USDA proteins.",
         "correction_notes": [
             {
                 "date": "Dec 6, 2026",
@@ -101,6 +102,7 @@ CORRECTIONS = {
         "certifications": ["Organic"],
         "phone": "651-385-9300 or 800-201-9650",
         "email": "Pancakes@Sturdiwheat.com",
+        "notes": "MDA: the source described the plant as all natural and organic certified, and stated that nuts are not run through the system.",
         "correction_notes": [
             {
                 "date": "Dec 6, 2026",
@@ -160,6 +162,17 @@ CORRECTIONS = {
                 "text": "Added phone and email from the Minnesota Department of Agriculture detail block (contact listed as Wayne Kemper). The 2026-11-19 listing left them blank.",
             }
         ],
+    },
+    # Paraphrased notes from the published JSON. Without these, a full recompile
+    # would snap them back to the raw Information / hardcoded MDA wording.
+    "fish-ski-provisions-alcalde-nm": {
+        "notes": "The source described FishSki Provisions as offering dry-ingredient co-packing, co-branding, and private-label packing, and said it also supports events and private label. Confirm current capabilities with the company.",
+    },
+    "awakened-foods-loveland-co": {
+        "notes": "The source described Awakened Food Crafters as a manufacturing and R&D partner and used language about working with brands on growth, quality, and communication. Confirm current capabilities with the company.",
+    },
+    "ready-foods-inc-denver-co": {
+        "notes": "The source described Ready Foods as a family-owned Denver company that has made kettle-cooked foods such as soups, sauces, beans, and dips for foodservice operators for over 50 years, and mentioned recipe development and ingredient-sourcing support. Confirm current capabilities with the company.",
     },
 }
 
