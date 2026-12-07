@@ -279,7 +279,7 @@
       "title": "How OpenCopack adds or corrects a listing",
       "kicker": "Methodology",
       "description": "What we need in order to add a plant, and why a marketing sentence in an email is not enough.",
-      "body": "<p>We add or correct a listing when we can point to a public page — or to written permission from the plant — that states the fact. The <a href=\"../../claim/\">claim form</a> asks for the plant name, city and state, a website URL that already says you offer co-packing, and the change you want made.</p>\n<p>We will not invent a minimum or a certification because it would help the page look complete. If you want a minimum published, put it on your site or send it with permission to post. Paid placement is not part of this version of the site.</p>",
+      "body": "<p>We add or correct a listing when we can point to a public page — or to written permission from the plant — that states the fact. The <a href=\"../../claim/\">claim form</a> asks you to choose the listing from a dropdown, then give your name, your role at the company, a business email, and an optional phone number. You pick whether you want to correct details, add details (minimums, processes, or certifications), or remove the listing, and you describe what should change — with a link to a page on your site if it says so.</p>\n<p>We will not invent a minimum or a certification because it would help the page look complete. If you want a minimum published, put it on your site or send it with permission to post. Paid placement is not part of this version of the site.</p>",
       "status": "queued",
       "published_on": null
     },
@@ -288,8 +288,8 @@
       "slug": "coffee-copackers-in-this-directory",
       "title": "Coffee co-packers in this directory",
       "kicker": "Process",
-      "description": "A short index of plants in the seed data whose public sources mention coffee.",
-      "body": "<p>Several listings in this release mention coffee, from roasted whole bean to ready-to-drink. They are not all the same service. A roaster that will do a 50-pound custom batch is a different search from a beverage canner.</p>\n<p>Look at the <a href=\"../../processes/beverages/\">beverages</a> hub and read product-type lines for the word “coffee.” In the Minnesota Department of Agriculture subset, that includes plants such as European Roasterie (published minimum: 50 pounds per SKU), Coffeewomple (no minimums on stock coffee; about 16 pounds on custom batches), Treehouse Brands / Enlightened Beverage, and NLC Beverage Company. Always reconfirm on a call; those figures were copied from the MDA page as of the retrieval date on each listing.</p>",
+      "description": "A short index of plants in this directory whose public sources mention coffee.",
+      "body": "<p>Several listings in this directory mention coffee, from roasted whole bean to ready-to-drink. They are not all the same service. A roaster that will do a 50-pound custom batch is a different search from a beverage canner.</p>\n<p>Look at the <a href=\"../../processes/beverages/\">beverages</a> hub and read product-type lines for the word “coffee.” In the Minnesota Department of Agriculture subset, that includes plants such as European Roasterie (published minimum: 50 pounds per SKU), Coffeewomple (no minimums on stock coffee; about 16 pounds on custom batches), Treehouse Brands / Enlightened Beverage, and NLC Beverage Company. Always reconfirm on a call; those figures were copied from the MDA page as of the retrieval date on each listing.</p>",
       "status": "queued",
       "published_on": null
     },
@@ -299,7 +299,7 @@
       "title": "Meat plants in this directory, and inspection questions",
       "kicker": "Food safety",
       "description": "If a listing mentions meat, sausage, or jerky, you still need to ask about inspection and whether the product is for resale.",
-      "body": "<p>A few plants in this seed mention meat products, sausage, jerky, or BBQ meats. That does not tell you whether a given run would be under USDA inspection, a state program, or custom-exempt rules, or whether the finished product can be sold retail.</p>\n<p>Ask the plant which inspection program applies to your product, whether the meat must arrive as a specific type of raw material, and whether they will pack a sauce that contains meat. Do not rely on a directory category alone. The <a href=\"../../processes/meat/\">meat hub</a> is only a filter on words the source published.</p>",
+      "body": "<p>A few plants in this directory mention meat products, sausage, jerky, or BBQ meats. That does not tell you whether a given run would be under USDA inspection, a state program, or custom-exempt rules, or whether the finished product can be sold retail.</p>\n<p>Ask the plant which inspection program applies to your product, whether the meat must arrive as a specific type of raw material, and whether they will pack a sauce that contains meat. Do not rely on a directory category alone. The <a href=\"../../processes/meat/\">meat hub</a> is only a filter on words the source published.</p>",
       "status": "queued",
       "published_on": null
     },
@@ -319,7 +319,7 @@
       "title": "How to update a stale listing",
       "kicker": "Methodology",
       "description": "Official directories go out of date. Here is how a plant or a founder can get a fact corrected.",
-      "body": "<p>State directories tell you, in so many words, to contact the plant for the latest information. We agree. If you find a closed plant, a bad phone number, or a minimum that has changed, use the <a href=\"../../claim/\">claim page</a> and, if you can, point to a public URL that supports the correction.</p>\n<p>Until a public inbox is connected, the claim form only prepares a draft. We would rather leave a field blank than overwrite it with an unsourced rumor.</p>",
+      "body": "<p>State directories tell you, in so many words, to contact the plant for the latest information. We agree. If you find a closed plant, a bad phone number, or a minimum that has changed, use the <a href=\"../../claim/\">claim page</a> and, if you can, point to a public URL that supports the correction.</p>\n<p>The form sends your request to us and, when your business email is on the same domain as the website on the listing, emails you a confirmation link that works for 24 hours. After you confirm, we make the change, usually within two business days; removal requests are handled first, usually within one. If we can't send the link right away, or you use a personal address, a person confirms the request by email instead. We would rather leave a field blank than overwrite it with an unsourced rumor.</p>",
       "status": "queued",
       "published_on": null
     }
