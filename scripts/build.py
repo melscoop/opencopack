@@ -50,6 +50,12 @@ AFFILIATE_HOPS = [
         "destination": "https://r.freemius.com/37290/10662783/",
         "description": "Continue to NutritionFactLabel. This is an affiliate link; OpenCopack may earn a commission if you sign up.",
     },
+    {
+        "slug": "nutricalcpro",
+        "name": "NutriCalcPro",
+        "destination": "https://nutricalcpro.com?via=opencopack155",
+        "description": "Continue to NutriCalcPro. This is an affiliate link; OpenCopack may earn a commission if you sign up.",
+    },
 ]
 
 CATEGORY_NAMES = {
@@ -982,8 +988,8 @@ def build() -> None:
             "slug": "disclosure",
             "template": "disclosure.html",
             "title": "Affiliate disclosure — OpenCopack",
-            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, and NutritionFactLabel. Co-packer listings are not paid placements.",
-            "legal_updated": "December 5, 2026",
+            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, NutritionFactLabel, and NutriCalcPro. Co-packer listings are not paid placements.",
+            "legal_updated": "December 9, 2026",
         },
     ):
         write(

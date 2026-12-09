@@ -11,6 +11,7 @@ The site is on GitHub Pages and the Cloudflare DNS records are DNS-only (gray cl
   - ReciPal: https://opencopack.com/go/recipal/ → `https://www.recipal.com?via=melanie`
   - ShipBob: https://opencopack.com/go/shipbob/ → `https://partnerwith.shipbob.com/z8mh90veiuzz`
   - NutritionFactLabel: https://opencopack.com/go/nutritionfactlabel/ → `https://r.freemius.com/37290/10662783/`
+  - NutriCalcPro: https://opencopack.com/go/nutricalcpro/ → `https://nutricalcpro.com?via=opencopack155`
 - Guides link to those `/go/` paths with `rel="sponsored nofollow noopener"`. The hop page is `noindex`, is omitted from the sitemap, and is disallowed in `robots.txt`. It meta-refreshes after 4 seconds (so the beacon can fire and the visitor can read the disclosure) and has a disclosed fallback link with `rel="sponsored nofollow noopener"`.
 
 Search Console remains the fallback for impressions and clicks if Web Analytics is unavailable, and should stay in the Monday report either way.
@@ -28,9 +29,9 @@ Dashboard: https://dash.cloudflare.com/2650b65f004f1023c6bf8c5cc836c72a/web-anal
 
 Use the GraphQL Analytics API. The token or connector session needs **Account Analytics Read**. Prefer the `user-Cloudflare` connector `execute` / `cloudflare.request` so no long-lived token is stored on the box.
 
-`count` is pageviews. `sum.visits` is visits (pageviews whose document referrer is a different host — for a `/go/` hop, a click from an OpenCopack guide may count as a pageview but not always as a visit). For affiliate clicks, use **pageviews (`count`) of `/go/recipal/`, `/go/shipbob/`, and `/go/nutritionfactlabel/`**, not visits. Also request `avg.sampleInterval`: values above 1 mean older days may be sampled and rounded.
+`count` is pageviews. `sum.visits` is visits (pageviews whose document referrer is a different host — for a `/go/` hop, a click from an OpenCopack guide may count as a pageview but not always as a visit). For affiliate clicks, use **pageviews (`count`) of `/go/recipal/`, `/go/shipbob/`, `/go/nutritionfactlabel/`, and `/go/nutricalcpro/`**, not visits. Also request `avg.sampleInterval`: values above 1 mean older days may be sampled and rounded.
 
-`bot: 0` drops known bots. Confirm `requestPath` values against a live response the first time (they should be `/go/recipal/`, `/go/shipbob/`, and `/go/nutritionfactlabel/`; if empty, retry without a trailing slash).
+`bot: 0` drops known bots. Confirm `requestPath` values against a live response the first time (they should be `/go/recipal/`, `/go/shipbob/`, `/go/nutritionfactlabel/`, and `/go/nutricalcpro/`; if empty, retry without a trailing slash).
 
 ```graphql
 query ($account: String!, $site: String!, $start: Date!, $end: Date!) {
@@ -56,7 +57,7 @@ query ($account: String!, $site: String!, $start: Date!, $end: Date!) {
           date_geq: $start
           date_leq: $end
           bot: 0
-          requestPath_in: ["/go/recipal/", "/go/shipbob/", "/go/nutritionfactlabel/"]
+          requestPath_in: ["/go/recipal/", "/go/shipbob/", "/go/nutritionfactlabel/", "/go/nutricalcpro/"]
         }
       ) {
         count
@@ -98,7 +99,7 @@ async () => {
           limit: 10
           filter: {
             siteTag: $site, date_geq: $start, date_leq: $end, bot: 0
-            requestPath_in: ["/go/recipal/", "/go/shipbob/", "/go/nutritionfactlabel/"]
+            requestPath_in: ["/go/recipal/", "/go/shipbob/", "/go/nutritionfactlabel/", "/go/nutricalcpro/"]
           }
         ) { count sum { visits } avg { sampleInterval } dimensions { requestPath } }
       }
@@ -127,6 +128,7 @@ Report:
 - ReciPal clicks: `clicks` row where `requestPath` is `/go/recipal/` → `count`
 - ShipBob clicks: same for `/go/shipbob/`
 - NutritionFactLabel clicks: same for `/go/nutritionfactlabel/`
+- NutriCalcPro clicks: same for `/go/nutricalcpro/`
 - If `avg.sampleInterval` is not 1, say the figures are sampled estimates
 - Keep Search Console impressions and clicks in the same report
 - Earnings still come from partner dashboards (ReciPal, ShipBob), not from these counts
