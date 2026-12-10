@@ -232,8 +232,8 @@
       "kicker": "Certifications",
       "description": "What it means when a public source mentions SQF or GFSI, and what you should still ask the plant.",
       "body": "<p>SQF (Safe Quality Food) is a GFSI-recognized food-safety certification scheme used by many U.S. manufacturers. When a plant’s public page or an official directory mentions SQF or GFSI, we surface that as a certification mention. We do not record a level (for example SQF Level 3) unless the source stated it, as Grand Prairie Foods does on its private-label page.</p>\n<p>A mention is a starting point for a retailer or distributor conversation, not a substitute for asking to see the current certificate, the last audit date, and how allergens are controlled on the line you would use.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-12-09"
     },
     {
       "id": 12,
