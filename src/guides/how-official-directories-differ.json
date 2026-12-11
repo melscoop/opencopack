@@ -1,0 +1,9 @@
+{
+  "slug": "how-official-directories-differ",
+  "title": "How the official state directories differ",
+  "kicker": "Methodology",
+  "date": "2026-12-10",
+  "updated": "2026-12-10",
+  "description": "Colorado publishes a spreadsheet with minimum runs. Utah’s table omitted names. Minnesota publishes a narrative minimum on many plants. Here is how OpenCopack used each.",
+  "body": "<p>This directory’s seed is strongest where a state agency already did the hard work of asking plants to describe themselves.</p>\n<ul><li><strong>Colorado</strong> — a Department of Agriculture spreadsheet, linked from the official co-pack directory page, with an operation type, product types, and often a “minimum run.” We used only rows marked “Co Packer” that included a city and either products or a minimum.</li><li><strong>Utah</strong> — an official HTML table of websites, addresses, product categories, and services. The published table did not include business names, so we added a name only after reading it on the company’s own site.</li><li><strong>Minnesota</strong> — a Department of Agriculture web directory with a location table plus, for many plants, a written “Minimum order” line. We included a curated subset, not every plant on the MDA page.</li></ul>\n<p>Details and links are on the <a href=\"../../sources/\">sources</a> page. We did not scrape competing commercial directories and republish them.</p>"
+}
