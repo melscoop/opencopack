@@ -252,8 +252,8 @@
       "kicker": "Food safety",
       "description": "A practical list of allergen questions to ask a co-packer, especially when a listing mentions nut-free or gluten-free language.",
       "body": "<p>A public mention of “gluten-free” or “nut-free” is useful and, on this site, only appears when a source said it. It is not a full allergen control plan.</p>\n<p>Ask at least:</p><ul><li>Which major allergens are in the facility?</li><li>Would your product run on a dedicated line, a cleaned shared line, or a line that also runs your allergen of concern?</li><li>How is changeover documented, and can you see it?</li><li>Do they offer allergen testing of the first or last units of a run?</li></ul>\n<p>Sturdiwheat’s MDA listing, for example, states it is organic certified and does not run nuts through its system. Grand Prairie Foods’ site mentions nut-free facilities. Those sentences are starting points, not certificates for your SKU.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-12-11"
     },
     {
       "id": 18,
