@@ -272,8 +272,8 @@
       "kicker": "Outreach",
       "description": "Capacity is a recurring complaint in public founder threads. How to ask about it without a published calendar.",
       "body": "<p>Public directories almost never publish a live booking calendar. Founder threads about co-packing often describe long waits for a quote, let alone a slot on the line. OpenCopack cannot tell you who has capacity this month.</p>\n<p>Ask, specifically: when is the next open production date for a first run of your size; how far in advance they schedule regular customers; and whether a trial batch can be slotted sooner than a full production run. Write the answer down with the date they said it.</p>\n<p>If a plant will not talk about timing at all, that is also information.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-12-13"
     },
     {
       "id": 20,
