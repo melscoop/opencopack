@@ -12,6 +12,7 @@ The site is on GitHub Pages and the Cloudflare DNS records are DNS-only (gray cl
   - ShipBob: https://opencopack.com/go/shipbob/ → `https://partnerwith.shipbob.com/z8mh90veiuzz`
   - NutritionFactLabel: https://opencopack.com/go/nutritionfactlabel/ → `https://r.freemius.com/37290/10662783/`
   - NutriCalcPro: https://opencopack.com/go/nutricalcpro/ → `https://nutricalcpro.com?via=opencopack155`
+  - Food Label Maker: https://opencopack.com/go/foodlabelmaker/ → `https://foodlabelmaker.cello.so/Uaysp1md6sp`
 - Guides link to those `/go/` paths with `rel="sponsored nofollow noopener"`. The hop page is `noindex`, is omitted from the sitemap, and is disallowed in `robots.txt`. It meta-refreshes after 4 seconds (so the beacon can fire and the visitor can read the disclosure) and has a disclosed fallback link with `rel="sponsored nofollow noopener"`.
 
 Search Console remains the fallback for impressions and clicks if Web Analytics is unavailable, and should stay in the Monday report either way.

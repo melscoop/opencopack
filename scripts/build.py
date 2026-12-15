@@ -56,6 +56,12 @@ AFFILIATE_HOPS = [
         "destination": "https://nutricalcpro.com?via=opencopack155",
         "description": "Continue to NutriCalcPro. This is an affiliate link; OpenCopack may earn a commission if you sign up.",
     },
+    {
+        "slug": "foodlabelmaker",
+        "name": "Food Label Maker",
+        "destination": "https://foodlabelmaker.cello.so/Uaysp1md6sp",
+        "description": "Continue to Food Label Maker. This is an affiliate link; OpenCopack may earn a commission if you sign up.",
+    },
 ]
 
 CATEGORY_NAMES = {
@@ -988,8 +994,8 @@ def build() -> None:
             "slug": "disclosure",
             "template": "disclosure.html",
             "title": "Affiliate disclosure — OpenCopack",
-            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, NutritionFactLabel, and NutriCalcPro. Co-packer listings are not paid placements.",
-            "legal_updated": "December 9, 2026",
+            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, NutritionFactLabel, NutriCalcPro, and Food Label Maker. Co-packer listings are not paid placements.",
+            "legal_updated": "December 15, 2026",
         },
     ):
         write(
