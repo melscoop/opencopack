@@ -282,8 +282,8 @@
       "kicker": "Methodology",
       "description": "What we need in order to add a plant, and why a marketing sentence in an email is not enough.",
       "body": "<p>We add or correct a listing when we can point to a public page — or to written permission from the plant — that states the fact. The <a href=\"../../claim/\">claim form</a> asks you to choose the listing from a dropdown, then give your name, your role at the company, a business email, and an optional phone number. You pick whether you want to correct details, add details (minimums, processes, or certifications), or remove the listing, and you describe what should change — with a link to a page on your site if it says so.</p>\n<p>We will not invent a minimum or a certification because it would help the page look complete. If you want a minimum published, put it on your site or send it with permission to post. Paid placement is not part of this version of the site.</p>",
-      "status": "queued",
-      "published_on": null
+      "status": "published",
+      "published_on": "2026-12-14"
     },
     {
       "id": 21,
