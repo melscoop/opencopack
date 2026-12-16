@@ -298,8 +298,8 @@ def moq_clause(p: dict) -> str:
     if not moq:
         return ""
     if moq.endswith("."):
-        return f" Published minimum: {moq}"
-    return f" Published minimum: {moq}."
+        return f" Stated minimum: {moq}"
+    return f" Stated minimum: {moq}."
 
 
 def _balanced(text: str) -> bool:
@@ -411,6 +411,23 @@ def plant_description(p: dict) -> str:
 
     return max(options, key=score)
 
+
+
+# Hand-written title/meta overrides for plant pages that already rank (spec 2026-12-16).
+# Only facts shown on the plant page. Keep titles <= 60 chars and descriptions 120-155 chars.
+PLANT_SEO_OVERRIDES: dict[str, dict[str, str]] = {
+    "walke-brothers-meat-co-claremore-ok": {"description": "Walke Brothers Meat Co. is a co-packer in Claremore, OK for meat, sausage, and BBQ sauce; private labeling and co-packing. Phone and email listed."},
+    "keystone-co-pack-pleasant-grove-ut": {"description": "KeyStone Co-Pack is a co-packer in Pleasant Grove, UT for bakery and dry mixes, beverages, dietary supplements, and skincare. Website and phone are listed."},
+    "boulder-organic-foods-niwot-co": {"description": "Boulder Organic Foods is a co-packer in Niwot, CO listed for fresh soups, sauces, dips, puddings, and gravies. Stated minimum: 250,000 lbs annually."},
+    "grand-prairie-foods-sioux-falls-sd": {"description": "Grand Prairie Foods is a co-packer in Sioux Falls, SD for private label and co-manufactured foods, including breakfast sandwiches. Phone and email listed."},
+    "claremont-foods-westminster-co": {"description": "Claremont Foods is a co-packer in Westminster, CO for nutrition and protein bars: extruded, slabbed, enrobed. Stated minimum: 50,000 bars/SKU."},
+    "ava-manufacturing-denver-co": {"description": "AVA Manufacturing is a co-packer in Denver, CO listed for baked products. Website, phone, and email are listed on this page."},
+    "silver-state-foods-inc-denver-co": {"description": "Silver State Foods, Inc. is a co-packer in Denver, CO for dressings, pickles, sauces, flavorings, extracts, syrups, and juices. Stated minimum: 50 gallons."},
+    "temptee-specialty-foods-denver-co": {"description": "Temptee Specialty Foods is a co-packer in Denver, CO for fresh and frozen foods, meats, eggs, and tallow. Website, phone, and email are listed."},
+    "kaye-family-foods-river-falls-wi": {"description": "Kaye Family Foods is a co-packer in River Falls, WI for acidic and acidified canned foods like BBQ sauce, salsa, and hot sauce. Stated minimum: no minimums"},
+    "trisco-foods-colorado-springs-co": {"description": "Trisco Foods is a co-packer in Colorado Springs, CO for shelf-stable sweet and savory liquids: dressings, sauces, syrups, condiments, and beverages."},
+    "landmark-foods-llc-denver-co": {"description": "Landmark Foods, LLC is a co-packer in Denver, CO for beverage bottling (lemonade, sports drinks, juices, tea) and dry mixes. Phone and email listed."},
+}
 
 
 def has_copack_word(name: str) -> bool:
@@ -618,7 +635,7 @@ def build() -> None:
         ld = {"@context": "https://schema.org", "@graph": [{k: v for k, v in ld.items() if k != "@context"}, breadcrumb_ld(crumbs)]}
         page = jinja.get_template("plant.html").render(
             title=plant_title(p, used_titles),
-            description=plant_description(p),
+            description=PLANT_SEO_OVERRIDES.get(p["slug"], {}).get("description") or plant_description(p),
             site_check=link_status.get(p["slug"]),
             canonical=canon(f"plants/{p['slug']}/"),
             nav="home",
