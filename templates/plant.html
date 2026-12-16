@@ -11,6 +11,9 @@
         <h1>{{ p.name }}</h1>
         <p class="meta">{{ [p.address, p.city]|select|join(', ') }}{% if (p.address or p.city) and (p.state_abbr or p.zip) %}, {% endif %}{% if p.state_abbr %}<span class="mono">{{ p.state_abbr }}</span>{% endif %}{% if p.state_abbr and p.zip %}, {% endif %}{% if p.zip %}<span class="mono">{{ p.zip }}</span>{% endif %}</p>
       </header>
+      {% if featured_entry %}
+      <p class="featured-badge"><span class="featured-label">Featured · paid placement</span>{% if featured_entry.logo %} <img src="{{ root }}{{ featured_entry.logo }}" alt="{{ p.name }} logo" height="32" loading="lazy">{% endif %} <a href="{{ root }}advertise/">What this means</a></p>
+      {% endif %}
       <section class="sheet" aria-labelledby="sheet-h">
         <h2 id="sheet-h" class="sheet-title">Spec sheet</h2>
         <dl class="dl">

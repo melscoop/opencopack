@@ -1,0 +1,13 @@
+{# Labeled paid placements for a state or process hub. Expects: featured (list), root.
+   Renders nothing when the list is empty. Kept visually separate from the free table below. #}
+{% if featured %}
+<aside class="featured-strip" aria-labelledby="featured-h">
+  <p class="featured-label" id="featured-h">Featured · paid placement</p>
+  <ul>
+    {% for f in featured %}
+    <li>{% if f.logo %}<img src="{{ root }}{{ f.logo }}" alt="{{ f.name }} logo" height="32" loading="lazy">{% endif %}<a href="{{ root }}plants/{{ f.slug }}/">{{ f.name }}</a> <span class="small">{{ f.city }}, {{ f.state_abbr }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="featured-note">These plants paid for this spot. It doesn't change the listings below or their order. <a href="{{ root }}advertise/">About featured listings</a></p>
+</aside>
+{% endif %}

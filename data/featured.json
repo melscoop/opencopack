@@ -1,0 +1,4 @@
+{
+  "description": "Paid 'Verified + Featured' placements. Empty until a plant has paid and been turned on. Each entry: slug (must match data/copackers.json), tier ('featured'), since (YYYY-MM-DD), until (YYYY-MM-DD, last day shown), and optionally logo (path under static/, supplied by the plant). Entries outside their dates are not shown. Every placement is labeled 'Featured · paid placement'.",
+  "featured": []
+}

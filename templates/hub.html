@@ -11,6 +11,7 @@
       <p>{{ related.before }}<a href="{{ related.href }}">{{ related.anchor }}</a>{{ related.after }}</p>
       {% endif %}
     </header>
+    {% include "_featured_strip.html" %}
     {% if listings %}
     <p class="count-line">{{ listings|length }} plant{{ 's' if listings|length != 1 else '' }} listed</p>
     {% set tbody_id = "" %}{% set filterable = false %}

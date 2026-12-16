@@ -506,6 +506,26 @@ def build() -> None:
     link_checks = json.loads(checks_path.read_text()) if checks_path.exists() else {"checked": "", "plants": {}}
     jinja.globals["link_checks_date"] = link_checks.get("checked", "")
 
+    # Paid "Verified + Featured" placements (data/featured.json; empty by default).
+    featured_path = ROOT / "data" / "featured.json"
+    featured_cfg = json.loads(featured_path.read_text()) if featured_path.exists() else {"featured": []}
+    _by_slug = {p["slug"]: p for p in listings}
+    featured_active = []
+    for f in featured_cfg.get("featured", []):
+        if f.get("slug") not in _by_slug:
+            raise SystemExit(f"data/featured.json: unknown plant slug {f.get('slug')!r}")
+        since, until = f.get("since") or "0000-00-00", f.get("until") or "9999-99-99"
+        if since <= TODAY <= until:
+            p = _by_slug[f["slug"]]
+            featured_active.append({**f, "name": p["name"], "city": p["city"], "state_abbr": p["state_abbr"], "categories": p["categories"]})
+    featured_by_slug = {f["slug"]: f for f in featured_active}
+
+    def featured_for_state(abbr: str) -> list[dict]:
+        return [f for f in featured_active if f["state_abbr"] == abbr]
+
+    def featured_for_cat(slug: str) -> list[dict]:
+        return [f for f in featured_active if slug in f["categories"]]
+
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir()
@@ -625,6 +645,7 @@ def build() -> None:
             root=root_prefix(2),
             p=p,
             category_names=CATEGORY_NAMES,
+            featured_entry=featured_by_slug.get(p["slug"]),
             jsonld=dumps(ld),
         )
         write(DIST / "plants" / p["slug"] / "index.html", page)
@@ -676,6 +697,7 @@ def build() -> None:
             related=related,
             listings=plants,
             category_names=CATEGORY_NAMES,
+            featured=featured_for_state(abbr),
             jsonld=dumps(ld),
         )
         write(DIST / "states" / abbr.lower() / "index.html", page)
@@ -736,6 +758,7 @@ def build() -> None:
             lede=CATEGORY_LEDES.get(cat["slug"], ""),
             related=related,
             listings=plants,
+            featured=featured_for_cat(cat["slug"]),
             category_names=CATEGORY_NAMES,
             jsonld=dumps(ld),
         )
@@ -816,7 +839,7 @@ def build() -> None:
     <h2>What’s in the directory so far</h2>
     <p>We put the directory together on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, and a selected subset of the Minnesota Department of Agriculture Co-Packer Directory. Company websites for plants in Oklahoma, Rhode Island, and South Dakota were copied {company_site_date_range}. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
-    <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
+    <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Free co-packer listings are not paid placements; any paid placement is labeled.</p>
     <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
     """
     write(DIST / "about" / "index.html", jinja.get_template("simple.html").render(
@@ -988,14 +1011,14 @@ def build() -> None:
             "template": "terms.html",
             "title": "Terms of use — OpenCopack",
             "description": "Terms for using the OpenCopack directory, including listing accuracy, trademarks, and affiliate links.",
-            "legal_updated": "December 6, 2026",
+            "legal_updated": "December 16, 2026",
         },
         {
             "slug": "disclosure",
             "template": "disclosure.html",
             "title": "Affiliate disclosure — OpenCopack",
-            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, NutritionFactLabel, NutriCalcPro, and Food Label Maker. Co-packer listings are not paid placements.",
-            "legal_updated": "December 15, 2026",
+            "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, NutritionFactLabel, NutriCalcPro, and Food Label Maker. Free co-packer listings are not paid placements; any paid placement is labeled.",
+            "legal_updated": "December 16, 2026",
         },
     ):
         write(
@@ -1046,6 +1069,27 @@ def build() -> None:
     from tools_pages import build_tools
     tool_urls = build_tools(DIST, jinja, canon, root_prefix, write, listings, generated, categories_meta)
 
+    # Advertise page (Verified + Featured). Payment buttons render only when
+    # data/advertise.json has payments_enabled true AND real (non-TODO) links.
+    adv_path = ROOT / "data" / "advertise.json"
+    adv = json.loads(adv_path.read_text()) if adv_path.exists() else {}
+    adv_links = [adv.get("payment_link_verified_featured", ""), adv.get("payment_link_category_state_sponsor", "")]
+    payments_enabled = bool(adv.get("payments_enabled"))
+    if payments_enabled and any((not u) or "TODO" in u or not u.startswith("https://") for u in adv_links):
+        raise SystemExit("data/advertise.json: payments_enabled is true but a payment link is missing or still a TODO placeholder")
+    write(DIST / "advertise" / "index.html", jinja.get_template("advertise.html").render(
+        title="Featured listings for co-packers — OpenCopack",
+        description="Optional, clearly labeled featured placement for co-packers listed on OpenCopack. Founding price $99 for 12 months. Free listings stay free.",
+        canonical=canon("advertise/"),
+        nav="",
+        root=root_prefix(1),
+        payments_enabled=payments_enabled,
+        payment_link_verified_featured=adv_links[0],
+        payment_link_category_state_sponsor=adv_links[1],
+        gsc_impressions="2,654",
+        gsc_clicks="19",
+    ))
+
     # robots + sitemap
     write(DIST / "robots.txt", f"User-agent: *\nAllow: /\nDisallow: /go/\nDisallow: /admin/\nSitemap: {canon('sitemap.xml')}\n")
     # /admin/ only forwards to the password-protected admin on the claims Worker. No data here; not linked or in the sitemap.
@@ -1061,7 +1105,7 @@ def build() -> None:
     urls += [(f"plants/{p['slug']}/", checked if p["slug"] in link_status else generated) for p in listings]
     urls += [("states/", generated), ("processes/", generated), ("guides/", newest_guide),
              ("about/", "2026-11-28"), ("claim/", "2026-11-28"), ("contact/", "2026-12-05"),
-             ("sources/", checked),
+             ("sources/", checked), ("advertise/", "2026-12-16"),
              ("privacy/", "2026-11-28"), ("terms/", "2026-11-28"), ("disclosure/", "2026-12-05")]
     urls += [(u, generated) for u in tool_urls]
     urls += [(f"states/{a.lower()}/", generated) for a in state_abbrs]

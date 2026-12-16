@@ -1,0 +1,6 @@
+{
+  "description": "Advertise page settings. payments_enabled stays false until a real Stripe Payment Link (or PayPal link) exists. While false, the payment buttons are not rendered and visitors are asked to email partners@. Replace the TODO placeholder with the real link before setting payments_enabled to true; the build fails if it is still a placeholder.",
+  "payments_enabled": false,
+  "payment_link_verified_featured": "TODO_STRIPE_PAYMENT_LINK_VERIFIED_FEATURED",
+  "payment_link_category_state_sponsor": "TODO_STRIPE_PAYMENT_LINK_CATEGORY_STATE_SPONSOR"
+}

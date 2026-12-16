@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="page">
+  <div class="wrap prose">
+    <p class="kicker">For co-packers</p>
+    <h1>Featured listings for co-packers</h1>
+    <p class="standfirst">A listing on OpenCopack is free, and so is claiming or correcting it. If you want more visibility, you can buy a clearly labeled featured placement.</p>
+
+    <h2>Honest numbers first</h2>
+    <p>OpenCopack is new and small. From November 15 to December 15, 2026, Google Search Console recorded {{ gsc_impressions }} impressions and {{ gsc_clicks }} clicks for the whole site, and most of those clicks landed on individual plant pages. We can't promise leads, inquiries, or a ranking. If a featured spot isn't worth it to you at that size, the free listing is still yours.</p>
+
+    <h2>Options</h2>
+    <table class="ppi-table advertise-table">
+      <thead><tr><th scope="col">Option</th><th scope="col">What you get</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Free listing</th><td>Your public listing, plus free claims and corrections through <a href="{{ root }}claim/">the claim form</a>.</td><td>$0</td></tr>
+        <tr><th scope="row">Verified + Featured</th><td>A strip labeled "Featured · paid placement" above the listings on your state page and on your process or category pages, a "Featured · paid placement" badge on your own page, and a plain monthly email with your page views and outbound clicks from our own logs.</td><td><strong>$99 for 12 months, paid once</strong> for the first 10 buyers (founding price). $149 a year afterward.</td></tr>
+        <tr><th scope="row">Category or state sponsor</th><td>One exclusive sponsor slot, labeled as paid, on one state page or one category page (for example "Sauces" or "Colorado"), plus a labeled sponsor line on the matching guides.</td><td><strong>$249 for 12 months</strong> (founding price).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>What paid placement does not change</h2>
+    <ul>
+      <li>It never changes the facts on your listing. Those still come from the public sources we cite.</li>
+      <li>It never reorders the free listings. The featured strip sits above the table, clearly labeled, and the table keeps its usual order.</li>
+      <li>It is not an endorsement or a verification of your plant beyond the sources we already cite.</li>
+      <li>A free listing stays free. Nobody has to pay to be listed, claimed, corrected, or removed.</li>
+    </ul>
+
+    <h2>Refunds</h2>
+    <p>If we haven't turned your placement on, or you're unhappy with it, we'll give you a full refund within 30 days of payment.</p>
+
+    <h2>How to buy</h2>
+    {% if payments_enabled %}
+    <p><a class="btn" href="{{ payment_link_verified_featured }}" rel="nofollow noopener">Buy Verified + Featured ($99 for 12 months)</a></p>
+    <p>For a category or state sponsor, <a href="{{ payment_link_category_state_sponsor }}" rel="nofollow noopener">use the sponsor payment link</a> or email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+    {% else %}
+    {# TODO(payment link): no payment link exists yet. When Melanie's Stripe (or PayPal) link is ready,
+       put it in data/advertise.json and set payments_enabled to true. Until then no button is rendered. #}
+    <p>Online payment isn't open yet. To ask about a featured listing or a sponsor slot, email <a href="mailto:partners@opencopack.com">partners@opencopack.com</a> with your plant's name. We'll reply with payment details and confirm before anything is charged.</p>
+    {% endif %}
+    <p class="note">See also our <a href="{{ root }}disclosure/">disclosure</a> and <a href="{{ root }}terms/">terms of use</a>. Questions: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
+  </div>
+</article>
+{% endblock %}
