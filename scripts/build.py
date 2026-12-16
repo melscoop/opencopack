@@ -833,7 +833,7 @@ def build() -> None:
     <h2>What’s in the directory so far</h2>
     <p>We put the directory together on {generated} from the Colorado Department of Agriculture Co-Pack Directory, the Utah Department of Agriculture and Food Co-Packer Directory, and a selected subset of the Minnesota Department of Agriculture Co-Packer Directory. Company websites for plants in Oklahoma, Rhode Island, and South Dakota were copied {company_site_date_range}. That Colorado directory is also the source for one New Mexico plant, and that Minnesota directory is also the source for three Wisconsin plants. Wyoming and Washington, D.C. have no listings yet; we have not found a public co-packing offer there.</p>
     <p>OpenCopack is not affiliated with Co-Packer Match, PartnerSlate, Specialty Food Co-Packers, or any listed company.</p>
-    <p>Some guides include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
+    <p>Some guides and co-packer listing pages include affiliate links to tools that can help with nutrition labels, recipe costing, or ecommerce fulfillment. OpenCopack may earn a commission if you sign up through those links. Those relationships are described on our <a href="../disclosure/">affiliate disclosure</a> page. Co-packer listings are not paid placements.</p>
     <p>Questions, corrections, removals, and privacy requests: <a href="mailto:partners@opencopack.com">partners@opencopack.com</a>.</p>
     """
     write(DIST / "about" / "index.html", jinja.get_template("simple.html").render(
