@@ -1012,7 +1012,7 @@ def build() -> None:
             "template": "disclosure.html",
             "title": "Affiliate disclosure — OpenCopack",
             "description": "OpenCopack may earn a commission from affiliate links to ReciPal, ShipBob, NutritionFactLabel, NutriCalcPro, and Food Label Maker. Co-packer listings are not paid placements.",
-            "legal_updated": "December 15, 2026",
+            "legal_updated": "December 16, 2026",
         },
     ):
         write(
